@@ -1,0 +1,269 @@
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers
+END
+searchByCaseNumber.js
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/searchByCaseNumber.js
+END
+CaveatFileController.js
+K 25
+svn:wc:ra_dav:version-url
+V 98
+/svn/ecourt/!svn/ver/225/adminpanel/src/main/webapp/js/scripts/controllers/CaveatFileController.js
+END
+ApplicationScrutinyController.js
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/svn/ecourt/!svn/ver/256/adminpanel/src/main/webapp/js/scripts/controllers/ApplicationScrutinyController.js
+END
+searchByFullBenchJudgmentOrder.js
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/searchByFullBenchJudgmentOrder.js
+END
+ecourtHomeController.js
+K 25
+svn:wc:ra_dav:version-url
+V 98
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/ecourtHomeController.js
+END
+scrutinyViewController.js
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/svn/ecourt/!svn/ver/258/adminpanel/src/main/webapp/js/scripts/controllers/scrutinyViewController.js
+END
+roleMappingController.js
+K 25
+svn:wc:ra_dav:version-url
+V 99
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/roleMappingController.js
+END
+DocumentController.js
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/DocumentController.js
+END
+caveatDraftViewController.js
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/caveatDraftViewController.js
+END
+RepositoryController.js
+K 25
+svn:wc:ra_dav:version-url
+V 98
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/RepositoryController.js
+END
+ScrutinyController.js
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/ScrutinyController.js
+END
+objectMasterController.js
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/objectMasterController.js
+END
+MetaTemplateController.js
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/MetaTemplateController.js
+END
+searchByCounselNameReport.js
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/searchByCounselNameReport.js
+END
+policeStationMstrController.js
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/policeStationMstrController.js
+END
+ecourtCreateUserController.js
+K 25
+svn:wc:ra_dav:version-url
+V 104
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/ecourtCreateUserController.js
+END
+searchByJudgmentDate.js
+K 25
+svn:wc:ra_dav:version-url
+V 98
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/searchByJudgmentDate.js
+END
+ScrutinyHomeController.js
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/ScrutinyHomeController.js
+END
+ecourtLoginController.js
+K 25
+svn:wc:ra_dav:version-url
+V 99
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/ecourtLoginController.js
+END
+dataEntryController.js
+K 25
+svn:wc:ra_dav:version-url
+V 97
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/dataEntryController.js
+END
+admindashboard.js
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/admindashboard.js
+END
+searchbyTitle.js
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/searchbyTitle.js
+END
+securityQuestionController.js
+K 25
+svn:wc:ra_dav:version-url
+V 104
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/securityQuestionController.js
+END
+AdminHomeController.js
+K 25
+svn:wc:ra_dav:version-url
+V 97
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/AdminHomeController.js
+END
+editProfile.js
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/ecourt/!svn/ver/276/adminpanel/src/main/webapp/js/scripts/controllers/editProfile.js
+END
+ApplicationController.js
+K 25
+svn:wc:ra_dav:version-url
+V 99
+/svn/ecourt/!svn/ver/225/adminpanel/src/main/webapp/js/scripts/controllers/ApplicationController.js
+END
+judgeMstrController.js
+K 25
+svn:wc:ra_dav:version-url
+V 97
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/judgeMstrController.js
+END
+CaveatScrutinyController.js
+K 25
+svn:wc:ra_dav:version-url
+V 102
+/svn/ecourt/!svn/ver/257/adminpanel/src/main/webapp/js/scripts/controllers/CaveatScrutinyController.js
+END
+caveatPreviewController.js
+K 25
+svn:wc:ra_dav:version-url
+V 101
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/caveatPreviewController.js
+END
+SearchController.js
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/SearchController.js
+END
+loginController.js
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/loginController.js
+END
+searchByJudgeNameReport.js
+K 25
+svn:wc:ra_dav:version-url
+V 101
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/searchByJudgeNameReport.js
+END
+lookUpController.js
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/lookUpController.js
+END
+DocumentlistController.js
+K 25
+svn:wc:ra_dav:version-url
+V 100
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/DocumentlistController.js
+END
+CaseFileController.js
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/svn/ecourt/!svn/ver/220/adminpanel/src/main/webapp/js/scripts/controllers/CaseFileController.js
+END
+FolderController.js
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/FolderController.js
+END
+JudgementlistController.js
+K 25
+svn:wc:ra_dav:version-url
+V 101
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/JudgementlistController.js
+END
+TestController.js
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/TestController.js
+END
+DocumentUpdateController.js
+K 25
+svn:wc:ra_dav:version-url
+V 102
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/DocumentUpdateController.js
+END
+userdashboard.js
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/userdashboard.js
+END
+ecourtAddCaseDetailController.js
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/ecourtAddCaseDetailController.js
+END
+UserMasterController.js
+K 25
+svn:wc:ra_dav:version-url
+V 98
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/UserMasterController.js
+END
+draftViewController.js
+K 25
+svn:wc:ra_dav:version-url
+V 97
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/draftViewController.js
+END
+workProgressReport.js
+K 25
+svn:wc:ra_dav:version-url
+V 96
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/scripts/controllers/workProgressReport.js
+END

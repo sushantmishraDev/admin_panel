@@ -1,0 +1,53 @@
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/flag-icon
+END
+composer.json
+K 25
+svn:wc:ra_dav:version-url
+V 90
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/flag-icon/composer.json
+END
+LICENSE
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/flag-icon/LICENSE
+END
+package.json
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/flag-icon/package.json
+END
+Gruntfile.coffee
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/flag-icon/Gruntfile.coffee
+END
+bower.json
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/flag-icon/bower.json
+END
+.editorconfig
+K 25
+svn:wc:ra_dav:version-url
+V 90
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/flag-icon/.editorconfig
+END
+index.html
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/flag-icon/index.html
+END
+README.md
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/flag-icon/README.md
+END

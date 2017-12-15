@@ -1,0 +1,47 @@
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/user
+END
+manage.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/user/manage.jsp
+END
+userMstrForm.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/user/userMstrForm.jsp
+END
+_permission_form.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/user/_permission_form.jsp
+END
+userMaster.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/user/userMaster.jsp
+END
+_master_form.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/user/_master_form.jsp
+END
+passwordPage.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/user/passwordPage.jsp
+END
+create.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/user/create.jsp
+END

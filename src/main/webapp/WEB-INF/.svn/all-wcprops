@@ -1,0 +1,23 @@
+K 25
+svn:wc:ra_dav:version-url
+V 59
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF
+END
+index.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/index.jsp
+END
+dms-context.xml
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/svn/ecourt/!svn/ver/265/adminpanel/src/main/webapp/WEB-INF/dms-context.xml
+END
+web.xml
+K 25
+svn:wc:ra_dav:version-url
+V 67
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/web.xml
+END

@@ -1,0 +1,89 @@
+K 25
+svn:wc:ra_dav:version-url
+V 75
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js
+END
+composer.json
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/composer.json
+END
+.eslintignore
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/.eslintignore
+END
+.eslintrc
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/.eslintrc
+END
+LICENSE.md
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/LICENSE.md
+END
+gulpfile.js
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/gulpfile.js
+END
+package.json
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/package.json
+END
+karma.conf.ci.js
+K 25
+svn:wc:ra_dav:version-url
+V 92
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/karma.conf.ci.js
+END
+karma.coverage.conf.js
+K 25
+svn:wc:ra_dav:version-url
+V 98
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/karma.coverage.conf.js
+END
+CONTRIBUTING.md
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/CONTRIBUTING.md
+END
+config.jshintrc
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/config.jshintrc
+END
+.editorconfig
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/.editorconfig
+END
+karma.conf.js
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/karma.conf.js
+END
+.npmignore
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/.npmignore
+END
+README.md
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/README.md
+END

@@ -1,0 +1,35 @@
+K 25
+svn:wc:ra_dav:version-url
+V 90
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/tests/selection
+END
+allowClear-tests.js
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/tests/selection/allowClear-tests.js
+END
+stopPropagation-tests.js
+K 25
+svn:wc:ra_dav:version-url
+V 115
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/tests/selection/stopPropagation-tests.js
+END
+multiple-tests.js
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/tests/selection/multiple-tests.js
+END
+single-tests.js
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/tests/selection/single-tests.js
+END
+placeholder-tests.js
+K 25
+svn:wc:ra_dav:version-url
+V 111
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/tests/selection/placeholder-tests.js
+END

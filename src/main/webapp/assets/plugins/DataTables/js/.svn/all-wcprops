@@ -1,0 +1,71 @@
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js
+END
+jquery.dataTables.min.js
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/jquery.dataTables.min.js
+END
+dataTables.scroller.js
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/dataTables.scroller.js
+END
+dataTables.fixedHeader.js
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/dataTables.fixedHeader.js
+END
+dataTables.tableTools.js
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/dataTables.tableTools.js
+END
+dataTables.responsive.js
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/dataTables.responsive.js
+END
+dataTables.autoFill.js
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/dataTables.autoFill.js
+END
+dataTables.colVis.js
+K 25
+svn:wc:ra_dav:version-url
+V 101
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/dataTables.colVis.js
+END
+jquery.dataTables.js
+K 25
+svn:wc:ra_dav:version-url
+V 101
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/jquery.dataTables.js
+END
+dataTables.colReorder.js
+K 25
+svn:wc:ra_dav:version-url
+V 105
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/dataTables.colReorder.js
+END
+dataTables.fixedColumns.js
+K 25
+svn:wc:ra_dav:version-url
+V 107
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/dataTables.fixedColumns.js
+END
+dataTables.keyTable.js
+K 25
+svn:wc:ra_dav:version-url
+V 103
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/DataTables/js/dataTables.keyTable.js
+END

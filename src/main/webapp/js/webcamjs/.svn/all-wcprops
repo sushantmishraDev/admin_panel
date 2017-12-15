@@ -1,0 +1,47 @@
+K 25
+svn:wc:ra_dav:version-url
+V 63
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/webcamjs
+END
+LICENSE
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/webcamjs/LICENSE
+END
+bower.json
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/webcamjs/bower.json
+END
+build.sh
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/webcamjs/build.sh
+END
+webcam.js
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/webcamjs/webcam.js
+END
+webcam.min.js
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/webcamjs/webcam.min.js
+END
+README.md
+K 25
+svn:wc:ra_dav:version-url
+V 73
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/webcamjs/README.md
+END
+webcam.swf
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/webcamjs/webcam.swf
+END

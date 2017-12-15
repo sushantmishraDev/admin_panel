@@ -1,0 +1,47 @@
+K 25
+svn:wc:ra_dav:version-url
+V 65
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/views
+END
+editProfile.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 81
+/svn/ecourt/!svn/ver/275/adminpanel/src/main/webapp/WEB-INF/views/editProfile.jsp
+END
+dashboard.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/views/dashboard.jsp
+END
+forgetPassword.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/views/forgetPassword.jsp
+END
+editProfileForm.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/ecourt/!svn/ver/275/adminpanel/src/main/webapp/WEB-INF/views/editProfileForm.jsp
+END
+accountActivation.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/views/accountActivation.jsp
+END
+passwordPage.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/views/passwordPage.jsp
+END
+securityQuestion.jsp
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/WEB-INF/views/securityQuestion.jsp
+END

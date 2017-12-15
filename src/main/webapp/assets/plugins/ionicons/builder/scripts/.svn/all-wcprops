@@ -1,0 +1,23 @@
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/ionicons/builder/scripts
+END
+generate_font.py
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/ionicons/builder/scripts/generate_font.py
+END
+eotlitetool.py
+K 25
+svn:wc:ra_dav:version-url
+V 106
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/ionicons/builder/scripts/eotlitetool.py
+END
+sfnt2woff
+K 25
+svn:wc:ra_dav:version-url
+V 101
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/ionicons/builder/scripts/sfnt2woff
+END

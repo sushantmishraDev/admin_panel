@@ -1,0 +1,83 @@
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2
+END
+composer.json
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/composer.json
+END
+.jshintignore
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/.jshintignore
+END
+LICENSE.md
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/LICENSE.md
+END
+.jshintrc
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/.jshintrc
+END
+package.json
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/package.json
+END
+.travis.yml
+K 25
+svn:wc:ra_dav:version-url
+V 86
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/.travis.yml
+END
+CONTRIBUTING.md
+K 25
+svn:wc:ra_dav:version-url
+V 90
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/CONTRIBUTING.md
+END
+bower.json
+K 25
+svn:wc:ra_dav:version-url
+V 85
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/bower.json
+END
+select2.jquery.json
+K 25
+svn:wc:ra_dav:version-url
+V 94
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/select2.jquery.json
+END
+.editorconfig
+K 25
+svn:wc:ra_dav:version-url
+V 88
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/.editorconfig
+END
+Gruntfile.js
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/Gruntfile.js
+END
+component.json
+K 25
+svn:wc:ra_dav:version-url
+V 89
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/component.json
+END
+README.md
+K 25
+svn:wc:ra_dav:version-url
+V 84
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/select2/README.md
+END

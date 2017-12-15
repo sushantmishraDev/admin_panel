@@ -1,0 +1,53 @@
+K 25
+svn:wc:ra_dav:version-url
+V 93
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/angular-calendar-master/src/directives
+END
+mwlCalendarWeek.js
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/angular-calendar-master/src/directives/mwlCalendarWeek.js
+END
+mwlCalendarDay.js
+K 25
+svn:wc:ra_dav:version-url
+V 111
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/angular-calendar-master/src/directives/mwlCalendarDay.js
+END
+mwlCalendar.js
+K 25
+svn:wc:ra_dav:version-url
+V 108
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/angular-calendar-master/src/directives/mwlCalendar.js
+END
+mwlCalendarYear.js
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/angular-calendar-master/src/directives/mwlCalendarYear.js
+END
+mwlDateModifier.js
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/angular-calendar-master/src/directives/mwlDateModifier.js
+END
+mwlCalendarMonth.js
+K 25
+svn:wc:ra_dav:version-url
+V 113
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/angular-calendar-master/src/directives/mwlCalendarMonth.js
+END
+mwlCollapseFallback.js
+K 25
+svn:wc:ra_dav:version-url
+V 116
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/angular-calendar-master/src/directives/mwlCollapseFallback.js
+END
+mwlCalendarSlideBox.js
+K 25
+svn:wc:ra_dav:version-url
+V 116
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/js/angular-calendar-master/src/directives/mwlCalendarSlideBox.js
+END

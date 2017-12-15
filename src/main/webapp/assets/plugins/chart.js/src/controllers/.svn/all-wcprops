@@ -1,0 +1,41 @@
+K 25
+svn:wc:ra_dav:version-url
+V 91
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/src/controllers
+END
+controller.bar.js
+K 25
+svn:wc:ra_dav:version-url
+V 109
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/src/controllers/controller.bar.js
+END
+controller.polarArea.js
+K 25
+svn:wc:ra_dav:version-url
+V 115
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/src/controllers/controller.polarArea.js
+END
+controller.line.js
+K 25
+svn:wc:ra_dav:version-url
+V 110
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/src/controllers/controller.line.js
+END
+controller.radar.js
+K 25
+svn:wc:ra_dav:version-url
+V 111
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/src/controllers/controller.radar.js
+END
+controller.bubble.js
+K 25
+svn:wc:ra_dav:version-url
+V 112
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/src/controllers/controller.bubble.js
+END
+controller.doughnut.js
+K 25
+svn:wc:ra_dav:version-url
+V 114
+/svn/ecourt/!svn/ver/191/adminpanel/src/main/webapp/assets/plugins/chart.js/src/controllers/controller.doughnut.js
+END
