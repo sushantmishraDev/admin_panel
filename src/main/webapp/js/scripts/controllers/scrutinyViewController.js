@@ -30,7 +30,12 @@ EDMSApp.controller('scrutinyViewController',['$scope','$http',function ($scope, 
 	
     $scope.show=false;
   
-  	$scope.stampReporterData={};
+  	$scope.stampReporterData={
+  			srd_defective:false,
+  	};
+  	
+  	
+  	
   $scope.count='';
  $scope.registerCase={};
   
@@ -332,8 +337,31 @@ function getApplicationTypes(){
 	         console.log("checked value"+JSON.stringify($scope.chckedIndexs));
 	     }
 
-     $scope.submit_file = function(remarks) 
-	 {
+     $scope.time="";
+     $scope.code="";
+     $scope.cong="";
+     $scope.app="";
+     $scope.submit_file = function(remarks,intime,code,cong,app) 
+	 {    
+    	 $scope.time=intime;
+    	 $scope.code=code;
+         $scope.cong=cong;
+         $scope.app=app
+    	 
+    	 angular.forEach($scope.checkList,function(value,index)
+  		   	   {							 
+  					if(value.checkbox == true)
+  					{
+  						 $scope.checkListObj.push(value);
+  					}
+  			});
+    		
+    		 
+    			 if($scope.checkListObj.length==0 && ($scope.code==undefined || $scope.cong==undefined || $scope.app==undefined )){
+    		     alert("please fill required fields");
+    		 }
+    		 
+    		 else{
     	 var confirmbox = confirm("Do you really want to submit this file");
     	 if (confirmbox) 
     	 {
@@ -381,6 +409,7 @@ function getApplicationTypes(){
 					});
 			 }
     	 } 
+    		 }
 			};
 
 

@@ -413,9 +413,9 @@
                                             <div class="panel-body">
 
                                                 <div>
-                                                    <label>Application:&emsp;
-                                                        <input type="radio" ng-model="stampReporterData.srd_application" name="actType" value="Y">Yes&emsp;
-                                                        <input type="radio" ng-model="stampReporterData.srd_application" value="N">No
+                                                    <label>Application <span class="text-danger"> * </span>:&emsp;
+                                                        <input type="radio"  ng-model="stampReporterData.srd_application" name="actType" value="Y">Yes&emsp;
+                                                        <input type="radio"  ng-model="stampReporterData.srd_application" value="N">No
                                                     </label>
                                                 </div>
 
@@ -461,7 +461,7 @@
                                                 </div>
                                                 <div class="form-group pull-in clearfix">
 													<div class="col-sm-4">
-                                                        <label class="control-label">In Time Upto<span class="text-danger"> * </span></label>
+                                                        <label class="control-label">In Time Upto</label>
                                                         <input type="text" class="form-control" datepicker-popup="{{format1}}" name="fromDate1" ng-model="stampReporterData.srd_intime" required is-open="fromDate1"  datepicker-options="dateOptions" ng-disabled="true" date-disabled="disabled(date, mode)" ng-required="true" close-text="Close" show-button-bar="false" />
                                                         <span class="input-group-addon" ng-click="open1($event,'fromDate1')"><i class="glyphicon glyphicon-calendar"></i></span>
                                                     </div>
@@ -470,7 +470,8 @@
                                                         <input type="text" class="form-control" ng-model="stampReporterData.srd_intime_remark">
                                                     </div>
                                                     <div class="col-sm-4">
-                                                        <label>Cognizable:&emsp;
+                                                        <label>Cognizable<span class="text-danger"> * </span>
+                                                        :&emsp;
                                                         <input type="radio" ng-model="stampReporterData.srd_cognizable" value="SB">SB&emsp;
                                                         <input type="radio" ng-model="stampReporterData.srd_cognizable" value="DB">DB
                                                     	</label>                                                    
@@ -487,7 +488,7 @@
                                                         <input type="text" class="form-control" ng-model="stampReporterData.srd_cav_year">
                                                     </div>
                                                     <div class="col-sm-4">
-                                                        <label>Cause of Action:&emsp;
+                                                        <label>Cause of Action <span class="text-danger"> * </span>:&emsp;
                                                         <input type="radio" ng-model="stampReporterData.srd_bench_code" value=8>Allahabad&emsp;
                                                         <input type="radio" ng-model="stampReporterData.srd_bench_code" value=9>Lucknow
                                                     	</label>                                                    
@@ -514,6 +515,9 @@
                                                  
                                                  <div class="form-group pull-in clearfix" ng-if="stampReporterData.srd_defective">
                                                  	<div class="col-sm-4">
+
+
+
                                                         <label  class="control-label">Case Type (Defective)<span class="text-danger"> * </span></label>
                                                         <select class="form-control" id="defective_case_type" name="defective_case_type"
 															ng-model="stampReporterData.defective_case_type" ng-options="caseType.ct_id as caseType.ct_name for caseType in caseTypeList">
@@ -524,7 +528,7 @@
                                                  
                                                  <div class="form-group pull-in clearfix">
                                                  	<div class="col-sm-4">
-                                						<input type="submit" value="Submit" id="Submit" ng-click="submit_file(checkList)" ng-disabled="buttonDisabled" data-loading-text="Loading..." class="btn btn-success" data-toggle="modal" />                    
+                                						<input type="submit" value="Submit" id="Submit"  ng-click="submit_file(checkList,stampReporterData.srd_intime,stampReporterData.srd_bench_code,stampReporterData.srd_cognizable,stampReporterData.srd_application)" ng-disabled="buttonDisabled" data-loading-text="Loading..." class="btn btn-success" data-toggle="modal" />                    
                                                     </div>
                                                  </div>
                                                                                             
