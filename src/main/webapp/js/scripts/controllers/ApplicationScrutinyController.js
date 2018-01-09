@@ -39,7 +39,9 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
     $scope.draftList = [];
     $scope.uploadedDocumentsList = [];
     $scope.checkList = [];
+    $scope.BsCheckList=[];
     $scope.checkListObj = [];
+    $scope.checkBsListObj=[];
     $scope.chckedIndexs = [];
 
 
@@ -67,7 +69,9 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
         getCourtFee($scope.caseId);
         getUploadedDocuments($scope.caseId);
         getCheckList($scope.caseId);
+        getBSCheckList($scope.caseId);
         getRemarkHistory($scope.caseId);
+       // getBsRemarkHistory($scope.caseId);
     }
     function getRemarkHistory(id){
 		$http.get(urlBase+ 'scrutiny/getApplicationHistory', {
@@ -79,6 +83,23 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
 		}).error(function(data, status, headers, config) {
 		});
 	}
+    
+   /* function getBsRemarkHistory(id){
+		$http.get(urlBase+ 'scrutiny/getBSApplicationHistory', {
+			params : {
+				'docId' : id
+			}
+		}).success(function(data, status, headers, config) {	            
+		          $scope.checkListBSHistory = data.modelList;	            
+		}).error(function(data, status, headers, config) {
+		});
+	}
+    */
+    
+    
+    
+    
+    
 
         function getCourtFee(id) {
         $http.get(urlBase + 'application/getCourtFee', {
@@ -126,6 +147,100 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
         }).error(function(data, status, headers, config) {});
 
     }
+    
+    function getBSCheckList() {
+        $http.get(urlBase + 'scrutiny/getBSCheckList', {
+	    	params : {
+	    		'type' : 'B'
+	    	}
+	    }).success(function(data, status, headers, config) {
+            $scope.BsCheckList = data.modelList;
+
+        }).error(function(data, status, headers, config) {});
+
+    }
+    
+    $scope.checkAllBs = function() {
+        if ($scope.selectedAllBs) {
+            $scope.selectedAllBs = true;
+        } else {
+            $scope.selectedAllBs = false;
+        }
+        angular.forEach($scope.BsCheckList, function(value, index) {
+
+            value.checkbox = $scope.selectedAllBs;
+            // $scope.bundlelist.splice($scope.bundlelist.indexOf(value), 1);
+            $scope.checkBsListObj.push(value);
+            console.log("Value in checkListObj");
+            console.log(JSON.stringify($scope.checkBsListObj));
+
+        });
+
+    };
+
+    $scope.checkedBsIndex = function(data) {
+        if ($scope.chckedIndexs.indexOf(data) === -1) {
+            $scope.chckedIndexs.push(data);
+        } else {
+            $scope.chckedIndexs.splice($scope.chckedIndexs.indexOf(data), 1);
+        }
+        console.log("checked value" + JSON.stringify($scope.chckedIndexs));
+    }
+    
+    $scope.submit_Bsfile = function(remarks) 
+    {
+    	
+    	angular.forEach($scope.BsCheckList, function(value, index) {
+            if (value.checkbox == true) {
+                $scope.checkBsListObj.push(value);
+            }
+    	});
+            
+            if($scope.checkBsListObj.length==0){
+            	
+            	alert("please check any one")
+            }
+    	
+            else{
+    var confirmbox = confirm("Do you really want to submit this application");
+   	 if (confirmbox) 
+   	 {
+        $scope.buttonDisabled = true;
+        
+        
+        $scope.entity = {
+            'checkList': $scope.checkBsListObj,
+            'ap_id': $scope.application.ap_id
+        };
+        var response = $http.post(urlBase + 'scrutiny/submit_bsapplication_file', $scope.entity);
+        response.success(function(data, status, headers, config) {
+            //debugger;
+            $scope.buttonDisabled = false;
+             if(data.response=="SUBMIT")
+             {
+                $scope.buttonDisabled = false;
+                alert("File Submited for Case no generation");
+                window.location.href=urlBase+"scrutiny/bsapplications";
+            }
+
+        });
+        response.error(function(data, status, headers, config) {
+            $scope.buttonDisabled = false;
+            alert("Error");
+        });
+   	 }
+      }
+    };    
+    
+    
+    $scope.checkedIndex = function(data) {
+        if ($scope.chckedIndexs.indexOf(data) === -1) {
+            $scope.chckedIndexs.push(data);
+        } else {
+            $scope.chckedIndexs.splice($scope.chckedIndexs.indexOf(data), 1);
+        }
+        console.log("checked value" + JSON.stringify($scope.chckedIndexs));
+    }
 
     $scope.checkAll = function() {
         if ($scope.selectedAll) {
@@ -145,15 +260,67 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
 
     };
 
-    $scope.checkedIndex = function(data) {
-        if ($scope.chckedIndexs.indexOf(data) === -1) {
-            $scope.chckedIndexs.push(data);
-        } else {
-            $scope.chckedIndexs.splice($scope.chckedIndexs.indexOf(data), 1);
-        }
-        console.log("checked value" + JSON.stringify($scope.chckedIndexs));
-    }
+    
+    $scope.submit_rejectfile = function(remarks) 
+    {
+    	 angular.forEach($scope.checkList, function(value, index) {
+             if (value.checkbox == true) {
+                 $scope.checkListObj.push(value);
+             }
+         });
+    	 
+    	 if($scope.checkListObj.length==0){
+    		   alert("please select any one")
+    	 }
+    	 else { 
+    var confirmbox = confirm("Do you really want to reject this application");
+   	 if (confirmbox) 
+   	 {
+        $scope.buttonDisabled = true;
+       
+        $scope.entity = {
+            'checkList': $scope.checkListObj,
+            'ap_id': $scope.application.ap_id
+        };
+        var response = $http.post(urlBase + 'scrutiny/reject_application_file', $scope.entity);
+        response.success(function(data, status, headers, config) {
+            //debugger;
+            $scope.buttonDisabled = false;
 
+            if (data.response == "REJECT") {
+                $scope.errorlist = data.dataMapList;
+                alert("File Sent for correction");
+                window.location.href=urlBase+"scrutiny/bsapplications";
+            } /*else {
+                $scope.buttonDisabled = false;
+                alert("File Submited for Case no generation");
+                window.location.href=urlBase+"scrutiny/applications";
+            }*/
+
+        });
+        response.error(function(data, status, headers, config) {
+            $scope.buttonDisabled = false;
+            alert("Error");
+        });
+   	 }
+    	 }
+    };
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     $scope.submit_file = function(remarks) 
     {
     var confirmbox = confirm("Do you really want to submit this application");
@@ -182,7 +349,6 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
                 $scope.buttonDisabled = false;
                 alert("File Submited for Case no generation");
                 window.location.href=urlBase+"scrutiny/applications";
-
             }
 
         });

@@ -32,7 +32,10 @@ String upload="";
 String scrutinycase="";
 String scrutinycaveat="";
 String scrutinyapplication="";
+String bsscrutinyapplication="";
 String olreport="";
+String registar="";
+
 String uri=(String) request.getAttribute("javax.servlet.forward.request_uri");
 
 if(uri.equals("/adminpanel/admin/home"))
@@ -53,6 +56,11 @@ if(uri.equals("/adminpanel/scrutiny/applications"))
 	scrutinyapplication="active";
 if(uri.equals("/adminpanel/olreport/manage"))
 	olreport="active";
+if(uri.equals("/adminpanel/scrutiny/bsapplications"))
+	bsscrutinyapplication="active";
+if(uri.equals("/adminpanel/scrutiny/registar"))
+	registar="active";
+
 
 %>
 <div id="page-container" class="fade page-sidebar-fixed page-header-fixed">
@@ -146,6 +154,24 @@ if(uri.equals("/adminpanel/olreport/manage"))
 							</a>
 					</li>
 					<% } %>
+					<% if(role.equals("BSApplicationScrutiny")){ %>
+					<li class="has-sub <%=bsscrutinyapplication %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/bsapplications">
+						<i class="fa fa-file-o"></i>
+							<span>Application</span>
+							</a>
+					</li>
+					<% } %>
+					<% if(role.equals("REGISTAR")){ %>
+					<li class="has-sub <%=registar %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/registar">
+						<i class="fa fa-file-o"></i>
+							<span>Application</span>
+							</a>
+					</li>
+					<% } %>
+					
+					
 					<li class="has-sub ">
 						<a href="javascript:;">
 						<i class="fa fa-info-circle"></i>

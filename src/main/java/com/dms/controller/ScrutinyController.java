@@ -2,7 +2,6 @@ package com.dms.controller;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
@@ -24,29 +23,24 @@ import com.dms.model.ActionResponse;
 import com.dms.model.Application;
 import com.dms.model.ApplicationCheckListMapping;
 import com.dms.model.ApplicationStage;
+import com.dms.model.BSApplicationCheckListMapping;
 import com.dms.model.CaseCheckListMapping;
 import com.dms.model.CaseFileStage;
 import com.dms.model.CaseType;
 import com.dms.model.Caveat;
 import com.dms.model.CaveatCheckListMapping;
-import com.dms.model.CaveatFileStage;
-import com.dms.model.CaveatPetitionerDetails;
-import com.dms.model.CaveatRespondentDetails;
 import com.dms.model.CaveatStage;
 import com.dms.model.CheckList;
 import com.dms.model.IndexField;
 import com.dms.model.Lookup;
-import com.dms.model.PetitionerDetails;
+import com.dms.model.RegistarVerify;
 import com.dms.model.RegisteredCaseDetails;
-import com.dms.model.RespondentDetails;
 import com.dms.model.StampReporterData;
 import com.dms.model.User;
 import com.dms.service.ApplicationService;
 import com.dms.service.CaseFileService;
 import com.dms.service.CaseFileStageService;
 import com.dms.service.CaveatService;
-import com.dms.service.EcourtAddCaseService;
-import com.dms.service.EcourtHomeService;
 import com.dms.service.LookupService;
 import com.dms.service.ScrutinyService;
 import com.dms.utility.GlobalFunction;
@@ -97,6 +91,18 @@ public class ScrutinyController
 		return "/scrutiny/applications";
 	}
 	
+	
+	@RequestMapping(value = "/bsapplications", method = RequestMethod.GET)
+	public String bsapplications() {		
+		return "/scrutiny/bsapplications";
+	}
+	
+	
+	@RequestMapping(value = "/registar", method = RequestMethod.GET)
+	public String registar() {		
+		return "/scrutiny/registar";
+	}
+	
 	@RequestMapping(value = "/cases", method = RequestMethod.GET)
 	public String cases() {		
 		return "/scrutiny/cases";
@@ -122,6 +128,15 @@ public class ScrutinyController
 		model.addAttribute("caseId", id);
 		return "/scrutiny/applicationView";
 	}
+	
+	@RequestMapping(value = "/bsapplication/{id}", method = RequestMethod.GET)
+	public String bsapplicationView(Model model, @PathVariable Integer id) {
+
+		model.addAttribute("caseId", id);
+		return "/scrutiny/bsapplicationView";
+	}
+	
+	
 	
 	@RequestMapping(value="/copyFile",method=RequestMethod.GET)
 	@ResponseBody
@@ -238,6 +253,30 @@ public class ScrutinyController
 		return jsonData;
 
 	}
+	
+	
+	@RequestMapping(value = "/getBSCheckList", method = RequestMethod.GET)
+	@ResponseBody
+	public String getBSCheckList(HttpServletRequest request) 
+	{
+		String jsonData = null;
+		String type=request.getParameter("type");
+		ActionResponse<CheckList> response = new ActionResponse<CheckList>();
+		
+		List<CheckList> cl = scrutinyService.getCheckList(type);
+		response.setResponse("TRUE");
+
+		if (response != null) {
+			response.setModelList(cl);
+			jsonData = cm.convert_to_json(response);
+
+		}
+		return jsonData;
+
+	}
+	
+	
+	
 	
 	@RequestMapping(value = "/submit_case_file", method = RequestMethod.POST,consumes = {"application/xml", "application/json"})
 	public @ResponseBody String submitCaseFile(@RequestBody RegisteredCaseDetails rcdetails,HttpSession session)
@@ -402,7 +441,7 @@ public class ScrutinyController
 
 		return jsonData;
 	 }
-
+	
 	@RequestMapping(value = "/submit_application_file", method = RequestMethod.POST,consumes = {"application/xml", "application/json"})
 	public @ResponseBody String submitApplicationFile(@RequestBody Application application,HttpSession session)
 	 {
@@ -479,6 +518,131 @@ public class ScrutinyController
 
 		return jsonData;
 	 }
+	
+	@RequestMapping(value = "/reject_application_file", method = RequestMethod.POST,consumes = {"application/xml", "application/json"})
+	public @ResponseBody String reject_application_file(@RequestBody Application application,HttpSession session)
+	 {
+		User u = (User) session.getAttribute("USER");
+
+		String jsonData = null;
+		ActionResponse<Caveat> response = new ActionResponse();
+		
+		Application app=applicationService.getByPk(application.getAp_id());
+		
+		List<BSApplicationCheckListMapping> mappingold = applicationService.getBSApplicationCheckList(application.getAp_id());
+		for(BSApplicationCheckListMapping mapping:mappingold){
+			mapping.setCm_rec_status(2);
+			scrutinyService.saveBSApplicationCheckList(mapping);
+		}
+	    if(!application.getCheckList().isEmpty())
+		{
+			for(CheckList obj:application.getCheckList())
+			{
+				if(obj.getCheckbox()==true)
+				   {
+					BSApplicationCheckListMapping cclp=new BSApplicationCheckListMapping();
+					
+					cclp.setCm_ap_mid(app.getAp_id());
+					cclp.setCm_checklist_id(obj.getC_id());
+					cclp.setCm_cr_by(u.getUm_id());
+					cclp.setCm_cr_date(new Date());
+					cclp.setCm_rec_status(1);
+					cclp.setCm_remark(obj.getC_remark());
+					scrutinyService.saveBSApplicationCheckList(cclp);					
+				   }
+			  }	
+			Lookup lkStage=lookupService.getLookup("ECOURT_STAGE", "SUPERVISIOR_DEFECTS");
+			app.setAp_assign_to(app.getAp_cr_by());
+			app.setAp_stage_lid(lkStage.getLk_id());
+			
+			applicationService.save(app);
+			
+			ApplicationStage cfs=new ApplicationStage();
+			
+			cfs.setAs_ap_mid(app.getAp_id());
+			cfs.setAs_stage_lid(lkStage.getLk_id());
+			cfs.setAs_cr_by(u.getUm_id());
+			cfs.setAs_cr_date(new Date());
+			
+			caseFileStageService.saveApplication(cfs);
+			
+			response.setResponse("REJECT");
+		}
+		  
+		jsonData=cm.convert_to_json(response);
+
+		return jsonData;
+	 }
+	
+	
+	
+	@RequestMapping(value = "/submit_bsapplication_file", method = RequestMethod.POST,consumes = {"application/xml", "application/json"})
+	public @ResponseBody String submit_bsapplication_file(@RequestBody Application application,HttpSession session)
+	 {
+		User u = (User) session.getAttribute("USER");
+
+		String jsonData = null;
+		ActionResponse<Caveat> response = new ActionResponse();
+		
+		Application app=applicationService.getByPk(application.getAp_id());
+		
+		List<BSApplicationCheckListMapping> mappingold = applicationService.getBSApplicationCheckList(application.getAp_id());
+		for(BSApplicationCheckListMapping mapping:mappingold){
+			mapping.setCm_rec_status(2);
+			scrutinyService.saveBSApplicationCheckList(mapping);
+		}
+		
+		if(!application.getCheckList().isEmpty())
+		{
+			Lookup lkStage=lookupService.getLookup("ECOURT_STAGE", "REPORTING_DONE");
+			app.setAp_assign_to(323L);
+			app.setAp_stage_lid(lkStage.getLk_id());//scrutiny done
+			
+			applicationService.save(app);
+			
+			ApplicationStage cfs=new ApplicationStage();
+			
+			cfs.setAs_ap_mid(app.getAp_id());
+			cfs.setAs_stage_lid(lkStage.getLk_id());
+			cfs.setAs_cr_by(u.getUm_id());
+			cfs.setAs_cr_date(new Date());
+			caseFileStageService.saveApplication(cfs);
+			
+			response.setResponse("SUBMIT");
+			
+		}
+	    
+		jsonData=cm.convert_to_json(response);
+
+		return jsonData;
+	 }
+	
+	
+	@RequestMapping(value = "/submit_Registar", method = RequestMethod.POST,consumes = {"application/xml", "application/json"})
+	public @ResponseBody String submit_Registar(@RequestBody Long ap_id,HttpSession session)
+	 {
+		User u = (User) session.getAttribute("USER");
+		String jsonData = null;
+		ActionResponse<Caveat> response = new ActionResponse();
+		Application app=applicationService.getByPk(ap_id);
+		
+			app.setAp_source("V");//registar verify
+			applicationService.save(app);
+			RegistarVerify rv= new RegistarVerify();
+			  rv.setRv_rec_status(1);
+			  rv.setRv_ap_mid(app.getAp_id());
+			  rv.setRv_cr_by(323L);
+			  rv.setRv_cr_date(new Date());
+			  applicationService.saveRegistar(rv);
+			response.setResponse("SUBMIT");
+		jsonData=cm.convert_to_json(response);
+
+		return jsonData;
+	 }
+	
+	
+	
+	
 	
 	@RequestMapping(value = "/getCaseList", method = RequestMethod.GET)
 	public @ResponseBody String getCaseList(HttpSession session) {
@@ -673,6 +837,31 @@ public class ScrutinyController
 		return jsonData;
 
 	}
+
+	@RequestMapping(value = "/getBsApplicationHistory", method = RequestMethod.GET)
+	@ResponseBody
+	public String getBsApplicationHistory(HttpServletRequest request) {
+
+		String id = request.getParameter("docId");
+		List<BSApplicationCheckListMapping> mapping = null;
+
+		Long doc = new Long(id);
+		ActionResponse<BSApplicationCheckListMapping> response = new ActionResponse<BSApplicationCheckListMapping>();
+		String jsonData = null;
+
+		mapping = applicationService.getBSApplicationReportingHistory(doc);
+
+		if (mapping != null) {
+			response.setModelList(mapping);
+			response.setResponse("TRUE");
+			jsonData = cm.convert_to_json(response);
+
+		}
+		return jsonData;
+
+	}
+	
+	
 	
 	@RequestMapping(value = "/getCaseTypes", method = RequestMethod.GET)
 	@ResponseBody

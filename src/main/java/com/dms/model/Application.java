@@ -67,6 +67,12 @@ public class Application {
 	@Column(name = "ap_diary_no")
 	private String ap_diary_no;
 	
+	@Column(name = "ap_source")
+	private String ap_source;
+	
+	
+	
+	
 	@OneToOne
 	@JoinColumn(name="ap_at_mid",referencedColumnName="at_id",insertable=false,updatable=false)
 	private ApplicationTypes applicationType;
@@ -244,5 +250,16 @@ public class Application {
 	public void setUserMaster(User userMaster) {
 		this.userMaster = userMaster;
 	}
+
+	public String getAp_source() {
+		return ap_source;
+	}
+
+	public void setAp_source(String ap_source) {
+		this.ap_source = ap_source;
+	}
+	
+	
+	
 	
 }

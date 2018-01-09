@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.dms.model.Application;
 import com.dms.model.ApplicationCheckListMapping;
+import com.dms.model.BSApplicationCheckListMapping;
 import com.dms.model.CaseCheckListMapping;
 import com.dms.model.CaseType;
 import com.dms.model.Caveat;
@@ -103,6 +104,24 @@ public class ScrutinyService
 		}
 		return master;
 	}
+	
+	@Transactional
+	public BSApplicationCheckListMapping saveBSApplicationCheckList(BSApplicationCheckListMapping mapping) {
+		// TODO Auto-generated method stub
+		BSApplicationCheckListMapping master = null;
+		try {
+			master = em.merge(mapping);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return master;
+	}
+	
+	
+	
+	
+	
+	
 	/*@Transactional
 	public List<RegisteredCaseDetails> getCaseDetails(Long um_id) {
 	List<RegisteredCaseDetails> rcdDetails=null;
@@ -137,7 +156,7 @@ public class ScrutinyService
 		rcdDetails= em.createNativeQuery("SELECT ap.ap_diary_no,(select ct_label from case_types  where ct_id=cfd.fd_case_type),"
 				+ " cfd.fd_case_no , cfd.fd_case_year ,ap.ap_applicant_name,(select at_name from application_types  where at_id=ap.ap_at_mid), "
 				+ "(SELECT as_cr_date from application_stage  where as_stage_lid =1000036 and as_ap_mid  =ap.ap_id order by as_id desc limit 1) as submit_time, "
-				+ "ap.ap_id FROM Application ap,case_file_details cfd  where ap.ap_fd_mid=cfd.fd_id and ap.ap_assign_to ="+um_id+" order by submit_time").getResultList();
+				+ "ap.ap_id,ap.ap_source FROM Application ap,case_file_details cfd  where ap.ap_fd_mid=cfd.fd_id and ap.ap_assign_to ="+um_id+" order by submit_time").getResultList();
 		return rcdDetails;
 	}
 

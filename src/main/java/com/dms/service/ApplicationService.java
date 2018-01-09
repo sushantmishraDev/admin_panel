@@ -20,9 +20,11 @@ import com.dms.model.ApplicationCourtFee;
 import com.dms.model.ApplicationStage;
 import com.dms.model.ApplicationTypes;
 import com.dms.model.ApplicationUploaded;
+import com.dms.model.BSApplicationCheckListMapping;
 import com.dms.model.CaseCheckListMapping;
 import com.dms.model.CaseFileStage;
 import com.dms.model.CaveatStage;
+import com.dms.model.RegistarVerify;
 import com.dms.model.RegisteredCaseDetails;
 
 
@@ -250,6 +252,21 @@ public class ApplicationService
 			result=query.getResultList();
 			return result;
 		}
+		
+		@Transactional
+		public List<BSApplicationCheckListMapping> getBSApplicationCheckList(Long ap_id) {
+			// TODO Auto-generated method stub
+			List<BSApplicationCheckListMapping> result=null;
+			Query query=null;
+			query = em.createQuery("SELECT a from BSApplicationCheckListMapping a where a.cm_rec_status=1 and a.cm_ap_mid=:id").setParameter("id", ap_id);
+			result=query.getResultList();
+			return result;
+		}
+		
+		
+		
+		
+		
 		@Transactional
 		public List<Application> searchApplicationFiles(Long stageId, String stageDate) {
 			// TODO Auto-generated method stub
@@ -322,6 +339,20 @@ public class ApplicationService
 			return result;
 		}
 
+		@Transactional
+		public List<BSApplicationCheckListMapping> getBSApplicationReportingHistory(Long ap_id) {
+			// TODO Auto-generated method stub
+			List<BSApplicationCheckListMapping> result=null;
+			Query query=null;
+			query = em.createQuery("SELECT a from BSApplicationCheckListMapping a where a.cm_ap_mid=:id").setParameter("id", ap_id);
+			result=query.getResultList();
+			return result;
+		}
+
+		
+		
+		
+		
 		public List<ApplicationStage> getStages(Long docId) {
 			// TODO Auto-generated method stub
 			List<ApplicationStage> result=null;
@@ -344,5 +375,16 @@ public class ApplicationService
 			}
 			
 			return result;
+		}
+		@Transactional
+		public void saveRegistar(RegistarVerify rv) {
+           try{
+			em.merge(rv);
+           }catch(Exception e){
+        	   e.printStackTrace();
+        	   
+           }
+           
+			
 		}
 }

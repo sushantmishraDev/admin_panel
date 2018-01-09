@@ -361,8 +361,10 @@ public class ApplicationController
 	                a.setAp_no(Integer.parseInt(casefiles[2]));
 	                a.setAp_year(Integer.parseInt(casefiles[3]));
 	                a.setAp_stage_lid(lkcaseGenerated.getLk_id());
+	                if(a.getAp_at_mid()!=3L || a.getAp_at_mid()!=25L || a.getAp_at_mid()!=42L || a.getAp_at_mid()!=46L){
+	                a.setAp_source("V");
+	                }
 	                applicationService.save(a);
-	                
 	                ApplicationStage as=new ApplicationStage();
 	    			as.setAs_ap_mid(a.getAp_id());
 	    			as.setAs_stage_lid(lkcaseGenerated.getLk_id());
