@@ -37,12 +37,14 @@ import com.dms.model.RegistarVerify;
 import com.dms.model.RegisteredCaseDetails;
 import com.dms.model.StampReporterData;
 import com.dms.model.User;
+import com.dms.model.UserRole;
 import com.dms.service.ApplicationService;
 import com.dms.service.CaseFileService;
 import com.dms.service.CaseFileStageService;
 import com.dms.service.CaveatService;
 import com.dms.service.LookupService;
 import com.dms.service.ScrutinyService;
+import com.dms.service.UserRoleService;
 import com.dms.utility.GlobalFunction;
 
 @Controller
@@ -53,6 +55,9 @@ public class ScrutinyController
 	
 	@Autowired
 	ServletContext context;
+	
+	@Autowired
+	private UserRoleService userRoleService;
 	
 	@Autowired
 	private LookupService lookupService;
@@ -594,10 +599,11 @@ public class ScrutinyController
 		
 		if(!application.getCheckList().isEmpty())
 		{
+			UserRole ur=null;
 			Lookup lkStage=lookupService.getLookup("ECOURT_STAGE", "REPORTING_DONE");
-			app.setAp_assign_to(323L);
+			  ur=userRoleService.getByUserRole("REGISTAR");
+			app.setAp_assign_to(ur.getUr_um_mid());
 			app.setAp_stage_lid(lkStage.getLk_id());//scrutiny done
-			
 			applicationService.save(app);
 			
 			ApplicationStage cfs=new ApplicationStage();
@@ -623,7 +629,9 @@ public class ScrutinyController
 	 {
 		User u = (User) session.getAttribute("USER");
 		String jsonData = null;
+		UserRole ur=null;
 		ActionResponse<Caveat> response = new ActionResponse();
+		ur=userRoleService.getByUserRole("REGISTAR");
 		Application app=applicationService.getByPk(ap_id);
 		
 			app.setAp_source("V");//registar verify
@@ -631,7 +639,7 @@ public class ScrutinyController
 			RegistarVerify rv= new RegistarVerify();
 			  rv.setRv_rec_status(1);
 			  rv.setRv_ap_mid(app.getAp_id());
-			  rv.setRv_cr_by(323L);
+			  rv.setRv_cr_by(ur.getUr_um_mid());
 			  rv.setRv_cr_date(new Date());
 			  applicationService.saveRegistar(rv);
 			response.setResponse("SUBMIT");
