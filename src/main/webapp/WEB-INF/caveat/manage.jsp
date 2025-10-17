@@ -1,4 +1,12 @@
 <jsp:include page="../content/header2.jsp"></jsp:include>  
+<%@ page import="com.dms.model.User"%>	
+<% 
+User user = null;
+if(session.getAttribute("USER")!=null)
+	 user = (User)session.getAttribute("USER");
+String unsername =user.getUsername();
+String role=user.getUserroles().get(0).getLk().getLk_longname();
+%>
 <div id="content" class="content">
   <div class="container-fluid" ng-controller="CaveatController" >
   
@@ -18,26 +26,55 @@
 							st-safe-src="masterdata"
 							class="table table-striped table-bordered nowrap table-hover" width="100%">
 								<thead>
-									<tr>
+									<tr>									
+					<% if(role.equals("CaseScrutiny")){ %>
 									<td>
+											<input type="text" class="form-control" placeholder="Case No" ng-model="search.case_no">
+										</td>
+										<td>
+											<input type="text" class="form-control" placeholder="Case Year" ng-model="search.case_year">
+										</td>
+										<% } 
+										else{%>
+										<td ng-show ="caseHide">
 											<select class="form-control" ng-model="search.stageId"
-									 			ng-options="stage.lk_id as stage.lk_longname for stage in stages">
+									 			ng-options="stage.lk_id as stage.lk_longname for stage in stages | filter : '!1000058' | filter : '!1000059'">
 												<option value="">Select Stage</option>
 											</select>
 										</td>
-										<td>
+										<td ng-show ="searchbyCC">
+										<select class="form-control"  id="hide" ng-model="search.other_hide" ng-change="hideOther()">
+											<option value="">Select Case</option>
+											<option value="hide">Search By Case Details</option>
+										</select>
+										</td>
+										<td ng-show ="caseHide">
 											<input type="text" class="form-control" placeholder="Diary No" ng-model="search.diary_no">
 										</td>
-										<td>
+										<td ng-show ="caseshow">
+										 <select class="form-control" id="ct_id" name="ct_id" ng-model="search.case_type_id"
+									 		ng-options="caseType.ct_id as caseType.ct_name for caseType in caseTypeList | orderBy:'ct_name'">
+											<option value="">Select Case Type</option>
+											</select>
+										</td>
+										
+										<td ng-show ="caseshow">
+											<input type="text" class="form-control" placeholder="Case No" ng-model="search.case_no">
+										</td>
+										<td ng-show ="caseshow">
+											<input type="text" class="form-control" placeholder="Case Year" ng-model="search.case_year">
+										</td>
+										<td ng-show ="caseHide">
 										  <input type="text" class="form-control" datepicker-popup="{{format}}" name="stageDate" ng-model="search.stageDate" required is-open="stageDate" ng-disabled="true" max-date="maxDate"  datepicker-options="dateOptions" date-disabled="disabled(date, mode)" ng-required="true" close-text="Close" show-button-bar="false" />
 				            			  <span class="input-group-addon" ng-click="open($event,'stageDate')"><i class="glyphicon glyphicon-calendar"></i></span>
 										</td>
+										<% } %>
 										<td>
 											<button id="search" type="submit" class="btn btn-primary btn-sm" ng-click="searchCaveatFiles()">Search</button>
-											<button id="search" type="submit" class="btn btn-primary btn-sm" ng-click="downloadCaseFiles()">Download CSV</button>
+											<!-- <button id="search" type="submit" class="btn btn-primary btn-sm" ng-click="downloadCaseFiles()">Download CSV</button>
 											<button type="button" class="btn btn-primary btn-sm" data-toggle="modal" data-target="#uploadCSV">
 												Upload Caveat CSV
-											</button>
+											</button> -->
 										</td>
 									</tr>
 				 
@@ -46,20 +83,22 @@
                                 <table id="data-table" class="table table-striped table-bordered">
                                     <thead>
                                         <tr>
-                                        	<th>Username</th>
+                                        	<th>Sr.<br>No</th>
+                                        	<th>Adv.Roll</th>
                                             <th>Draft No</th>
                                             <th>Diary No</th>
                                             <th>Case Type</th>
-                                            <th>Case No</th>
-                                            <th>Case Year</th>
+                                            <th>Caveat No.</th>
+                                            <th>Caveat Year</th>
                                             <th>First Petitioner</th>
                                             <th>First Respondent</th>
-                                            <th>Case Status</th>
+                                            <th>Status</th>
                                             <th>Action</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr ng-repeat="row in caveatFileList"  class="odd gradeX">
+                                        	 <td>{{$index+1}}</td>
                                              <td>{{row.userMaster.username}}</td>
                                              <td>{{row.cav_draft_no}}</td>
                                              <td>{{row.cav_diary_no}}</td>
@@ -69,7 +108,17 @@
                                              <td>{{row.petitionerDetails.cpt_name}}</td>
                                              <td>{{row.respondentDetails.crt_name}}</td>
                                              <td>{{row.caseStage.lk_longname}}</td>
-                                             <td>
+                                              <% if(role.equals("CaseScrutiny")){ %>
+                                              
+                                               <td>       
+												<button type="button" class="btn btn-primary btn-sm"  ng-click="printCaveatFile(row)">
+													Print Caveat
+												</button>
+											</td>
+                                             <%}
+                                             else {%>
+                                             
+                                             <td>                                           
 	                                             <button type="button" class="btn btn-primary btn-sm" data-toggle="modal" ng-click="getStages(row)" data-target="#stageHistory">
 													History
 												</button>
@@ -79,10 +128,14 @@
 												<button type="button" class="btn btn-primary btn-sm"  ng-click="showDocument(row)">
 													View
 												</button>
-											</td>                                             
+												<button type="button" class="btn btn-primary btn-sm"  ng-click="caveatDataView(row)">
+													DataView
+												</button>
+											</td>
+											<%} %>                                            
                                          </tr>
                                          <tr ng-show="caveatFileList.length==0">
-                                         <td colspan="10"><div class="alert alert-danger">No Records Found</div></td>
+                                         <td colspan="12"><div class="alert alert-danger">No Records Found</div></td>
                                          </tr>
                                     </tbody>
                                 </table>

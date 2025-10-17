@@ -1,7 +1,7 @@
 var edmsApp = angular.module("EDMSApp",['smart-table']);
 
 edmsApp.controller("UserMasterCtrl",['$scope','$http', function($scope,$http) {
-	var urlBase="/dms/";
+	var urlBase="/adminpanel/";
 	$scope.masterentity = {};	
 	$scope.masterdata=  [];
 	$scope.roleData=[];
@@ -13,6 +13,95 @@ edmsApp.controller("UserMasterCtrl",['$scope','$http', function($scope,$http) {
 	$scope.userpemissions=[];
 	$scope.repositories=[];
 	$scope.folders=[];
+	$scope.matchflag=false;
+	$scope.passWordData ={};
+	$scope.supervisorData={};
+	$scope.showsuperVisor =false;
+	$scope.showsuperVisorEdit =false;
+	
+	
+	$scope.getSuperVisors =function(rl,role_id){
+		console.log("roleeeeeeeeeeeeeeee",rl);
+		console.log("roleeeeeeeeeeeeeeee",role_id);
+		for(var i =0; i<rl.length; i++){
+			if(role_id == rl[i].lk_id){
+				if(rl[i].lk_longname == 'CaseScrutiny'){
+					$scope.showsuperVisor =true;
+					console.log("dataMatched");
+					
+					
+				}
+				else {
+					$scope.showsuperVisor =false;
+				}
+			}
+			
+		}
+	}
+	$scope.getSuperVisorsEdit =function(rl,role_id){
+		console.log("roleeeeeeeeeeeeeeee",rl);
+		console.log("roleeeeeeeeeeeeeeee",role_id);
+		for(var i =0; i<rl.length; i++){
+			if(role_id == rl[i].lk_id){
+				if(rl[i].lk_longname == 'CaseScrutiny'){
+					$scope.showsuperVisorEdit =true;
+					console.log("dataMatched");
+					
+					
+				}
+				else {
+					$scope.showsuperVisorEdit =false;
+				}
+			}
+			
+		}
+	}
+	function getSuperVisorsData(){
+		$http.get(urlBase+'user/getsupervisors').success(function (data) {
+        	$scope.supervisorData = data; 
+        	
+        	console.log("Dataaaaaaaaaa",$scope.supervisorData);
+        }).
+        error(function(data, status, headers, config) {
+        	console.log("Error in getting User data");
+        });
+	}
+	getSuperVisorsData();
+	
+	$scope.matchUserName = function(username){
+		console.log("Passworddddddd"+username);
+		
+		if(username){
+		
+		$scope.entity = {
+				'username' : username
+			}
+		var response = $http.post(urlBase+ 'user/matchUserName',
+				$scope.entity);
+		response.success(function(data, status, headers, config) {
+			if (data.response == "False") {
+				$scope.matchflag =true;
+				
+				
+				
+
+			} else {
+				$scope.matchflag =true;
+				bootbox.alert({
+		    	    message: "User Name Already Exists",
+		    	    className: 'rubberBand animated'
+		    	});
+				
+
+			}
+
+		});
+		response.error(function(data, status, headers, config) {
+			console.log("Error in getting Master");
+		});
+		}
+		
+	}
 	
 	getMasterdata();
 	getRoleDD();
@@ -119,7 +208,16 @@ edmsApp.controller("UserMasterCtrl",['$scope','$http', function($scope,$http) {
         });
 	};
     $scope.user_create = function(masterentity) {
-    	console.log(masterentity);
+    	console.log("user dataaaaaaaaaaaaaaaaa",masterentity);
+    	
+    	if(masterentity.confirmpassword != masterentity.password){
+    		bootbox.alert({
+	    	    message: "Password and Confirm Password not matched",
+	    	    className: 'rubberBand animated'
+	    	});
+    		return false;
+    		
+    	}
     	
     	$scope.masterentity=masterentity;
     	
@@ -140,15 +238,15 @@ edmsApp.controller("UserMasterCtrl",['$scope','$http', function($scope,$http) {
     		var response = $http.post(urlBase+'user/create',$scope.masterentity);		 
 				response.success(function(data, status, headers, config) {					
 					if(data.response=="FALSE"){					
-						$scope.errorlist=data.dataMapList;					
+						/*$scope.errorlist=data.dataMapList;					
 						$.each($scope.errorlist, function(k, v) {
 		                    $("#"+k).parent().parent().addClass('has-error');
-						});						
+						});	*/					
 					}else{		
 						$('#user_Modal').modal('hide');		
-						$scope.errorlist=[];
+						/*$scope.errorlist=[];
 						
-						$('.form-group').removeClass('has-error');
+						$('.form-group').removeClass('has-error');*/
 						
 								bootbox.alert("User created Successfully!");
 								$scope.masterdata.push(data.modelData);
@@ -166,13 +264,18 @@ edmsApp.controller("UserMasterCtrl",['$scope','$http', function($scope,$http) {
 	$scope.user_update=function(masterentity)
 	{
 		console.log(masterentity);
+		masterentity.userroles[0].ur_role_id =masterentity.um_role_id ;
 		$scope.masterentity=masterentity;
 		
-		var myDate=$scope.masterentity.um_pass_validity_date;
+		
+		
+		/*var myDate=$scope.masterentity.um_pass_validity_date;
 		myDate=myDate.split("/");
 		var newDate=myDate[1]+"/"+myDate[0]+"/"+myDate[2];
-		$scope.masterentity.um_pass_validity_date=new Date(newDate).getTime();
-		
+		$scope.masterentity.um_pass_validity_date=new Date(newDate).getTime();*/
+		if(!$scope.showsuperVisorEdit){
+			$scope.masterentity.um_supervisor_id =null;
+		}
 		var response=$http.post(urlBase+'user/update',$scope.masterentity);
 		response.success(function(data,status,headers,config){
 			if(data.response=="FALSE")
@@ -229,16 +332,25 @@ edmsApp.controller("UserMasterCtrl",['$scope','$http', function($scope,$http) {
 	
 	
 	$scope.setMasterdata = function(masterentity) {
+		$scope.matchflag =true;
+		Number(masterentity.um_mobile);
 		$scope.masterentity = angular.copy(masterentity);
 		
-		if($scope.masterentity.userroles.length>0)
+		
+		if($scope.masterentity.userroles.length>0){
 			$scope.masterentity.um_role_id= $scope.masterentity.userroles[0].ur_role_id;
+		}
+		if($scope.masterentity.um_supervisor_id){
+			console.log("condition trueeeee",$scope.masterentity.um_supervisor_id);
+			$scope.showsuperVisorEdit =true;
+		}
 	};
     
 
 	$scope.resetModel=function()
 	{
 		$scope.masterentity.rec_status=1;
+		$scope.matchflag =false;
 		$scope.masterentity={};		
 		$('.form-group').removeClass('has-error');	
 		$scope.index=-1;
@@ -246,38 +358,49 @@ edmsApp.controller("UserMasterCtrl",['$scope','$http', function($scope,$http) {
 	};
     
 
-	$scope.Refresherrorlist=function()
+	$scope.Refresherrorlist=function(data)
 	{
 		$scope.errorlist = null;
+		$scope.passWordData =angular.copy(data);
 	};
 
 	$scope.changePassword = function(data) {
 		//alert(1);
 		console.log(data);
-		console.log("********");
-
+		console.log("********",$scope.passWordData);
 				
 			$scope.password;
 			$scope.confirmpassword;
-			$scope.entity={'password':$scope.password,'confirmpassword':$scope.confirmpassword}
+			if($scope.password != $scope.confirmpassword){
+	    		bootbox.alert({
+		    	    message: "Password and Confirm Password not matched",
+		    	    className: 'rubberBand animated'
+		    	});
+	    		return false;
+	    		
+	    	}
+			$scope.entity={'um_id':$scope.passWordData.um_id ,'password':$scope.password,'confirmpassword':$scope.confirmpassword}
 		
 
-		var response = $http.post(urlBase+'user/changepassword',
+		var response = $http.post(urlBase+'user/changepasswordfromadmin',
 				$scope.entity);
 		response.success(function(data, status, headers, config) {
 			if (data.response == "TRUE") {
-			
-				$('#pass_Modal').modal('hide');		
+				$scope.passWordData={};
+				$('#pass_Modal').modal('hide');
+				/*$('#pass_Modal').modal('hide');		
 				$scope.errorlist=null;
-				$('.form-group').removeClass('has-error');
+				$('.form-group').removeClass('has-error');*/
 				bootbox.alert("Password changed Successfully!");
+				$scope.masterdata.push(data.modelData);
+				getMasterdata();
 				
 				//$scope.errorlist = [];
 				//$scope.ansDetails = {};
 
 			} else {
 
-				$scope.errorlist = data.dataMapList;
+				/*$scope.errorlist = data.dataMapList;*/
 				/*$.each($scope.errorlist, function(k, v) {
 					$("#" + k).parent().parent().addClass('has-error');
 				});*/

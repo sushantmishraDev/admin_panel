@@ -9,6 +9,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 @Entity
 @Table(name="court_fee")
@@ -24,11 +25,17 @@ public class CourtFee {
    @Column(name="cf_receipt_no")
    private String cf_receipt_no;
    
+   @Column(name="cf_locked_by")
+   private String cf_locked_by;
+   
    @Column(name="cf_amount")
     private Long  cf_amount;
    
    @Column(name="cf_date")
 	private Date  cf_date;
+   
+   @Transient
+   private String cfDate;
 	
    
 	@Column(name="cf_rcd_mid")
@@ -44,6 +51,9 @@ public class CourtFee {
 	@Column(name="cf_cr_date")
 	private Date  cf_cr_date;
 	
+	@Column(name="cf_locking_date")
+	private Date  cf_locking_date;
+	
 	
 	@Column(name="cf_mod_by")
 	private Long  cf_mod_by;
@@ -54,8 +64,42 @@ public class CourtFee {
 	
 	
 
+	@Transient
+	private String status;
 	
 	
+	
+	
+	public Date getCf_locking_date() {
+		return cf_locking_date;
+	}
+
+
+	public void setCf_locking_date(Date cf_locking_date) {
+		this.cf_locking_date = cf_locking_date;
+	}
+
+
+	public String getStatus() {
+		return status;
+	}
+
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+
+	public String getCf_locked_by() {
+		return cf_locked_by;
+	}
+
+
+	public void setCf_locked_by(String cf_locked_by) {
+		this.cf_locked_by = cf_locked_by;
+	}
+
+
 	public Long getCf_id() {
 		return cf_id;
 	}
@@ -107,6 +151,17 @@ public class CourtFee {
 
 	public Integer getCf_rec_status() {
 		return cf_rec_status;
+	}
+	
+
+
+	public String getCfDate() {
+		return cfDate;
+	}
+
+
+	public void setCfDate(String cfDate) {
+		this.cfDate = cfDate;
 	}
 
 

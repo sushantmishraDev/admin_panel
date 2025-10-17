@@ -26,30 +26,41 @@ String role=user.getUserroles().get(0).getLk().getLk_longname();
                         </div>
                         <div class="panel-body">
                             <div class="table-responsive">
-                                <table id="data-table" class="table table-striped table-bordered" ng-init="getApplicationList()">
+                                <table id="data-table" class="table table-striped table-bordered" ng-init="getBsApplicationList()">
                                     <thead>
-                                        <tr>
+                                         <tr>
+                                        	<th>Sr.<br>No</th>
+                                        	<!-- <th>Draft No</th> -->
                                             <th>Diary No</th>
                                             <th>Case Type</th>
-                                            <th>Case No</th>
-                                            <th>Case Year</th>
-                                            <th>Applicant Name</th>
-                                            <th>Application Type</th>
+                                            <!-- <th>Case No</th>
+                                            <th>Case Year</th> -->
+                                             <th>Party Name</th>
+                                            <th>Applicant Name/Application Type</th>
                                             <th>Submit Timing</th>
-                                            <th>Action</th>                                            
+                                            <th>Action</th> 
+                                           <!--  <th>Move To BS</th>    -->                                        
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr  ng-repeat="row in draftList"  class="odd gradeX">
-                                             <td>{{row[0]}}</td>
+                                        <tr  ng-repeat="row in appList"  class="odd gradeX">
+                                        	<td style="width:10px;">{{$index+1}}</td>
+                                             <!-- <td>{{row[0]}}</td> -->
                                              <td>{{row[1]}}</td>
-                                             <td>{{row[2]}}</td>
-                                             <td>{{row[3]}}</td>  
-                                             <td>{{row[4]}}</td>                                        
-                                             <td>{{row[5]}}</td>
-                                             <td>{{row[6] | date:"dd/MM/yyyy HH:mm:ss"}}</td>
+                                             <td>{{row[2]}} / {{row[3]}} / {{row[4]}}</td>
+                                            <!--  <td>{{row[3]}}</td>  
+                                             <td>{{row[4]}}</td> -->                                        
+                                             <td style="width:10px;">{{row[5]}} <br>v/s<br>{{row[6]}}</td>
+                                             <td>{{row[7]}} / <br>{{row[8]}}</td>
+                                             <td>{{row[9] | date:"dd/MM/yyyy HH:mm:ss"}}</td>
                                               <td>                               
-                                             	<button  class="btn btn-success" ng-click="previewBsApplicationDetails(row[7])">Preview</button>
+												 <% if(user.getUm_id()==9)
+												{ %>
+												<button  class="btn btn-success" ng-click="ReStempCaseView(row[7])">Preview</button>
+												<% }
+												else{ %>
+												<button  class="btn btn-success" ng-click="previewBsApplicationDetails(row[10])">Preview</button>
+												<%} %>
                                         	</td>
                                           </tr>
                                     </tbody>

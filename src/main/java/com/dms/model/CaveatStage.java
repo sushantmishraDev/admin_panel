@@ -40,6 +40,10 @@ public class CaveatStage
     
 	@JoinColumn(name = "cs_stage_lid",insertable = false, updatable = false)
 	private Lookup lkStage;
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "cs_cr_by",insertable = false, updatable = false)
+	private User userMaster;
 
 	public Long getCs_id() {
 		return cs_id;
@@ -87,6 +91,14 @@ public class CaveatStage
 
 	public void setLkStage(Lookup lkStage) {
 		this.lkStage = lkStage;
+	}
+
+	public User getUserMaster() {
+		return userMaster;
+	}
+
+	public void setUserMaster(User userMaster) {
+		this.userMaster = userMaster;
 	}
 
 	

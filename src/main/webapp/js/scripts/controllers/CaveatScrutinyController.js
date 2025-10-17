@@ -46,6 +46,114 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
     $scope.caseId = $('#caseId').val();
     
     
+    $scope.document_name= $('#document_name').val();
+    var url = urlBase+'uploads/' +'cav_'+ $scope.document_name+".pdf";
+  	DEFAULT_URL = url;
+  	console.log("default urlllllllllllllllllllllllllllllll",DEFAULT_URL);
+  	
+  	
+  	
+ 	 PDFViewerApplication.open(DEFAULT_URL);
+  	
+  	
+  	
+  	
+  	$scope.open1 = function($event,type) {
+	    $event.preventDefault();
+	    $event.stopPropagation();
+	    
+	    if(type=="fromDate1")
+	    	$scope.fromDate1= true;
+	    if(type=="toDate1")
+	    	$scope.toDate= true;
+	};
+  	
+  	
+  	$scope.showSubDocument=function(sd_id,$index,doc_type){
+  		console.log("subDocument"+$scope.subDocuments);
+  		if(doc_type.valueOf()[$index].checked==false){
+  		    $scope.personColour = { 'color': 'blue' };
+  		    doc_type.valueOf()[$index].checked=true;
+  		}
+  		if(doc_type.valueOf()[$index].checkBoxValue ==false){
+  			doc_type.valueOf()[$index].checkBoxValue= true;
+  		}
+  		
+  		
+  		/*console.log(sd_id);
+  		console.log($scope.subDocuments);
+  		
+  		if(doc_type.valueOf()[$index].checked==false){
+  		    $scope.personColour = { 'color': 'blue' };
+  		    doc_type.valueOf()[$index].checked=true;
+  		}*/
+  		
+  		
+  /*		if(doc_type=='St. Rep.' || doc_type=='ORD' || doc_type=='Off. Rep.')
+  		if($scope.orderData[$index].isColor==false){
+  		    $scope.personColour = { 'color': 'blue' };
+  		    $scope.orderData[$index].isColor=true;
+  		}
+  		
+  		if(doc_type=='petition'){
+  			if($scope.petitionsData[$index].checked==false){
+  			    $scope.personColour = { 'color': 'blue' };
+  			    $scope.petitionsData[$index].checked=true;
+  			}
+  			}
+  		
+  		if(doc_type=='coun_affidavit'){
+  			if($scope.coun_affidavits[$index].checked==false){
+  			    $scope.personColour = { 'color': 'blue' };
+  			    $scope.petitionsData[$index].checked=true;
+  			}
+  			}*/
+  		
+  		$http.get(urlBase+'casefile/subdocument/'+sd_id).success(function (data) {
+  	    	$scope.sample=data.modelData;
+  	    	DEFAULT_URL=urlBase+'uploads/' +data.modelData.document_name+".pdf";
+  			console.log($scope.document_name);
+  			PDFViewerApplication.open(DEFAULT_URL);
+  			console.log(DEFAULT_URL);
+  	      }).
+  	      error(function(data, status, headers, config) {
+  	      	console.log("Error in getting sub documents");
+  	      });
+
+  	};
+  	
+  	
+  	 function topFunction() {
+  	    	/*console.log("top function invokedddddddddddddd");
+  	    	console.log("document element",document.documentElement);
+  	    	console.log("value of scroll",document.documentElement.scrollTop);*/
+  	    	  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+  	    	  console.log("value of scroll",document.documentElement.scrollTop);
+  	    	}
+  	    
+  	    topFunction();
+  	    var x=document.documentElement;
+  	    
+  	  //  x.addEventListener("click",topFunction); 
+  	    
+  	    function myFunction() {
+  	    	  myVar = setTimeout(topFunction,1000);
+  	    	}
+  	    
+  	  // myFunction();
+  	    
+  	   /* document.addEventListener("DOMContentLoaded", function() {
+  	    	function topFunction() {
+  		    	console.log("top function invokedddddddddddddd");
+  		    	console.log("document element",document.documentElement);
+  		    	console.log("value of scroll",document.documentElement.scrollTop);
+  		    	  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+  		    	  console.log("value of scroll",document.documentElement.scrollTop);
+  		    	}
+  	    	});*/
+    
+    
+    
     if ($scope.caseId != null && $scope.caseId != undefined)
         getRegisterCaveat($scope.caseId);
 
@@ -58,6 +166,16 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
         }).success(function(data, status, headers, config) {
 
             $scope.caveat = data.modelData;
+            $scope.caveatCrimeDetails=$scope.caveat.caveatCrimeDetails;
+            $scope.caveatStDetails=$scope.caveat.caveatStDetails;
+            console.log($scope.caveatCrimeDetails.length);
+            if($scope.caveatCrimeDetails.length==0 && $scope.caveat.cav_case_type!="civil"){
+            	$scope.add_more();
+            }
+            if($scope.caveatStDetails.length==0 && $scope.caveat.cav_case_type!="civil"){
+            	$scope.add_more_stDetails(); 
+            }	
+            console.log( $scope.caveat);
             getEditData();
         }).error(function(data, status, headers, config) {});
 
@@ -116,12 +234,25 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
             }
         }).success(function(data, status, headers, config) {
             $scope.courtFeeList = data.modelList;
+            $scope.status=data.data;
 
 
 
         }).error(function(data, status, headers, config) {});
 
     }
+    
+	$scope.lockReciept = function(courtFee) {
+		var response = $http.post(urlBase
+				+ 'caveat/lockCourtFee',
+				courtFee);
+		response
+				.success(function(data, status,
+						headers, config) {
+					alert(data.data);
+
+				});
+	}
 
     function getUploadedDocuments(id) {
         $http.get(urlBase + 'caveat/getUploadedDocuments', {
@@ -154,6 +285,20 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
         }).error(function(data, status, headers, config) {});
 
     }
+    
+    getLowerCourtList();
+	
+	 function getLowerCourtList()
+	 {
+			$http.get(urlBase+'scrutiny/getLowerCourtList').
+	        success(function (data) {
+	        	$scope.lowerCourtList=data.modelList;
+	        	
+	        }).
+	        error(function(data, status, headers, config) {
+	        	console.log("Error in getting tree data");
+	        });
+		};
 
     $scope.checkAll = function() {
         if ($scope.selectedAll) {
@@ -181,6 +326,90 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
         }
         console.log("checked value" + JSON.stringify($scope.chckedIndexs));
     }
+    
+    getDistrictList();
+	 function getDistrictList()
+	 {
+			$http.get(urlBase+'scrutiny/getDistrictList').
+	        success(function (data) {
+	        	$scope.districtList=data.modelList;
+	        	
+	        }).
+	        error(function(data, status, headers, config) {
+	        	console.log("Error in getting tree data");
+	        });
+		};
+		
+		getPoliceStsn();
+		 function getPoliceStsn()
+		 {
+				$http.get(urlBase+'scrutiny/getPoliceStsn').
+		        success(function (data) {
+		        	$scope.policeStn=data.modelList;
+		        	
+		        }).
+		        error(function(data, status, headers, config) {
+		        	console.log("Error in getting tree data");
+		        });
+			};
+		/*	$scope.caveatCrimeDetails= [{
+				'ccd_rec_status': 1
+			}];*/
+			
+			$scope.add_more_stDetails = function(){
+				$scope.caveatStDetails.push({
+					'csd_cav_mid': $scope.caveat.cav_id,
+				     'csd_rec_status': 1
+				});
+			} 
+			
+			$scope.add_more = function(){
+				$scope.caveatCrimeDetails.push({
+					'ccd_cav_mid': $scope.caveat.cav_id,
+				     'ccd_rec_status': 1
+				});
+			} 
+			
+			$scope.removeColumn = function(index) {
+				$scope.counter--;
+
+				if (index != 0 || index==0) {
+					
+					/*$scope.sb_ap_id = $scope.subapplications[index].sb_ap_id;
+					 $http({method : 'DELETE',url : urlBase + 'scrutiny/deleteSubApplication/' + $scope.sb_ap_id + '/'
+						}).success(function(data) {
+							   if(data.response=="TRUE")
+							   {
+								   console.log($scope.data);
+							   }
+						});	*/					
+					$scope.caveatStDetails.splice(index, 1);
+				//	$scope.addFieldFlag = false;
+				}
+				else{
+					$scope.csd_id = $scope.caveatStDetails[index].csd_id;
+					$scope.caveatStDetails.splice(index, 1);
+				}
+				console.log(index);
+			};
+			
+			getLowerCourtCaseTypes();
+			
+			 function getLowerCourtCaseTypes()
+			 {
+				
+					$http.get(urlBase+'scrutiny/getLowerCourtCaseTypes').
+			        success(function (data) {
+			        	$scope.lowerCourtCaseTypes=data.modelList;
+			        	
+			        }).
+			        error(function(data, status, headers, config) {
+			        	console.log("Error in getting tree data");
+			        });
+				};
+				
+				
+				
 
     $scope.submit_file = function(remarks) 
     {
@@ -193,11 +422,18 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
                 $scope.checkListObj.push(value);
             }
         });
-        $scope.entity = {
+        
+      //  $scope.caveat.checkListObj =[];
+        $scope.caveat.caveatCrimeDetails=$scope.caveatCrimeDetails;
+        $scope.caveat.caveatStDetails=$scope.caveatStDetails;
+        $scope.caveat.checkList=$scope.checkListObj;
+        
+        
+        /*$scope.cav = {
             'checkList': $scope.checkListObj,
             'cav_id': $scope.caveat.cav_id
-        };
-        var response = $http.post(urlBase + 'scrutiny/submit_caveat_file', $scope.entity);
+        };*/
+        var response = $http.post(urlBase + 'scrutiny/submit_caveat_file', $scope.caveat);
         response.success(function(data, status, headers, config) {
             //debugger;
             $scope.buttonDisabled = false;
@@ -206,9 +442,15 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
                 $scope.errorlist = data.dataMapList;
                 alert("File Sent for correction");
                 window.location.href=urlBase+"scrutiny/caveats";
-            } else {
+            } else if(data.response == "Api fail") {
                 $scope.buttonDisabled = false;
-                alert("File Submited for Case no generation");
+                alert("File Submited But Case no Not Generated");
+                window.location.href=urlBase+"scrutiny/caveats";
+
+            }
+            else {
+                $scope.buttonDisabled = false;
+                alert("File Submited and Case no Generated");
                 window.location.href=urlBase+"scrutiny/caveats";
 
             }

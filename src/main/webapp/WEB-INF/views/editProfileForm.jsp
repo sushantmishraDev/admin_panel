@@ -20,17 +20,23 @@ role="form">
 	  </div> -->
 	
 		<div class="form-group" >
+		<label class="control-label col-md-5 col-sm-5 for="password"><h5>Old Password:</h5></label>
+       			<div class="col-md-6 col-sm-6">
+				       <input class="form-control" type="password" id="old_password" name="old_password" placeholder="Old Password" ng-model="old_password" ng-blur="matchOldPassword()" required  />
+					   <span ng-show="changePasswordForm.old_password.$error.required && changePasswordForm.old_password.$dirty && changePasswordForm.old_password.$touched">required</span>
+					    <br />
+				</div>
        			<label class="control-label col-md-5 col-sm-5 for="password"><h5>New Password:</h5></label>
        			<div class="col-md-6 col-sm-6">
-				       <input class="form-control" type="password" id="password" name="password" placeholder="New Password" ng-model="passwordn" required  />
-					   <span ng-show="changePasswordForm.password.$error.required && changePasswordForm.password.$dirty">required</span>
+				       <input class="form-control" type="password" id="passwordn" name="passwordn" placeholder="New Password" ng-model="passwordn" required  />
+					   <span ng-show="changePasswordForm.passwordn.$error.required && changePasswordForm.passwordn.$dirty">required</span>
 					    <br />
 				</div>
 							       
 				<label class="control-label col-md-5 col-sm-5 for="passwordc"><h5>Confirm Password:</h5></label>
 				<div class="col-md-6 col-sm-6">
-				     <input  class="form-control" type="password" id="passwordc" name="passwordc" placeholder="Confirm Password" ng-model="passwordcn" required  />
-				     <span ng-show="changePasswordForm.passwordc.$error.required && changePasswordForm.passwordc.$dirty">Please confirm your password.</span>
+				     <input  class="form-control" type="password" id="passwordcn" name="passwordcn" placeholder="Confirm Password" ng-model="passwordcn" required  />
+				     <span ng-show="changePasswordForm.passwordcn.$error.required && changePasswordForm.passwordcn.$dirty">Please confirm your password.</span>
 				     <br />
 				</div>						
 		</div>

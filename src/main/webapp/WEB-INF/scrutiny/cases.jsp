@@ -29,11 +29,12 @@ String role=user.getUserroles().get(0).getLk().getLk_longname();
                                 <table id="data-table" class="table table-striped table-bordered" ng-init="getCaseList()" >
                                     <thead>
                                         <tr>
+                                        	<th>Sr.<br>No</th>
  	                                        <th>Draft No</th>
                                             <th>Diary No</th>
+                                            <th>Case Type</th>
                                             <th>First Petitioner</th>
                                             <th>First Respondent</th>
-                                            <th>Case Type</th>
                                             <th>Submit Timing</th>
                                             <th>Action</th>
                                             
@@ -41,13 +42,15 @@ String role=user.getUserroles().get(0).getLk().getLk_longname();
                                     </thead>
                                     <tbody>
                                         <tr  ng-repeat="row in draftList" class="odd gradeX">
+                                        	<td>{{$index+1}}</td>
                                         	 <td>{{row[0]}}</td>
-                                             <td>{{row[1]}}</td>
+                                             <td>{{row[1]}} </br>
+                                              <div class ="text-danger" ng-show ="'{{row[7]}}' == 'N'">Case not related to Ecourt</div></td> </td>
+                                             <td>{{row[4]}}</td>
                                              <td>{{row[2]}}</td>
                                              <td>{{row[3]}}</td>                                          
-                                             <td>{{row[4]}}</td>
                                              <td>{{row[5] | date:"dd/MM/yyyy HH:mm:ss"}}</td>
-                                             <td><button class="btn btn-success" ng-click="previewCaseDetails(row[6])">Preview</button></td>
+                                             <td><button ng-show ="$index<1 || row[8] !=null" class="btn btn-success" ng-click="previewCaseDetails(row[6])">Preview</button></td>
                                           </tr>
                                     </tbody>
                                 </table>
@@ -67,7 +70,7 @@ String role=user.getUserroles().get(0).getLk().getLk_longname();
 	</body>
 	<% //if(role.equals("Advocate") || role.equals("InPerson")){ %>
 		<script type="text/javascript"
-			src="${pageContext.request.contextPath}/js/scripts/controllers/ScrutinyController.js"></script>
+			src="${pageContext.request.contextPath}/js/scripts/controllers/ScrutinyController.js?v=3"></script>
 	<script src="${pageContext.request.contextPath}/assets/js/apps.min.js"></script>
 	<script>
 		$(document).ready(function() {

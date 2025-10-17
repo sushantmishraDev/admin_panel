@@ -272,11 +272,66 @@ public class GlobalFunction {
         return String.valueOf(password);
 	}
 	
+	public String sendSMS(String url,String mob_no,String smstext,String tmpid)
+	{
+		String result=null;
+	    RestTemplate restTemplate=new RestTemplate();
+	    String text=url+"?validmob="+mob_no+"&validmsg="+smstext+"&tmpid="+tmpid;
+	    System.out.println("url "+text);
+	    String res= sendBSNLSMS(url,mob_no,smstext,tmpid);
+	    
+	    if(tmpid.equals("1107166523235966630") ) {
+	    
+	    	result=restTemplate.getForObject("http://192.168.0.35/hcsmsemail_new/efsms1.php?validmob="+mob_no+"&validmsg="+smstext+"&tmpid="+tmpid, String.class);
+	    }else {
+	    
+	    result=restTemplate.getForObject(url+"?validmob="+mob_no+"&validmsg="+smstext+"&tmpid="+tmpid, String.class);
+	    }
+	    /*result=restTemplate.getForObject(url+"?validmob="+mob_no+"&validmsg="+smstext, String.class);*/
+	    
+	    return result;
+	}
+	
 	public String sendSMS(String url,String mob_no,String smstext)
 	{
 		String result=null;
 	    RestTemplate restTemplate=new RestTemplate();
+	    String text=url+"?validmob="+mob_no+"&validmsg="+smstext;
+	    System.out.println("url "+text);
+	    /*result=restTemplate.getForObject(url+"?validmob="+mob_no+"&validmsg="+smstext+"&tmpid="+tmpid, String.class);*/
 	    result=restTemplate.getForObject(url+"?validmob="+mob_no+"&validmsg="+smstext, String.class);
+	 
+	    return result;
+	}
+	
+	
+	public String sendBSNLSMS(String url,String mob_no,String smstext,String tmpid)
+	{
+		String result=null;
+	    RestTemplate restTemplate=new RestTemplate();
+	   /* smstext=smstext.replace("&", "and");*/
+	    /*String text=url+"?validmob="+mob_no+"&validmsg="+smstext+"&tmpid="+tmpid;*/
+	    String text="https://vsms.minavo.in/api/singlesms.php?auth_key=92faefae-ae33-4921-a161-5c9bb103a7db&mobilenumber="+mob_no+"&message="+smstext+"- Allahabad High Court&sid=HCALLD&mtype=N&template_id="+tmpid;
+	    
+	    
+	    System.out.println("url :"+text);
+	    /*result=restTemplate.getForObject(url+"?validmob="+mob_no+"&validmsg="+smstext+"&tmpid="+tmpid, String.class);*/
+	    
+	    if(tmpid.equals("1107166523235966630") ) {
+	    	/*result=restTemplate.getForObject("https://vsms.minavo.in/api/singlesms.php?auth_key=92faefae-ae33-4921-a161-5c9bb103a7db&mobilenumber="+mob_no+"&message="+smstext+"&sid=HCALLD&mtype=N&template_id="+tmpid, String.class);*/
+	    	result=restTemplate.getForObject("http://103.234.185.173/api/swsendnk.asp?username=HCALLD&pass=4yFqGgEwjbzC&sender=HCALLD&sendto="+mob_no+"&templateID="+tmpid+"&message="+smstext, String.class);
+	    }
+	    else {
+	    /*result=restTemplate.getForObject("https://vsms.minavo.in/api/singlesms.php?auth_key=92faefae-ae33-4921-a161-5c9bb103a7db&mobilenumber="+mob_no+"&message="+smstext+"- Allahabad High Court&sid=HCALLD&mtype=N&template_id="+tmpid, String.class);*/
+	      result=restTemplate.getForObject("http://103.234.185.173/api/swsendnk.asp?username=HCALLD&pass=4yFqGgEwjbzC&sender=HCALLD&sendto="+mob_no+"&templateID="+tmpid+"&message="+smstext+"- Allahabad High Court", String.class);
+		     
+	    }
+	    if(result.contains("message sent successfully")) {
+	    	result="1";
+	    }
+	    else {
+	    	result="0";
+	    }
 	    return result;
 	}
 }

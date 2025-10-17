@@ -5,13 +5,17 @@ import java.util.Date;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.JoinColumns;
+import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 @Entity
 @Table(name="act_details")
@@ -65,14 +69,48 @@ public class ActDetails {
 	  private String act_type;
 	  
 	  
+	  
+	  
 	  @Column(name="act_rcd_mid")
 	  private Long act_rcd_mid;
 	  
-	  @OneToOne(cascade = CascadeType.PERSIST)
-	  @JoinColumn(name = "act_code",insertable = false, updatable = false)
+	 /* @OneToOne(cascade = CascadeType.PERSIST)
+	  @JoinColumn(name = "act_code",insertable = false, updatable = false)*/
+	  @Transient
 	  private ActMaster actMaster;
 	  
+	/*  @ManyToOne(fetch = FetchType.LAZY)
+	
+	  @JoinColumns({
+			        @JoinColumn(updatable=false,insertable=false, name="act_section", referencedColumnName="section"),
+			        @JoinColumn(updatable=false,insertable=false, name="act_code", referencedColumnName="act_code")
+			    })*/
+	 /* @OneToOne(cascade = CascadeType.PERSIST)
+	  @JoinColumn(name = "act_section", referencedColumnName = "section", insertable = false, updatable = false)
+	  private ActsectionMaster actMaster2;
+	  */
 	  
+	  @Transient
+	  private ActsectionMaster actMaster2;
+	  
+	  
+	  
+	public ActMaster getActMaster() {
+		return actMaster;
+	}
+
+	public void setActMaster(ActMaster actMaster) {
+		this.actMaster = actMaster;
+	}
+
+	public ActsectionMaster getActMaster2() {
+		return actMaster2;
+	}
+
+	public void setActMaster2(ActsectionMaster actMaster2) {
+		this.actMaster2 = actMaster2;
+	}
+
 	public Long getAct_id() {
 		return act_id;
 	}
@@ -192,13 +230,13 @@ public class ActDetails {
 		this.act_code = act_code;
 	}
 
-	public ActMaster getActMaster() {
+/*	public ActMaster getActMaster() {
 		return actMaster;
 	}
 
 	public void setActMaster(ActMaster actMaster) {
 		this.actMaster = actMaster;
-	}
+	}*/
 	  
 	  
 	  

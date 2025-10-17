@@ -226,6 +226,8 @@ public class LookupService {
 		}
 	}
 	
+	
+	
 	@Transactional
 	public List<Lookup> getAllCaseType(String setname) {
 		List<Lookup> result = new ArrayList<Lookup>() ;

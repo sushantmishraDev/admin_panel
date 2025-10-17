@@ -9,7 +9,9 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.dms.model.ActionResponse;
+import com.dms.model.ApplicationTypes;
 import com.dms.model.Lookup;
+import com.dms.service.ApplicationService;
 import com.dms.service.LookupService;
 import com.dms.utility.GlobalFunction;
 
@@ -21,6 +23,9 @@ public class MasterController {
 	private GlobalFunction globalfunction;
 	@Autowired
 	private LookupService lookupService;
+	
+	@Autowired
+	private ApplicationService applicationService;
 	
 	public MasterController() {
 		// TODO Auto-generated constructor stub
@@ -38,5 +43,19 @@ public class MasterController {
 		
 		return jsonData;
 
+	}
+	
+	@RequestMapping(value = "/getapplications", method = RequestMethod.GET)
+	public @ResponseBody String getApplicationList() {
+		String jsonData = "";
+		ActionResponse<ApplicationTypes> response = new ActionResponse<>();
+		List<ApplicationTypes> applicationTypes = applicationService.getApplicationTypes();
+
+		if (applicationTypes != null) {
+			response.setModelList(applicationTypes);
+			jsonData = globalfunction.convert_to_json(response);
+		}
+
+		return jsonData;
 	}
 }

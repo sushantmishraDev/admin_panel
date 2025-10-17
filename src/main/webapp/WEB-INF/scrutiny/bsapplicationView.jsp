@@ -2,12 +2,12 @@
 
 <div id="content" class="content" ng-controller="scrutinyViewController">
    <div class="row">
-<div class="col-md-12">
+<div class="col-md-4">
 			        <div class="panel-group" id="accordion">
 			        <div class="panel panel-inverse overflow-hidden">
 							<div class="panel-heading">
 								<h3 class="panel-title">
-									<a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
+									<!-- <a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseThree"> -->
 									    <i class="fa fa-plus-circle pull-right"></i> 
 										Application Details
 									</a>
@@ -19,24 +19,18 @@
                                 <table id="data-table" class="table table-striped table-bordered">
                                     <thead>
                                         <tr>
-                                            <th>Draft No</th>
                                             <th>Diary No</th>
-                                            <th>Case Type</th>
-                                            <th>Case No</th>
-                                            <th>Case Year</th>
+                                            <th>CaseType/ No/Year</th>
                                             <th>Applicant Name</th>
                                             <th>Application Type</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr class="odd gradeX">
-                                             <td>{{application.ap_draft_no}}</td>
                                              <td>{{application.ap_diary_no}}</td>
-                                             <td>{{application.caseFileDetail.caseType.ct_label}}</td>
-                                             <td>{{application.caseFileDetail.fd_case_no}}</td>
-                                             <td>{{application.caseFileDetail.fd_case_year}}</td>
+                                             <td>{{application.caseFileDetail.caseType.ct_label}}/{{application.caseFileDetail.fd_case_no}}/{{application.caseFileDetail.fd_case_year}}</td>
                                              <td>{{application.ap_applicant_name}}</td> 
-                                             <td>{{application.applicationType.at_name}}</td>
+                                             <td>1.&nbsp{{application.applicationType.at_name}}<br><span ng-repeat="subapp in application.subApplication">{{$index+2}}.&nbsp {{subapp.applicationType.at_name}}.&nbsp <br></td>
                                           </tr>
                                     </tbody>
                                 </table>
@@ -46,9 +40,10 @@
 						</div>
 		       		<div class="panel panel-inverse overflow-hidden">
 					<input type="hidden" class="form-control" value=${caseId } id="caseId" name="caseId">
+					 <input type="hidden" class="form-control" value=${document_name} id="document_name" name="document_name">
 						<div class="panel-heading">
 							<h3 class="panel-title">
-								<a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseSeven">
+								<!-- <a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseSeven"> -->
 								    <i class="fa fa-plus-circle pull-right"></i> 
 									E-Court Fee Details
 								</a>
@@ -81,7 +76,7 @@
 					<div class="panel panel-inverse overflow-hidden">
 						<div class="panel-heading">
 							<h3 class="panel-title">
-								<a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseEight">
+								<!-- <a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseEight"> -->
 								    <i class="fa fa-plus-circle pull-right"></i> 
 									Uploaded Documents
 								</a>
@@ -119,7 +114,7 @@
 						 <div class="panel panel-inverse overflow-hidden">
 							<div class="panel-heading">
 								<h3 class="panel-title">
-									<a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseEleven">
+									<!-- <a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseEleven"> -->
 									    <i class="fa fa-plus-circle pull-right"></i> 
 										Defects History
 									</a>
@@ -140,7 +135,7 @@
                                                                   <tr ng-repeat="row in checkListHistory" class="odd gradeX">
                                                                                         <td>{{row.checklist.name}}</td>
                                                                                         <td>{{row.cm_remark}}</td>   
-                                                                                <td><td>{{row.cm_cr_date | date:"dd/MM/yyyy"}}</td></td>          
+                                                                                <td>{{row.cm_cr_date | date:"dd/MM/yyyy"}}</td>          
                                                                   </tr>
                                                             </tbody>
                                                       </table>
@@ -148,16 +143,30 @@
 								</div>
 							</div>
 						</div>
+						
+										 </div>
+                </div>
+                <div class="col-md-8" id="myDiv" style="height: 950px;">
+						<jsp:include page="viewer.jsp"></jsp:include> 
+					</div> 
+                </div>
+                <div class="row">
+        <div class="col-md-12">
+        <div class="panel-group" id="accordion1">
 						<div class="panel panel-inverse overflow-hidden">
 							<div class="panel-heading">
 								<h3 class="panel-title">
-									<a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseNine">
+									<!-- <a  id ="link1" class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion1" href="#collapseTen" aria-controls="collapseThree" aria-expanded="false"
+									 ng-click="toggle('collapseTen', 'link1')" > -->
+									 <a  id ="link1" class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion1" href="#collapseTen" aria-controls="collapseThree" aria-expanded="false">
+										<!-- <button class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse"  href="#collapseTen" aria-controls="collapseThree" aria-expanded="false"> -->
+										<!--   <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTen" aria-expanded="false" aria-controls="collapseTen"> -->
 									    <i class="fa fa-plus-circle pull-right"></i> 
 										Reject Remark
 									</a>
 								</h3>
 							</div>
-							<div id="collapseNine" class="panel-collapse collapse in">
+							<div id="collapseTen" class="panel-collapse collapse in">
 								<div class="panel-body">
 									    <div class="table-responsive">
 									    
@@ -196,7 +205,8 @@
 					<div class="panel panel-inverse overflow-hidden">
 							<div class="panel-heading">
 								<h3 class="panel-title">
-									<a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapseNine">
+									<!-- <a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" data-parent="#accordion1" href="#collapseNine" aria-expanded="false" aria-controls="collapseThree"> -->
+									<a class="accordion-toggle accordion-toggle-styled collapsed" data-toggle="collapse" href="#collapseNine" aria-expanded="false" aria-controls="collapseThree">
 									    <i class="fa fa-plus-circle pull-right"></i> 
 										Submit Remark
 									</a>

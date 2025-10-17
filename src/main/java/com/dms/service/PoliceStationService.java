@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.dms.model.MetaData;
 import com.dms.model.PoliceStation;
+import com.dms.model.PoliceStationNew;
 
 
 
@@ -23,8 +24,8 @@ public class PoliceStationService {
 	
 
 	@Transactional
-	public List<PoliceStation> getAll() {
-		List<PoliceStation> result = em.createQuery("Select p from PoliceStation p  order by p.ps_name").getResultList();
+	public List<PoliceStationNew> getAll() {
+		List<PoliceStationNew> result = em.createQuery("Select p from PoliceStationNew p  order by p.pt_name").getResultList();
 		return result;
 	}
 	

@@ -30,6 +30,12 @@
   </dependency>
   
   
+  	<dependency>
+    		<groupId>com.fasterxml.jackson.core</groupId>
+    		<artifactId>jackson-databind</artifactId>
+    		<version>2.9.8</version>
+         </dependency>
+  
   <dependency>
     <groupId>net.tanesha.recaptcha4j</groupId>
     <artifactId>recaptcha4j</artifactId>
@@ -204,6 +210,13 @@
     <version>2.4.2</version>
 </dependency>
 
+  <!-- https://mvnrepository.com/artifact/org.codehaus.mojo/jaxws-maven-plugin -->
+    <dependency>
+        <groupId>org.apache.cxf</groupId>
+        <artifactId>cxf-core</artifactId>
+        <version>3.2.7</version>
+    </dependency>
+
 <dependency>
     <groupId>jcache</groupId>
     <artifactId>jcache</artifactId>
@@ -216,6 +229,12 @@
 	    <version>3.10-FINAL</version>
 
 	</dependency>
+	
+	<dependency>
+		<groupId>log4j</groupId>
+		<artifactId>log4j</artifactId>
+		<version>1.2.17</version>
+	</dependency>
   </dependencies>
   <build>
   	<plugins>
@@ -227,6 +246,32 @@
 	        <target>1.7</target>
 	      </configuration>
 	    </plugin>
+	    
+	    <plugin>
+    <groupId>org.apache.cxf</groupId>
+    <artifactId>cxf-codegen-plugin</artifactId>
+    <version>3.2.7</version>
+    <executions>
+        <execution>
+            <id>generate-sources</id>
+            <phase>generate-sources</phase>
+            <configuration>
+                <sourceRoot>${project.build.directory}/generated-sources/cxf</sourceRoot>
+                <wsdlOptions>
+                    <wsdlOption>
+                        
+                        <wsdl>${project.basedir}/src/main/resources/shcil.wsdl</wsdl>
+                        <wsdlLocation>classpath:shcil.wsdl</wsdlLocation>
+                    </wsdlOption>
+                </wsdlOptions>
+            </configuration>
+            <goals>
+                <goal>wsdl2java</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+	    
 	</plugins>
     <finalName>adminpanel</finalName>
   </build>

@@ -43,9 +43,152 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
     $scope.checkListObj = [];
     $scope.checkBsListObj=[];
     $scope.chckedIndexs = [];
+    
+    
+   /* $scope.toggle =function(id, id2) {
+    	
+    	console.log("toggle invokedddddddddddddddd");
+        var n = document.getElementById(id);
+    	if (n.style.display != 'none') 
+    	  {
+    	  n.style.display = 'none';
+          document.getElementById(id2).setAttribute('aria-expanded', 'false');
+      }
+      else
+      {
+      n.style.display = '';
+      document.getElementById(id2).setAttribute('aria-expanded', 'true');
+    	  }
+      }*/
 
 
     $scope.caseId = $('#caseId').val();
+    
+    
+    
+    
+    $scope.returnToCouncil =function(application){
+    	console.log("case detailssssssssssss",application);
+    	rcd_id=application.ap_id;
+    	remark=application.remark
+    	if(!remark){
+    		alert("Field should not be empty");
+    		return false;
+    		
+    	}
+    	$http.get(urlBase+ 'scrutiny/getAppRemark', {
+    		params : {
+    			'rcd_id' : rcd_id,'remark' : remark
+    		}
+    	}).success(function(data, status, headers, config) {
+    		
+    		
+    		//alert("FILE RETURN TO COUNCIL ...");
+    		alert(data.data);
+    		window.location.href=urlBase+"scrutiny/applications";
+    	         
+    	}).error(function(data, status, headers, config) {
+    	});
+    	
+    }
+    
+    
+    
+    $scope.document_name= $('#document_name').val();
+    var url = urlBase+'uploads/' +'appl_'+ $scope.document_name+".pdf";
+  	DEFAULT_URL = url;
+  	
+  	console.log("default urlllllllllllllllllllllllllllllll",DEFAULT_URL);
+  	
+  	 PDFViewerApplication.open(DEFAULT_URL);
+  	
+  	
+  	
+  	
+  	
+  	$scope.showSubDocument=function(sd_id,$index,doc_type){
+  		console.log("subDocument"+$scope.subDocuments);
+  		if(doc_type.valueOf()[$index].checked==false){
+  		    $scope.personColour = { 'color': 'blue' };
+  		    doc_type.valueOf()[$index].checked=true;
+  		}
+  		if(doc_type.valueOf()[$index].checkBoxValue ==false){
+  			doc_type.valueOf()[$index].checkBoxValue= true;
+  		}
+  		
+  		
+  		/*console.log(sd_id);
+  		console.log($scope.subDocuments);
+  		
+  		if(doc_type.valueOf()[$index].checked==false){
+  		    $scope.personColour = { 'color': 'blue' };
+  		    doc_type.valueOf()[$index].checked=true;
+  		}*/
+  		
+  		
+  /*		if(doc_type=='St. Rep.' || doc_type=='ORD' || doc_type=='Off. Rep.')
+  		if($scope.orderData[$index].isColor==false){
+  		    $scope.personColour = { 'color': 'blue' };
+  		    $scope.orderData[$index].isColor=true;
+  		}
+  		
+  		if(doc_type=='petition'){
+  			if($scope.petitionsData[$index].checked==false){
+  			    $scope.personColour = { 'color': 'blue' };
+  			    $scope.petitionsData[$index].checked=true;
+  			}
+  			}
+  		
+  		if(doc_type=='coun_affidavit'){
+  			if($scope.coun_affidavits[$index].checked==false){
+  			    $scope.personColour = { 'color': 'blue' };
+  			    $scope.petitionsData[$index].checked=true;
+  			}
+  			}*/
+  		
+  		$http.get(urlBase+'casefile/subdocument/'+sd_id).success(function (data) {
+  	    	$scope.sample=data.modelData;
+  	    	DEFAULT_URL=urlBase+'uploads/' +data.modelData.document_name+".pdf";
+  			console.log($scope.document_name);
+  			PDFViewerApplication.open(DEFAULT_URL);
+  			console.log(DEFAULT_URL);
+  	      }).
+  	      error(function(data, status, headers, config) {
+  	      	console.log("Error in getting sub documents");
+  	      });
+
+  	};
+  	
+  	
+  	 function topFunction() {
+  	    	console.log("top function invokedddddddddddddd");
+  	    	console.log("document element",document.documentElement);
+  	    	console.log("value of scroll",document.documentElement.scrollTop);
+  	    	  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+  	    	  console.log("value of scroll",document.documentElement.scrollTop);
+  	    	}
+  	    
+  	    topFunction();
+  	    var x=document.documentElement;
+  	    
+  	  //  x.addEventListener("click",topFunction); 
+  	    
+  	    function myFunction() {
+  	    	  myVar = setTimeout(topFunction,1000);
+  	    	}
+  	    
+  	  // myFunction();
+  	    
+  	   /* document.addEventListener("DOMContentLoaded", function() {
+  	    	function topFunction() {
+  		    	console.log("top function invokedddddddddddddd");
+  		    	console.log("document element",document.documentElement);
+  		    	console.log("value of scroll",document.documentElement.scrollTop);
+  		    	  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+  		    	  console.log("value of scroll",document.documentElement.scrollTop);
+  		    	}
+  	    	});*/
+    
     
     
     if ($scope.caseId != null && $scope.caseId != undefined)
@@ -64,13 +207,15 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
         }).error(function(data, status, headers, config) {});
 
     }
-
+    getCourtFee($scope.caseId);
+    getSubmitHistory($scope.caseId);
     function getEditData() {
         getCourtFee($scope.caseId);
         getUploadedDocuments($scope.caseId);
         getCheckList($scope.caseId);
         getBSCheckList($scope.caseId);
         getRemarkHistory($scope.caseId);
+        
        // getBsRemarkHistory($scope.caseId);
     }
     function getRemarkHistory(id){
@@ -83,6 +228,22 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
 		}).error(function(data, status, headers, config) {
 		});
 	}
+    
+    $scope.checkListSubmit=[];
+    function getSubmitHistory(id){
+		$http.get(urlBase+ 'scrutiny/getSubmitHistory', {
+			params : {
+				'docId' : id
+			}
+		}).success(function(data, status, headers, config) {	            
+		          $scope.checkListSubmit = data.modelList;	            
+		}).error(function(data, status, headers, config) {
+		});
+	}
+    
+    
+    
+    
     
    /* function getBsRemarkHistory(id){
 		$http.get(urlBase+ 'scrutiny/getBSApplicationHistory', {
@@ -108,12 +269,25 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
             }
         }).success(function(data, status, headers, config) {
             $scope.courtFeeList = data.modelList;
+            $scope.status=data.data;
 
 
 
         }).error(function(data, status, headers, config) {});
 
     }
+        
+        $scope.lockReciept = function(courtFee) {
+    		var response = $http.post(urlBase
+    				+ 'application/lockCourtFee',
+    				courtFee);
+    		response
+    				.success(function(data, status,
+    						headers, config) {
+    					alert(data.data);
+
+    				});
+    	}
 
     function getUploadedDocuments(id) {
 
@@ -202,7 +376,7 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
             }
     	
             else{
-    var confirmbox = confirm("Do you really want to submit this application");
+    var confirmbox = confirm("Do you want to submit this application");
    	 if (confirmbox) 
    	 {
         $scope.buttonDisabled = true;
@@ -219,7 +393,6 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
              if(data.response=="SUBMIT")
              {
                 $scope.buttonDisabled = false;
-                alert("File Submited for Case no generation");
                 window.location.href=urlBase+"scrutiny/bsapplications";
             }
 
@@ -345,7 +518,12 @@ EDMSApp.controller('scrutinyViewController', ['$scope', '$http', function($scope
                 $scope.errorlist = data.dataMapList;
                 alert("File Sent for correction");
                 window.location.href=urlBase+"scrutiny/applications";
-            } else {
+            } 
+            else if(data.response == "false"){
+            	 alert("File already reported");
+                 window.location.href=urlBase+"scrutiny/applications";
+            }
+            else {
                 $scope.buttonDisabled = false;
                 alert("File Submited for Case no generation");
                 window.location.href=urlBase+"scrutiny/applications";

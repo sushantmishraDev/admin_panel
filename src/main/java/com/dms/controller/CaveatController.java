@@ -9,6 +9,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.io.StringReader;
 import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,6 +29,8 @@ import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
 
 import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,23 +42,33 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
+import org.w3c.dom.CharacterData;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.Node;
+import org.w3c.dom.NodeList;
+import org.xml.sax.InputSource;
 
 import com.dms.model.ActionResponse;
 import com.dms.model.CSVUpload;
 import com.dms.model.CSVUploadStage;
 import com.dms.model.CSVUtils;
+import com.dms.model.CaseFileDetail;
 import com.dms.model.CaseFileStage;
 import com.dms.model.CaseType;
 import com.dms.model.Caveat;
 import com.dms.model.CaveatCourtFee;
 import com.dms.model.CaveatDocuments;
 import com.dms.model.CaveatPetitionerDetails;
+import com.dms.model.CaveatPrintLog;
 import com.dms.model.CaveatRespondentDetails;
 import com.dms.model.CaveatStage;
+import com.dms.model.CourtFee;
 import com.dms.model.IndexField;
 import com.dms.model.Lookup;
 import com.dms.model.LowerCourtCaseType;
 import com.dms.model.PetitionUploaded;
+import com.dms.model.RegisteredCaseDetails;
 import com.dms.model.Search;
 import com.dms.model.State;
 import com.dms.model.User;
@@ -66,6 +79,9 @@ import com.dms.service.LookupService;
 import com.dms.service.UserRoleService;
 import com.dms.utility.GlobalFunction;
 import com.lowagie.text.DocumentException;
+
+import ecfws.EcfSWS;
+import ecfws.EcfSWS_Service;
 
 @Controller
 @RequestMapping("/caveat")
@@ -107,6 +123,11 @@ public class CaveatController
 		String diary_no="";
 		diary_no=search.getDiary_no();
 		String stageDate=null;
+		
+		Long case_type_id = search.getCase_type_id();
+		String case_no = search.getCase_no();
+		Integer case_year = search.getCase_year();
+		
 		if(search.getStageDate()!=null)
 		{
 			SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
@@ -116,11 +137,24 @@ public class CaveatController
 		List<Caveat> newDraftList = new ArrayList<Caveat>();
 		Lookup lkreporting=lookupService.getLookup("ECOURT_STAGE", "REPORTING_DONE");
 		List<Caveat> draftDetails= new ArrayList<Caveat>();
-		if(diary_no!=null){
-			Caveat c=caveatService.getByDiaryNo(diary_no);
-			draftDetails.add(c);
-		}else{
-			draftDetails=caveatService.searchCaveatFiles(stageId,stageDate);
+		
+		if (stageId == null && stageDate == null && diary_no == null)
+		{
+			draftDetails = caveatService.getByCaveatTypeNoYear(case_type_id, case_no, case_year);
+			
+		}
+		
+		else
+		{
+			if(diary_no!=null)
+			{
+				Caveat c=caveatService.getByDiaryNo(diary_no);
+				draftDetails.add(c);
+			}
+			else
+			{
+				draftDetails=caveatService.searchCaveatFiles(stageId,stageDate);
+			}
 		}
 		ActionResponse<Caveat> response = new ActionResponse<Caveat>();
 
@@ -526,6 +560,9 @@ public class CaveatController
 		CaveatPetitionerDetails caveatPetitionerDetails=null;
 		
 		cav = caveatService.getRegisterCaveat(doc);
+		
+		System.out.println("Judgement...");
+		//System.out.println(cav.getCav_judgmnt_date().toString());
 		caveatPetitionerDetails=caveatService.getFirstPetitioner(doc);
 		caveatRespondentDetails=caveatService.getFirstRespondent(doc);
 		
@@ -592,18 +629,147 @@ public class CaveatController
 		return jsonData;
 
 	}
+	
+	 public static String getCharacterDataFromElement(Element e) {
+		    Node child = e.getFirstChild();
+		    if (child instanceof CharacterData) {
+		      CharacterData cd = (CharacterData) child;
+		      return cd.getData();
+		    }
+		    return "";
+		  }
+	 
+		
+		@RequestMapping(value = "/lockCourtFee", method = RequestMethod.POST)
+		public @ResponseBody String lockCourtFee(@RequestBody CaveatCourtFee caveatCourtFee, HttpSession session) {
+			
+			User u = (User) session.getAttribute("USER");
+			String jsonData=null;
+			
+			final EcfSWS_Service service=new EcfSWS_Service();
+			
+			ActionResponse<String> pd=new ActionResponse<>();
+			
+			final EcfSWS port =service.getEcfSWSPort();
+			SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+			String stageDate = formatter.format(new Date());
+			
+			
+			Caveat cav=caveatService.getByPk(caveatCourtFee.getCcf_cav_mid());
+			
+			String [] arr=cav.getCav_diary_no().split("_");
+			
+			String byUser=u.getUsername()+"-"+u.getUm_fullname();
+			
+			
+			 try
+	         {
+				 
+				 String lock=port.ecflock("ecfnicsws", "96563666E69637377739", 
+	            		 "<ECFWTXN> <TXNHDR> <MSGVER>ECFSHCIL001</MSGVER> <MSGTP>LOCKRQ</MSGTP> <SENDTM>"+stageDate+"</SENDTM>"
+	            		 + " <LCKUSR>upcourtus</LCKUSR> <LCKBYNAME>"+byUser+"</LCKBYNAME> <DIRNO>"+cav.getCav_diary_no()+"</DIRNO> <CERTTOT>1</CERTTOT> </TXNHDR> <LOCKTXN> <LOCKRQDTL> "
+	            		 + "<SRNO>1</SRNO> <RCPTNO>"+caveatCourtFee.getCcf_receipt_no().toUpperCase()+"</RCPTNO> <DIRYEAR>"+arr[1]+"</DIRYEAR> </LOCKRQDTL> </LOCKTXN> </ECFWTXN>");
+	             System.out.println("<b>lock : </b>"+lock);
+	             
+	             lock=lock.replace("&", "and");
+				 
+		    
+		    
+		    DocumentBuilder db = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+          InputSource is = new InputSource();
+          is.setCharacterStream(new StringReader(lock));
+
+          Document doc1 = db.parse(is);
+          NodeList nodes = doc1.getElementsByTagName("ECFWTXN");
+          
+          String status=null;
+
+          for (int i = 0; i < nodes.getLength(); i++) {
+            Element element = (Element) nodes.item(i);
+
+            NodeList name = element.getElementsByTagName("RPSTATUS");
+            Element line = (Element) name.item(0);
+            status=getCharacterDataFromElement(line);
+            System.out.println("STATUS: " + getCharacterDataFromElement(line));
+          }
+          if(status!=null)
+          {
+         	 pd.setData(status);
+         	 caveatCourtFee.setCcf_locked_by(byUser);
+         	 caveatCourtFee.setCcf_locking_date(new Date());
+         	 CaveatCourtFee cf =caveatService.saveCF(caveatCourtFee);
+          }
+          else {
+        	  pd.setData("Unable To Check");
+          }
+	         }
+	         catch(Exception ExWs)
+	         {
+	        	 System.out.println("WS Error : "+ExWs.toString());
+	         }
+			
+			 jsonData = globalfunction.convert_to_json(pd);
+			return jsonData;
+			
+		}
+	
 	@RequestMapping(value = "/getCourtFee", method = RequestMethod.GET)
 	@ResponseBody
 	public String getCourtFee(HttpServletRequest request) {
 
 		String id = request.getParameter("docId");
+final EcfSWS_Service service=new EcfSWS_Service();
+		
+		final EcfSWS port =service.getEcfSWSPort();
 		List<CaveatCourtFee> response = null;
 
 		Long doc = new Long(id);
 		ActionResponse<CaveatCourtFee> pd = new ActionResponse<CaveatCourtFee>();
 		String jsonData = null;
-
 		response = caveatService.getCaveatCourtFee(doc);
+		
+		  try
+	         {
+				 
+		    
+		    String reqDtls = port.ecfreq("ecfnicsws","96563666E69637377739",""
+		    		+ "<ECFWTXN><TXNHDR><MSGVER>ECFSHCIL001</MSGVER><MSGTP>CERTRQ</MSGTP><SENDTM></SENDTM>"
+		    		+ "</TXNHDR><CERTRQDTL><RCPTNO>"+response.get(0).getCcf_receipt_no().toUpperCase()+"</RCPTNO></CERTRQDTL></ECFWTXN>");
+		    
+		    reqDtls= reqDtls.replace("&", "and");
+		    
+		    DocumentBuilder db = DocumentBuilderFactory.newInstance().newDocumentBuilder();
+          InputSource is = new InputSource();
+          is.setCharacterStream(new StringReader(reqDtls));
+
+          Document doc1 = db.parse(is);
+          NodeList nodes = doc1.getElementsByTagName("ECFWTXN");
+          
+          String status=null;
+
+          for (int i = 0; i < nodes.getLength(); i++) {
+            Element element = (Element) nodes.item(i);
+
+            NodeList name = element.getElementsByTagName("STATUS");
+            Element line = (Element) name.item(0);
+            status=getCharacterDataFromElement(line);
+            System.out.println("STATUS: " + getCharacterDataFromElement(line));
+          }
+          if(status!=null)
+          {
+         	 pd.setData(status);
+          }
+          else {
+        	  pd.setData("Unable To Check");
+          }
+	         }
+	         catch(Exception ExWs)
+	         {
+	        	 System.out.println("WS Error : "+ExWs.toString());
+	         }
+
+
+		
 
 		if (response != null) {
 			pd.setResponse("TRUE");
@@ -614,6 +780,7 @@ public class CaveatController
 		return jsonData;
 
 	}
+
 	
 	@RequestMapping(value="/getUploadedDocuments", method=RequestMethod.GET)
 	@ResponseBody
@@ -655,6 +822,79 @@ public class CaveatController
 		
 		String file_id=request.getParameter("cav_id");
 		Long cav_id=Long.valueOf(file_id);
+		File source=null;
+		List<CaveatDocuments> documentList=caveatService.getUploadedCaveates(cav_id);
+		
+		if(documentList.size()==1)
+		{
+			String doc_name=documentList.get(0).getCd_document_name();
+			
+			/*Lookup lookUp=lookupService.getLookUpObject("CAVEAT_PATH");	
+			String draft_path=lookUp.getLk_longname();
+	
+			File source = new File(draft_path+File.separator+doc_name);	
+			String uploadPath = context.getRealPath("");
+			doc_name="cav_"+doc_name;
+			File dest = new File(uploadPath+"/uploads/"+doc_name);
+	
+			try {
+				    FileUtils.copyFile(source, dest);
+				    response.setResponse("TRUE");
+				    response.setData(doc_name);
+				} 
+				catch (IOException e) {
+				    e.printStackTrace();
+				    response.setResponse("FALSE");
+				    response.setData("Error in displaying file");
+				}*/
+			
+			
+			Lookup lookUp = lookupService.getLookUpObject("CAVEAT_PATH");
+			Lookup lookUpBck=lookupService.getLookUpObject("CAVEAT_PATH_BCKUP");	
+			String draft_path = lookUp.getLk_longname();
+			String draft_path_bck=lookUpBck.getLk_longname();
+
+			 source = new File(draft_path + File.separator + doc_name);
+			if(!source.exists()) {
+				source = new File(draft_path_bck + File.separator + doc_name);
+			}
+			String uploadPath = context.getRealPath("");
+
+			doc_name = "cav_" + doc_name;
+			File dest = new File(uploadPath + "/uploads/" + doc_name);
+
+			try {
+				FileUtils.copyFile(source, dest);
+				response.setResponse("TRUE");
+				response.setData(doc_name);
+			} catch (IOException e) {
+				e.printStackTrace();
+				response.setResponse("FALSE");
+				response.setData("Error in displaying file");
+			}
+		}else
+		{
+			response.setResponse("FALSE");
+			response.setData("File not found");
+		}
+		jsonData = globalfunction.convert_to_json(response);
+		return jsonData;
+	}
+	
+	
+	@RequestMapping(value="/printCaveatFile",method=RequestMethod.GET)
+	@ResponseBody
+	public String printCaveatFile(HttpServletRequest request, HttpSession session)
+	{
+		String jsonData = null;
+		ActionResponse<IndexField> response= new ActionResponse<IndexField>();
+		
+		User u = (User) session.getAttribute("USER");
+		
+		CaveatPrintLog cpl=new CaveatPrintLog();
+		
+		String file_id=request.getParameter("cav_id");
+		Long cav_id=Long.valueOf(file_id);
 		
 		List<CaveatDocuments> documentList=caveatService.getUploadedCaveates(cav_id);
 		
@@ -664,6 +904,12 @@ public class CaveatController
 			
 			Lookup lookUp=lookupService.getLookUpObject("CAVEAT_PATH");	
 			String draft_path=lookUp.getLk_longname();
+			
+			cpl.setCpl_cav_mid(cav_id);
+			cpl.setCpl_date(new Date());
+			cpl.setCpl_um_mid(u.getUm_id());
+			
+			cpl = caveatService.save(cpl);
 	
 			File source = new File(draft_path+File.separator+doc_name);	
 			String uploadPath = context.getRealPath("");
@@ -687,5 +933,66 @@ public class CaveatController
 		}
 		jsonData = globalfunction.convert_to_json(response);
 		return jsonData;
+	}
+	
+	@RequestMapping(value = "/addCaveatNoYear", method = RequestMethod.POST)
+	public @ResponseBody String getAddCaveatNoYear(@RequestBody Caveat caveat, HttpSession session) {
+		String jsonData = null;
+		User u = (User) session.getAttribute("USER");
+		ActionResponse<Caveat> response = new ActionResponse<Caveat>();
+		Caveat cavResult = null;
+		CaveatStage cavStage = new CaveatStage();
+		cavResult = caveatService.getRegisterCaveat(caveat.getCav_id());
+		Lookup lkcaseGenerated = lookupService.getLookup("ECOURT_STAGE", "CASE_NO_GENERATED");
+		if(cavResult.getCav_id().equals(caveat.getCav_id()))
+		{
+			cavResult.setCav_no(caveat.getCav_no());
+			cavResult.setCav_year(caveat.getCav_year());
+			cavResult.setCav_stage_lid(lkcaseGenerated.getLk_id());
+			cavResult.setCav_assign_to(cavResult.getCav_cr_by());
+			cavResult = caveatService.save(cavResult);
+			
+			cavStage.setCs_cav_mid(cavResult.getCav_id());
+			cavStage.setCs_stage_lid(lkcaseGenerated.getLk_id());
+			cavStage.setCs_cr_by(u.getUm_id());
+			cavStage.setCs_cr_date(new Date());
+			
+			cavStage = caveatService.saveCaveatStage(cavStage);
+			
+			
+		}
+		if(cavResult!=null && cavStage!=null)
+		{
+			response.setResponse("TRUE");
+		}
+		else
+		{
+			response.setResponse("FALSE");
+		}
+		
+		jsonData = globalfunction.convert_to_json(response);
+		return jsonData;
+		
+	}
+	
+	
+	
+	@RequestMapping(value = "/getCaveatByNoYear", method = RequestMethod.GET)
+	public @ResponseBody String getCaveatByNoYear(HttpServletRequest request) 
+	{
+		String jsonData="";
+		String cno = request.getParameter("cavno");
+		String cyear = request.getParameter("cavyear");
+		Integer cavno = Integer.parseInt(cno);
+		Integer cavyear = Integer.parseInt(cyear);
+		
+		ActionResponse<Caveat> response=new ActionResponse<Caveat>();
+		Caveat caveat=caveatService.getRegisterCaveatByNoYear(cavno, cavyear);
+		
+		response.setData("TRUE");
+		response.setModelData(caveat);
+		
+		jsonData=globalfunction.convert_to_json(response);
+		return jsonData;	
 	}
 }

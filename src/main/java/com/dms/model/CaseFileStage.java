@@ -41,6 +41,10 @@ public class CaseFileStage {
 	@OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "rcs_stage_lid",insertable = false, updatable = false)
 	private Lookup lkStage;
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "rcs_cr_by",insertable = false, updatable = false)
+	private User userMaster;
 
 	public Long getRcs_id() {
 		return rcs_id;
@@ -88,6 +92,14 @@ public class CaseFileStage {
 
 	public void setLkStage(Lookup lkStage) {
 		this.lkStage = lkStage;
+	}
+
+	public User getUserMaster() {
+		return userMaster;
+	}
+
+	public void setUserMaster(User userMaster) {
+		this.userMaster = userMaster;
 	}
 	
 	

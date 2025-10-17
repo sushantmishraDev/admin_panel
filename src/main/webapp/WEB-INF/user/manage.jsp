@@ -1,6 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
-<%@ include file="../content/header.jsp"%>
+<%@ include file="../content/header2.jsp"%>
+
+
 
 <!--       menu.jsp for navigation bar -->     
 <link rel='stylesheet' href='${pageContext.request.contextPath}/css/site/site.css'>
@@ -12,6 +14,7 @@
 		          <h4 class="panel-title">Manage Users</h4>
 		       </div>
 				<div class="panel-body">
+				<% if(user.getUserroles().get(0).getLk().getLk_longname().equals("ComputerTeam") || user.getUserroles().get(0).getLk().getLk_longname().equals("Admin") ){ %>
 					<div class="row">
 						<div class="col-md-12 ">
 							<button type="button" class="btn btn-primary btn-sm pull-right" ng-click="resetModel()" data-toggle="modal" data-target="#user_Modal">
@@ -19,30 +22,30 @@
 							</button>
 						</div>
 					</div>
+					<% } %>
 					<div class="row">
 						<table st-table="displayedCollection" st-safe-src="masterdata"  class="table table-striped table-bordered table-hover">
 							<thead>
 								<tr>
-								<th st-sort="username">User Name</th>
-								<th st-sort="um_pass_validity_date">Password Validity</th>
-								<th st-sort="um_account_activation">Account Activation</th>
+								<th >User Name</th>
+									<th >User Full Name</th>
+								
 								<th style=" width: 300px;" class="text-center">Action</th>					
 								</tr>
 								<tr>
-								<th><input st-search="username" placeholder="search for username" class="input-sm form-control" type="search"/></th>
+								<th><input st-search="username" placeholder="search for Username" class="input-sm form-control" type="search"/></th>
+									<th><input st-search="um_fullname" placeholder="search for User Full Name" class="input-sm form-control" type="search"/></th>
 								</tr>
 							</thead>
 							<tbody>
 								<tr ng-repeat="data in displayedCollection">
 								<td>{{data.username}}</td>
-								<td>{{data.um_pass_validity_date | date : 'dd/MM/yyyy'}}</td>
-								<td><span ng-if="data.um_account_activation==0">
-								Pending for Activation</span>
-								</td>
+								<td>{{data.um_fullname}}</td>
+								
 								<td>
 								<a  class="btn btn-info btn-xs" ng-click="setMasterdata(data)" data-toggle="modal" data-target="#user_Modal" ><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span> Edit</a>
-								<a  class="btn btn-info btn-xs" ng-click="getUserPermissions(data)" data-toggle="modal" data-target="#permission_Modal" ><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span>Permission</a>
-								<a  class="btn btn-info btn-xs" ng-click="Refresherrorlist()" data-toggle="modal" data-target="#pass_Modal" ><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span>Change Password</a>
+<!-- 								<a  class="btn btn-info btn-xs" ng-click="getUserPermissions(data)" data-toggle="modal" data-target="#permission_Modal" ><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span>Permission</a>
+ -->								<a  class="btn btn-info btn-xs" ng-click="Refresherrorlist(data)" data-toggle="modal" data-target="#pass_Modal" ><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span>Change Password</a>
 								</td>
 								</tr>
 							</tbody>
@@ -106,7 +109,9 @@
 
 <script type="text/javascript" src="${pageContext.request.contextPath}/js/scripts/controllers/UserMasterController.js"></script>
 <script type="text/javascript" src="${pageContext.request.contextPath}/js/Smart-Table-master/dist/smart-table.js"></script>
-			<script>
+<script src="${pageContext.request.contextPath}/assets/js/apps.min.js"></script>
+<script type="text/javascript" src="${pageContext.request.contextPath}/js/bootstrap/bootbox.min.js"></script>
+<script>
 	$(function() {
 		$(".btn").click(function() {
 			$(this).button('loading').delay(1000).queue(function() {

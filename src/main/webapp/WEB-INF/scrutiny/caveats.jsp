@@ -29,22 +29,24 @@ String role=user.getUserroles().get(0).getLk().getLk_longname();
                                 <table id="data-table" class="table table-striped table-bordered" ng-init="getCaveatList()">
                                     <thead>
                                         <tr>
+                                        	<th>Sr.<br>No</th>
                                         	<th>Draft No</th>
                                             <th>Diary No</th>
+                                             <th>Case Type</th> 
                                             <th>First Petitioner</th>
                                             <th>First Respondent</th>
-                                            <th>Case Type</th> 
                                             <th>Submit Timing</th>                                           
                                             <th>Action</th>                                            
                                         </tr>
                                     </thead>
                                     <tbody>
                                         <tr  ng-repeat="row in draftList"  class="odd gradeX">
+                                        	<td>{{$index+1}}</td>
                                             <td>{{row[0]}}</td>
                                              <td>{{row[1]}}</td>
+                                             <td>{{row[4]}}</td>
                                              <td>{{row[2]}}</td>
                                              <td>{{row[3]}}</td>                                          
-                                             <td>{{row[4]}}</td>
                                              <td>{{row[5] | date:"dd/MM/yyyy HH:mm:ss"}}</td>
                                             <td>                               
                                              	<button class="btn btn-success" ng-click="previewCaveatDetails(row[6])">Preview</button>

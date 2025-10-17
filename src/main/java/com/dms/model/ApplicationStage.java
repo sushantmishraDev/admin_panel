@@ -36,9 +36,22 @@ public class ApplicationStage
 	
 	@Column(name="as_cr_date")
 	private Date as_cr_date;
+	
 	@OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "as_stage_lid",insertable = false, updatable = false)
 	private Lookup lkStage;
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "as_cr_by",insertable = false, updatable = false)
+	private User userMaster;
+	
+	public User getUserMaster() {
+		return userMaster;
+	}
+
+	public void setUserMaster(User userMaster) {
+		this.userMaster = userMaster;
+	}
 
 	public Long getAs_id() {
 		return as_id;

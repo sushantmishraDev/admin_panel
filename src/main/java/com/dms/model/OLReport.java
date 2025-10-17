@@ -30,6 +30,9 @@ public class OLReport {
 	
 	@Column(name = "ol_created_by")
 	private Long ol_created_by;
+	
+	@Column(name ="read_status")
+	private Integer read_status;
 
 	public Long getOl_id() {
 		return ol_id;
@@ -70,6 +73,16 @@ public class OLReport {
 	public void setOl_created_by(Long ol_created_by) {
 		this.ol_created_by = ol_created_by;
 	}
+
+	public Integer getRead_status() {
+		return read_status;
+	}
+
+	public void setRead_status(Integer read_status) {
+		this.read_status = read_status;
+	}
+
+	
 	
 	
 

@@ -31,7 +31,7 @@
 							<label class="control-label col-md-5 col-sm-5"><h5>Full Name :</h5></label>
 							<div class="col-md-6 col-sm-6">
 								<input type="text" class="form-control" id="username"
-									name="username" ng-model="userobj.um_fullname"/> 
+									name="username" ng-model="userobj.um_fullname" ng-readonly="true"/> 
 									<br />
 							</div>
 							
@@ -98,18 +98,19 @@
  
 </div>
  </body>
-  <link rel='stylesheet'
-	href='${pageContext.request.contextPath}/assets/plugins/bootstrap/css/bootstrap.min.css'>
+ <%--  <link rel='stylesheet'
+	href='${pageContext.request.contextPath}/assets/plugins/bootstrap/css/bootstrap.min.css'> --%>
 
 <script type="text/javascript"
 	src="${pageContext.request.contextPath}/js/scripts/controllers/editProfile.js"></script>
-<script type="text/javascript"
-	src="${pageContext.request.contextPath}/js/bootstrap/bootstrap.min.js"></script>
+<%-- <script type="text/javascript"
+	src="${pageContext.request.contextPath}/js/bootstrap/bootstrap.min.js"></script> --%>
 <script type="text/javascript"
 	src="${pageContext.request.contextPath}/js/bootstrap/ui-bootstrap-tpls.0.11.2.js"></script>
 <script type="text/javascript"
 	src="${pageContext.request.contextPath}/js/angularJs/angular-tree-control.js"></script>
 <script type="text/javascript" src="${pageContext.request.contextPath}/js/angularJs/ngMask.js"></script>
+<script type="text/javascript" src="${pageContext.request.contextPath}/js/bootstrap/bootbox.min.js"></script>
             
 <script type="text/javascript" src="${pageContext.request.contextPath}/assets/js/apps.min.js"></script>
 	<script>

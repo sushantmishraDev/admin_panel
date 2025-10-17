@@ -6,14 +6,19 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.JoinColumns;
+import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+
+import org.hibernate.annotations.Where;
 
 @Entity
 @Table(name = "caveat")
@@ -98,18 +103,221 @@ public class Caveat {
 	@Column(name = "cav_cnr_no")
 	private String cav_cnr_no;
 	
+	@Column(name="cav_mandamus_order")
+	private String  cav_mandamus_order;
+	
+	@Column(name="cav_case_type")
+	private String  cav_case_type;
+	
+	public String getCav_case_type() {
+		return cav_case_type;
+	}
+
+	public void setCav_case_type(String cav_case_type) {
+		this.cav_case_type = cav_case_type;
+	}
+
+	public String getCav_mandamus_order() {
+		return cav_mandamus_order;
+	}
+
+	public void setCav_mandamus_order(String cav_mandamus_order) {
+		this.cav_mandamus_order = cav_mandamus_order;
+	}
+
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER, orphanRemoval=true)
+	@JoinColumn(name = "ect_cav_mid",referencedColumnName="cav_id",insertable = false, updatable = false)	
+	@Where(clause="ect_rec_status=1")
+	private List<ExtraCaveatorDetails> extraCaveatorDetails; 
+	
+	
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER, orphanRemoval=true)
+	@JoinColumn(name = "cact_cav_mid",referencedColumnName="cav_id",insertable = false, updatable = false)	
+	@Where(clause="cact_rec_status=1")	
+	private List<CActDetails> cActDetails; 
+	
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER, orphanRemoval=true)
+	@JoinColumn(name = "cea_cav_mid",referencedColumnName="cav_id",insertable = false, updatable = false)	
+	@Where(clause="cea_rec_status=1")
+	private List<CaveatExtraAdvocate> caveatExtraAdvocate;
+	
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER, orphanRemoval=true)
+	@JoinColumn(name = "ec_io_cav_mid",referencedColumnName="cav_id",insertable = false, updatable = false)	
+	@Where(clause="ec_io_rec_status=1")
+	private List<ExtarCaveatImpugnedOrder> extarCaveatImpugnedOrder;
+	
+	
+	
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER, orphanRemoval=true)
+	@JoinColumn(name = "ccd_cav_mid",referencedColumnName="cav_id",insertable = false, updatable = false)	
+	@Where(clause="ccd_rec_status=1")
+	private List<CaveatCrimeDetails> caveatCrimeDetails;
+	
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER)
+	@JoinColumn(name = "ca_cav_mid",referencedColumnName="cav_id",insertable = false, updatable = false)	
+	@Where(clause="ca_rec_status=1")
+	private List<CaveatAuthority> caveatAuthority;
+	
+	
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER, orphanRemoval=true)
+	@JoinColumn(name = "csd_cav_mid",referencedColumnName="cav_id",insertable = false, updatable = false)	
+	@Where(clause="csd_rec_status=1")
+	private List<CaveatStDetails> caveatStDetails;
+	
+	
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER, orphanRemoval=true)
+	@JoinColumn(name = "cpt_cav_mid",referencedColumnName="cav_id",insertable = false, updatable = false)	
+	@Where(clause="cpt_rec_status=1")
+	private List<CaveatPetitionerDetails> caveatPetitionerDetails;
+	
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER, orphanRemoval=true)
+	@JoinColumn(name = "crt_cav_mid",referencedColumnName="cav_id",insertable = false, updatable = false)	
+	@Where(clause="crt_rec_status=1")
+	private List<CaveatRespondentDetails> caveatRespondentDetails;
+	
+	
+	
+	
+	
+
+	public List<CActDetails> getcActDetails() {
+		return cActDetails;
+	}
+
+	public void setcActDetails(List<CActDetails> cActDetails) {
+		this.cActDetails = cActDetails;
+	}
+
+	public List<CaveatAuthority> getCaveatAuthority() {
+		return caveatAuthority;
+	}
+
+	public void setCaveatAuthority(List<CaveatAuthority> caveatAuthority) {
+		this.caveatAuthority = caveatAuthority;
+	}
+
+	public List<CaveatExtraAdvocate> getCaveatExtraAdvocate() {
+		return caveatExtraAdvocate;
+	}
+
+	public void setCaveatExtraAdvocate(List<CaveatExtraAdvocate> caveatExtraAdvocate) {
+		this.caveatExtraAdvocate = caveatExtraAdvocate;
+	}
+
+	public List<CaveatPetitionerDetails> getCaveatPetitionerDetails() {
+		return caveatPetitionerDetails;
+	}
+
+	public void setCaveatPetitionerDetails(List<CaveatPetitionerDetails> caveatPetitionerDetails) {
+		this.caveatPetitionerDetails = caveatPetitionerDetails;
+	}
+
+	public List<CaveatRespondentDetails> getCaveatRespondentDetails() {
+		return caveatRespondentDetails;
+	}
+
+	public void setCaveatRespondentDetails(List<CaveatRespondentDetails> caveatRespondentDetails) {
+		this.caveatRespondentDetails = caveatRespondentDetails;
+	}
+
+	public List<CaveatStDetails> getCaveatStDetails() {
+		return caveatStDetails;
+	}
+
+	public void setCaveatStDetails(List<CaveatStDetails> caveatStDetails) {
+		this.caveatStDetails = caveatStDetails;
+	}
+
+	public List<CaveatCrimeDetails> getCaveatCrimeDetails() {
+		return caveatCrimeDetails;
+	}
+
+	public void setCaveatCrimeDetails(List<CaveatCrimeDetails> caveatCrimeDetails) {
+		this.caveatCrimeDetails = caveatCrimeDetails;
+	}
+
+	public List<ExtraCaveatorDetails> getExtraCaveatorDetails() {
+		return extraCaveatorDetails;
+	}
+
+	public List<ExtarCaveatImpugnedOrder> getExtarCaveatImpugnedOrder() {
+		return extarCaveatImpugnedOrder;
+	}
+
+	public void setExtarCaveatImpugnedOrder(List<ExtarCaveatImpugnedOrder> extarCaveatImpugnedOrder) {
+		this.extarCaveatImpugnedOrder = extarCaveatImpugnedOrder;
+	}
+
+	public void setExtraCaveatorDetails(List<ExtraCaveatorDetails> extraCaveatorDetails) {
+		this.extraCaveatorDetails = extraCaveatorDetails;
+	}
+
 	@Transient
 	private CaveatPetitionerDetails petitionerDetails; 
 	
+	@Transient
+	private Advocate advocate; 
+	
+	public Advocate getAdvocate() {
+		return advocate;
+	}
+
+	public void setAdvocate(Advocate advocate) {
+		this.advocate = advocate;
+	}
+
 	@Transient
 	private CaveatRespondentDetails  respondentDetails;
 	
 	@Transient
 	private CaseType  hcCaseType;
 	
-	@Transient
+	@OneToOne(cascade = CascadeType.PERSIST)
+	@JoinColumn(name = "cav_lc_case_type",insertable = false, updatable = false)
 	private LowerCourtCaseType  lcCaseType;
 	
+	@Transient
+	private String CavDistrictName;
+	
+	@Transient
+	private String filingDate;
+	
+	@Transient
+	private String orderDate;
+	
+	
+	
+	public String getFilingDate() {
+		return filingDate;
+	}
+
+	public void setFilingDate(String filingDate) {
+		this.filingDate = filingDate;
+	}
+
+	public String getOrderDate() {
+		return orderDate;
+	}
+
+	public void setOrderDate(String orderDate) {
+		this.orderDate = orderDate;
+	}
+
+	@Transient
+	private User HCUser;
+	
+	/*@OneToOne(cascade = CascadeType.PERSIST)
+	@JoinColumn(name="cav_type",insertable=false,updatable=false)
+	private Advocate Advocate;*/
+	
+	public User getHCUser() {
+		return HCUser;
+	}
+
+	public void setHCUser(User hCUser) {
+		HCUser = hCUser;
+	}
+
 	@OneToOne(cascade = CascadeType.PERSIST)
 	@JoinColumn(name="cav_type",insertable=false,updatable=false)
 	private CaseType caseType;
@@ -125,12 +333,18 @@ public class Caveat {
     @JoinColumn(name = "cav_cr_by",insertable = false, updatable = false)
 	private User userMaster;
 	
+	/*@OneToOne(cascade = CascadeType.PERSIST)
+	@JoinColumn(name = "cav_court_mid",insertable = false, updatable = false)*/
+	
 	@OneToOne(cascade = CascadeType.PERSIST)
-	@JoinColumn(name = "cav_court_mid",insertable = false, updatable = false)
+	@JoinColumns({
+	    @JoinColumn(name="cav_court_mid", referencedColumnName = "lct_id", insertable = false, updatable = false ),
+	    @JoinColumn(name="cav_dist_mid", referencedColumnName = "lct_dt_mid", insertable = false, updatable = false)
+	})
 	private LowerCourtTypes courtType;
 	
 	private transient List<CheckList> checkList;
-	
+
 	public Long getCav_id() {
 		return cav_id;
 	}
@@ -411,6 +625,16 @@ public class Caveat {
 	public void setCourtType(LowerCourtTypes courtType) {
 		this.courtType = courtType;
 	}
+
+	public String getCavDistrictName() {
+		return CavDistrictName;
+	}
+
+	public void setCavDistrictName(String cavDistrictName) {
+		CavDistrictName = cavDistrictName;
+	}
+
+	
 	
 	
 	

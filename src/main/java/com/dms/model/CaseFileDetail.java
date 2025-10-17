@@ -1,16 +1,23 @@
 package com.dms.model;
 
 import java.util.Date;
+import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+
+import org.hibernate.annotations.Where;
 
 @Entity
 @Table(name="case_file_details")
@@ -34,11 +41,26 @@ public class CaseFileDetail {
 	@Column(name="fd_first_respondent")
 	private String fd_first_respondent="";
 	
+	@Column(name="fd_cino")
+	private String fd_cino="";
+	
+	@Column(name="fd_cis_case_no")
+	private String fd_cis_case_no="";
+	
+	@Column(name="fd_cis_petitioner")
+	private String fd_cis_petitioner="";
+	
+	@Column(name="fd_cis_respondent")
+	private String fd_cis_respondent="";
+	
 	@Column(name="fd_cr_date")
 	private Date fd_cr_date;	
 		
 	@Column(name="fd_case_type")
 	private Long fd_case_type;
+	
+	@Column(name="fd_cr_by")
+	private Long fd_cr_by;
 	
 	@Column(name="fd_rec_status")
 	private int fd_rec_status;
@@ -46,6 +68,49 @@ public class CaseFileDetail {
 	@OneToOne
 	@JoinColumn(name="fd_case_type",referencedColumnName="ct_id",insertable=false,updatable=false)
 	private CaseType caseType;
+	
+	
+	
+	
+	public Long getFd_cr_by() {
+		return fd_cr_by;
+	}
+
+	public void setFd_cr_by(Long fd_cr_by) {
+		this.fd_cr_by = fd_cr_by;
+	}
+
+	public String getFd_cis_petitioner() {
+		return fd_cis_petitioner;
+	}
+
+	public void setFd_cis_petitioner(String fd_cis_petitioner) {
+		this.fd_cis_petitioner = fd_cis_petitioner;
+	}
+
+	public String getFd_cis_respondent() {
+		return fd_cis_respondent;
+	}
+
+	public void setFd_cis_respondent(String fd_cis_respondent) {
+		this.fd_cis_respondent = fd_cis_respondent;
+	}
+
+	public String getFd_cino() {
+		return fd_cino;
+	}
+
+	public void setFd_cino(String fd_cino) {
+		this.fd_cino = fd_cino;
+	}
+
+	public String getFd_cis_case_no() {
+		return fd_cis_case_no;
+	}
+
+	public void setFd_cis_case_no(String fd_cis_case_no) {
+		this.fd_cis_case_no = fd_cis_case_no;
+	}
 
 	public Long getFd_id() {
 		return fd_id;
@@ -117,8 +182,8 @@ public class CaseFileDetail {
 
 	public void setCaseType(CaseType caseType) {
 		this.caseType = caseType;
-	}   
-	
+	}
+
 	
 	
 }

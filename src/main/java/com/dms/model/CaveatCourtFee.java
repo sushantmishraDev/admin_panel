@@ -51,6 +51,35 @@ public class CaveatCourtFee {
 	
 	@Column(name="ccf_mod_date")
 	private Date ccf_mod_date;
+	
+	@Column(name="ccf_locked_by")
+	private String ccf_locked_by;
+	
+
+	@Column(name="ccf_locking_date")
+	private Date ccf_locking_date;
+	
+	
+
+
+	public Date getCcf_locking_date() {
+		return ccf_locking_date;
+	}
+
+
+	public void setCcf_locking_date(Date ccf_locking_date) {
+		this.ccf_locking_date = ccf_locking_date;
+	}
+
+
+	public String getCcf_locked_by() {
+		return ccf_locked_by;
+	}
+
+
+	public void setCcf_locked_by(String ccf_locked_by) {
+		this.ccf_locked_by = ccf_locked_by;
+	}
 
 
 	public Long getCcf_id() {

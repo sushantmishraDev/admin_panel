@@ -20,46 +20,108 @@
 User user = null;
 if(session.getAttribute("USER")!=null)
 	 user = (User)session.getAttribute("USER");
-
+String unsername =user.getUsername();
 String role=user.getUserroles().get(0).getLk().getLk_longname();
 System.out.println("Role name="+role);
 String url=request.getRequestURL()+"";
+
+
 String home="";
 String casefile="";
 String caveat="";
 String applications="";
 String upload="";
 String scrutinycase="";
+String scrutinycasesupervisor="";
 String scrutinycaveat="";
 String scrutinyapplication="";
 String bsscrutinyapplication="";
 String olreport="";
 String registar="";
+String manageApplication="";
+String report="";
+String userReport="";
+String manageCaveat="";
+String reportedCase="";
+String datewiseReported="";
+String supervisorDefect="";
+String manageUser="";
+String defectBack="";
+String enquiryCase="";
+String caseReallocate="";
+String printApplications="";
+String defectRemoval="";
+String returnByCasefiling="";
+String sectionReport="";
+String datewiseAppReported="";
+String logincountReported="";
+
+String appReallocate="";
 
 String uri=(String) request.getAttribute("javax.servlet.forward.request_uri");
 
+if(uri.equals("/adminpanel/user/manageUser"))
+manageUser="active";
+if(uri.equals("/adminpanel/admin/reports/userReport"))
+	userReport="active";
+
+if(uri.equals("/adminpanel/admin/reports/sectionReport"))
+	sectionReport="active";
+if(uri.equals("/adminpanel/admin/reports/manage"))
+	report="active";
+if(uri.equals("/adminpanel/admin/reports/datewiseReport"))
+	datewiseReported="active";
+if(uri.equals("/adminpanel/admin/reports/datewiseAppReport"))
+	datewiseAppReported="active";
+
+if(uri.equals("/adminpanel/admin/reports/logincountReport"))
+	logincountReported="active";
+
 if(uri.equals("/adminpanel/admin/home"))
 	home="active";
+if(uri.equals("/adminpanel/casefile/enquiryCase"))
+	enquiryCase="active";
 if(uri.equals("/adminpanel/casefile/manage"))
 	casefile="active";
+if(uri.equals("/adminpanel/casefile/reportedByStaff"))
+	reportedCase="active";
 if(uri.equals("/adminpanel/caveat/manage"))
 	caveat="active";
 if(uri.equals("/adminpanel/application/manage"))
 	applications="active";
+if(uri.equals("/adminpanel/application/printApplication"))
+	printApplications="active";
 if(uri.equals("/adminpanel/upload/manage"))
 	applications="active";
 if(uri.equals("/adminpanel/scrutiny/cases"))
 	scrutinycase="active";
+if(uri.equals("/adminpanel/scrutiny/defectRemovalScrutiny"))
+	defectRemoval="active";
+if(uri.equals("/adminpanel/scrutiny/supervisorDefect"))
+	supervisorDefect="active";
+if(uri.equals("/adminpanel/scrutiny/casesAssignment"))
+	scrutinycasesupervisor="active";
 if(uri.equals("/adminpanel/scrutiny/caveats"))
 	scrutinycaveat="active";
 if(uri.equals("/adminpanel/scrutiny/applications"))
 	scrutinyapplication="active";
+if(uri.equals("/adminpanel/scrutiny/manageApplication"))
+	manageApplication="active";
 if(uri.equals("/adminpanel/olreport/manage"))
 	olreport="active";
 if(uri.equals("/adminpanel/scrutiny/bsapplications"))
 	bsscrutinyapplication="active";
 if(uri.equals("/adminpanel/scrutiny/registar"))
 	registar="active";
+if(uri.equals("/adminpanel/scrutiny/manageCaveat"))
+	registar="active";
+if(uri.equals("/adminpanel/scrutiny/defectBack"))
+	caseReallocate="active";
+if(uri.equals("/adminpanel/scrutiny/applicationPriority"))
+	appReallocate="active";
+
+
+
 
 
 %>
@@ -79,7 +141,7 @@ if(uri.equals("/adminpanel/scrutiny/registar"))
 					<li class="dropdown navbar-user">
 						<a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown">
 							<img src="${pageContext.request.contextPath}/assets/img/user-13.jpg" alt="" /> 
-							<span class="hidden-xs"><%=user.getUm_fullname() %></span> <b class="caret"></b>
+							<span class="hidden-xs"><%=user.getUm_fullname() %>(<%=role%>)</span> <b class="caret"></b>
 						</a>
 						<ul class="dropdown-menu animated fadeInLeft">
 							<li><a href="${pageContext.request.contextPath}/dms/logout">Log Out</a></li>
@@ -99,12 +161,136 @@ if(uri.equals("/adminpanel/scrutiny/registar"))
 			<div data-scrollbar="true" data-height="100%">
 				
 				<ul class="nav">
+				
+				<% if(role.equals("Case Enquiry")){ %>
+						 <li class="has-sub <%=enquiryCase %>">
+						<a href="${pageContext.request.contextPath}/casefile/enquiryCase">
+						<i class="fa fa-file-o"></i>
+							<span>Cases Enquiry</span>
+					    </a>
+					</li>
+					
+					<% } %>
+					
+					<% if(role.equals("ComputerTeam")){ %>
+						 <li class="has-sub <%=manageUser %>">
+                   <a href="${pageContext.request.contextPath}/user/manage">
+                 <i class="fa fa-home"></i>
+                  <span>Manage User</span>
+                    </a>
+                      </li>
+					
+					<% } %>
+					<% if(role.equals("ApplicationSuperVisor")){ %>
+					<li class="has-sub <%=appReallocate %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/applicationPriority">
+						<!-- <i class="fa fa-home"></i> -->
+							<span>Applications</span>
+					    </a>
+					</li>
+			
+			<% } %>
 				<% if(role.equals("Admin")){ %>
 					
 					<li class="has-sub <%=home %>">
 						<a href="${pageContext.request.contextPath}/admin/home">
 						<i class="fa fa-home"></i>
 							<span>Home</span>
+					    </a>
+					</li>
+					
+					<li class="has-sub <%=appReallocate %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/applicationPriority">
+						<i class="fa fa-home"></i>
+							<span>App prrioe</span>
+					    </a>
+					</li>
+					<li class="has-sub <%=manageUser %>">
+                   <a href="${pageContext.request.contextPath}/user/manage">
+                 <i class="fa fa-home"></i>
+                  <span>Manage User</span>
+                    </a>
+                      </li>
+                      <li class="has-sub <%=enquiryCase %>">
+						<a href="${pageContext.request.contextPath}/casefile/enquiryCase">
+						<i class="fa fa-file-o"></i>
+							<span>Cases Enquiry</span>
+					    </a>
+					</li>
+					<li class="has-sub <%=casefile %>">
+						<a href="${pageContext.request.contextPath}/casefile/manage">
+						<i class="fa fa-file-o"></i>
+							<span>Cases</span>
+					    </a>
+					</li>
+					<li class="has-sub <%=report %>">
+						<a href="${pageContext.request.contextPath}/reports/caseGeneratedReport">
+						<i class="fa fa-file-o"></i>
+							<span>Case No Allocation Report </span>
+					    </a>
+					</li>
+					<li class="has-sub <%=caveat %>">
+						<a href="${pageContext.request.contextPath}/caveat/manage">
+						<i class="fa fa-file-o"></i>
+							<span>Caveats</span>
+							</a>
+					</li>
+					<li class="has-sub <%=applications %>">
+						<a href="${pageContext.request.contextPath}/application/manage">
+						<i class="fa fa-file-o"></i>
+							<span>Applications</span>
+							</a>
+					</li>
+					<li class="has-sub <%=olreport %>">
+						<a href="${pageContext.request.contextPath}/olreport/manage">
+						<i class="fa fa-file-o"></i>
+							<span>Office Liquidator Report</span>
+					    </a>
+					</li>
+					 <li class="has-sub <%=report %>">
+						<a href="${pageContext.request.contextPath}/reports/manage">
+						<i class="fa fa-file-o"></i>
+							<span>Report </span>
+					    </a>
+					</li>
+					<li class="has-sub <%=report %>">
+						<a href="${pageContext.request.contextPath}/reports/datewiseReport">
+						<i class="fa fa-file-o"></i>
+							<span>Datewise Report </span>
+					    </a>
+					</li>
+					
+					<li class="has-sub <%=report %>">
+						<a href="${pageContext.request.contextPath}/reports/logincountReport">
+						<i class="fa fa-file-o"></i>
+							<span>Login Log Report </span>
+					    </a>
+					</li>
+					
+					
+					
+					<li class="has-sub <%=datewiseAppReported %>">
+						<a href="${pageContext.request.contextPath}/reports/datewiseAppReport">
+						<i class="fa fa-file-o"></i>
+							<span>Application Datewise Report </span>
+					    </a>
+					</li>
+					
+					
+					<li class="has-sub <%=userReport %>">
+						<a href="${pageContext.request.contextPath}/reports/userReport">
+						<i class="fa fa-file-o"></i>
+							<span>User Report </span>
+					    </a>
+					</li>
+					<% } %>
+					
+								<% if(role.equals("EcourtTeam")){ %>
+					
+                      <li class="has-sub <%=enquiryCase %>">
+						<a href="${pageContext.request.contextPath}/casefile/enquiryCase">
+						<i class="fa fa-file-o"></i>
+							<span>Cases Enquiry</span>
 					    </a>
 					</li>
 					<li class="has-sub <%=casefile %>">
@@ -131,6 +317,79 @@ if(uri.equals("/adminpanel/scrutiny/registar"))
 							<span>Office Liquidator Report</span>
 					    </a>
 					</li>
+					 <li class="has-sub <%=report %>">
+						<a href="${pageContext.request.contextPath}/reports/manage">
+						<i class="fa fa-file-o"></i>
+							<span>Report </span>
+					    </a>
+					</li>
+					<% } %>
+					<% if(role.equals("Civil_Admin") || role.equals("Criminal_Admin")){ %>
+					 <li class="has-sub <%=enquiryCase %>">
+						<a href="${pageContext.request.contextPath}/casefile/enquiryCase">
+						<i class="fa fa-file-o"></i>
+							<span>Cases Enquiry</span>
+					    </a>
+					</li>
+					<li class="has-sub <%=caseReallocate %>">
+						<a href="${pageContext.request.contextPath}/casefile/CaseReallocate">
+						<i class="fa fa-file-o"></i>
+							<span>Case Reallocate</span>
+					    </a>
+					</li>
+					
+					<li class="has-sub <%=manageUser %>">
+                   <a href="${pageContext.request.contextPath}/user/manage">
+                 <i class="fa fa-home"></i>
+                  <span>Manage User</span>
+                    </a>
+                      </li>
+					<%-- <li class="has-sub <%=enquiryCase %>">
+						<a href="${pageContext.request.contextPath}/casefile/enquiryCase">
+						<i class="fa fa-file-o"></i>
+							<span>Print Petition/File</span>
+					    </a>
+					</li> --%>
+					<% } %>
+					<% if(role.equals("CriminalCaseSupervisor") || role.equals("CivilCaseSupervisor")){ %>
+					<li class="has-sub <%=scrutinycasesupervisor %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/casesAssignment">
+						<i class="fa fa-file-o"></i>
+							<span>Fresh Assignment</span>
+					    </a>
+					</li>
+					
+					<li class="has-sub <%=defectBack %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/defectBack">
+						<i class="fa fa-file-o"></i>
+							<span>Re-Submit Assignment</span>
+					    </a>
+					</li>
+					<li class="has-sub <%=reportedCase %>">
+						<a href="${pageContext.request.contextPath}/casefile/reportedByStaff">
+						<i class="fa fa-file-o"></i>
+							<span>Reported By Staff</span>
+					    </a>
+					</li>
+					<li class="has-sub <%=enquiryCase %>">
+						<a href="${pageContext.request.contextPath}/casefile/enquiryCase">
+						<i class="fa fa-file-o"></i>
+							<span>Print Petition/File</span>
+					    </a>
+					</li>
+					
+					<li class="has-sub <%=sectionReport %>">
+						<a href="${pageContext.request.contextPath}/reports/sectionReport">
+						<i class="fa fa-file-o"></i>
+							<span>Report </span>
+					    </a>
+					</li>
+					<%-- <li class="has-sub <%=enquiryCase %>">
+						<a href="${pageContext.request.contextPath}/casefile/enquiryCase">
+						<i class="fa fa-file-o"></i>
+							<span>Print Petition/File</span>
+					    </a>
+					</li> --%>
 					<% } %>
 					<% if(role.equals("CaseScrutiny")){ %>
 					<li class="has-sub <%=scrutinycase %>">
@@ -139,20 +398,117 @@ if(uri.equals("/adminpanel/scrutiny/registar"))
 							<span>Case</span>
 					    </a>
 					</li>
+					<li class="has-sub <%=defectRemoval %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/defectRemovalScrutiny">
+						<i class="fa fa-file-o"></i>
+						<%
+						System.out.println(user.getDrpStatus());
+						if(user.getDrpStatus()){
+							
+							%>
+							<span style="color:Red">Defect Removal by Court Order</span>
+							<% 
+						}
+						else{
+						%>
+							<span>Defect Removal by Court Order</span>
+							
+							<% 
+						}
+						%>
+					    </a>
+					</li>
+					<li class="has-sub <%=supervisorDefect %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/supervisorDefect">
+						<i class="fa fa-file-o"></i>
+							<span>Defected Case</span>
+					    </a>
+					</li>
+					
+					<li class="has-sub <%=returnByCasefiling %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/returnByFreshFiling">
+						<i class="fa fa-file-o"></i>
+							<span>Return By Fresh Filing</span>
+					    </a>
+					</li>
 					<li class="has-sub <%=scrutinycaveat %>">
 						<a href="${pageContext.request.contextPath}/scrutiny/caveats">
 						<i class="fa fa-file-o"></i>
 							<span>Caveat</span>
 							</a>
 					</li>
+					
+					<li class="has-sub <%=caveat %>">
+						<a href="${pageContext.request.contextPath}/caveat/manage">
+						<i class="fa fa-file-o"></i>
+							<span>Caveat Search</span>
+							</a>
+					</li>
+					<li class="has-sub <%=manageCaveat %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/manageCaveat">
+						<i class="fa fa-file-o"></i>
+							<span>Add Caveat No.</span>
+							</a>
+					</li>
+					
+					<% if(unsername.equals("7280")){ %>
+					<li class="has-sub <%=bsscrutinyapplication %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/bsapplications">
+						<i class="fa fa-file-o"></i>
+							<span>Application</span>
+							</a>
+					</li>
+					 
+					<% } %>			
 					<% } %>
+					
+					
+					<% if(role.equals("CaseFiling")){ %>
+						<li class="has-sub <%=casefile %>">
+						<a href="${pageContext.request.contextPath}/casefile/manage">
+						<i class="fa fa-file-o"></i>
+							<span>Cases</span>
+					    </a>
+					</li>
+					
+					<li class="has-sub <%=report %>">
+						<a href="${pageContext.request.contextPath}/reports/caseGeneratedReport">
+						<i class="fa fa-file-o"></i>
+							<span>Case No Allocation Report </span>
+					    </a>
+					</li>
+					<%-- <li class="has-sub <%=enquiryCase %>">
+						<a href="${pageContext.request.contextPath}/casefile/enquiryCase">
+						<i class="fa fa-file-o"></i>
+							<span>Print Petition/File</span>
+					    </a>
+					</li> --%>
+					
+					<% } %>
+					
+					
+					
 					<% if(role.equals("ApplicationScrutiny")){ %>
 					<li class="has-sub <%=scrutinyapplication %>">
 						<a href="${pageContext.request.contextPath}/scrutiny/applications">
 						<i class="fa fa-file-o"></i>
 							<span>Application</span>
+						</a>
+					</li>
+					<li class="has-sub <%=manageApplication %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/manageApplication">
+						<i class="fa fa-file-o"></i>
+							<span>Add Application No.</span>
 							</a>
 					</li>
+					
+						<li class="has-sub <%=printApplications %>">
+						<a href="${pageContext.request.contextPath}/application/printApplication">
+						<i class="fa fa-file-o"></i>
+							<span>Application Print</span>
+							</a>
+					</li>
+					
 					<% } %>
 					<% if(role.equals("BSApplicationScrutiny")){ %>
 					<li class="has-sub <%=bsscrutinyapplication %>">
@@ -161,7 +517,14 @@ if(uri.equals("/adminpanel/scrutiny/registar"))
 							<span>Application</span>
 							</a>
 					</li>
+					<li class="has-sub <%=manageApplication %>">
+						<a href="${pageContext.request.contextPath}/scrutiny/manageApplication">
+						<i class="fa fa-file-o"></i>
+							<span>Add Application No.</span>
+							</a>
+					</li>
 					<% } %>
+					
 					<% if(role.equals("REGISTAR")){ %>
 					<li class="has-sub <%=registar %>">
 						<a href="${pageContext.request.contextPath}/scrutiny/registar">
@@ -171,13 +534,6 @@ if(uri.equals("/adminpanel/scrutiny/registar"))
 					</li>
 					<% } %>
 					
-					
-					<li class="has-sub ">
-						<a href="javascript:;">
-						<i class="fa fa-info-circle"></i>
-							<span>Help</span>
-					    </a>
-					</li>					
 					<!-- end sidebar minify button -->
 				</ul>
 				<!-- end sidebar nav -->

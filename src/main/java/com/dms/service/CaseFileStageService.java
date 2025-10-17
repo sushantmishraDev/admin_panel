@@ -1,5 +1,6 @@
 package com.dms.service;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.EntityManager;
@@ -57,13 +58,13 @@ public class CaseFileStageService {
 	}
 	
 	@Transactional
-	public CaseFileStage getByStage(Long rcd_id, Long lk_id) {
+	public List<CaseFileStage> getByStage(Long rcd_id, Long lk_id) {
 		// TODO Auto-generated method stub
-		CaseFileStage result=new CaseFileStage();
+		List<CaseFileStage> result=new ArrayList<CaseFileStage>();
 		try{
 		Query query=null;
-		query = em.createQuery("SELECT c from CaseFileStage c where c.rcs_rcd_mid=:rcs_rcd_mid and c.rcs_stage_lid=:rcs_stage_lid order by c.rcs_id").setParameter("rcs_rcd_mid", rcd_id).setParameter("rcs_stage_lid", lk_id);
-		result=(CaseFileStage) query.setMaxResults(1).getSingleResult();
+		query = em.createQuery("SELECT c from CaseFileStage c where c.rcs_rcd_mid=:rcs_rcd_mid and c.rcs_stage_lid=:rcs_stage_lid order by c.rcs_id desc").setParameter("rcs_rcd_mid", rcd_id).setParameter("rcs_stage_lid", lk_id);
+		result=(List<CaseFileStage>) query.setMaxResults(1).getResultList();
 		}catch(Exception e){
 			e.printStackTrace();
 		}
@@ -74,7 +75,7 @@ public class CaseFileStageService {
 		// TODO Auto-generated method stub
 		List<CaseFileStage> result=null;
 		Query query=null;
-		query = em.createQuery("SELECT c from CaseFileStage c where c.rcs_rcd_mid=:id").setParameter("id", docId);
+		query = em.createQuery("SELECT c from CaseFileStage c where c.rcs_rcd_mid=:id order by c.rcs_cr_date").setParameter("id", docId);
 		result=query.getResultList();
 		return result;
 	}

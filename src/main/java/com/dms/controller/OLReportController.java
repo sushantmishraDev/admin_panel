@@ -20,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.util.FileCopyUtils;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.ResponseBody;
@@ -70,6 +71,19 @@ public class OLReportController {
 		return jsonData;
 	}
 	
+	@RequestMapping(value = "/searchOLR", method = RequestMethod.POST)
+	public @ResponseBody String searchOLR(@RequestBody OLReport olrreport, HttpSession session ) 
+	{
+		ActionResponse<OLReport> response = new ActionResponse();
+		String jsonData="";
+		
+		List<OLReport> olReports=olReportService.getByAppNoYearDate(olrreport);
+		response.setModelList(olReports);
+		response.setResponse("TRUE");
+		jsonData=globalfunction.convert_to_json(response);
+		return jsonData;
+	}
+	
 	@RequestMapping(value = "/viewdocument/{id}", method = RequestMethod.GET)
 	public void copysubdocument(@PathVariable("id") Long ol_id,HttpServletRequest request,
 		       HttpServletResponse response) throws IOException {
@@ -95,9 +109,31 @@ public class OLReportController {
 		{
 		bos.write(buff, 0, bytesRead);
 		}
+		
+		olReport.setRead_status(1);
+		olReportService.save(olReport);
 		bis.close();
 		stream.close();
 		bos.close();
 		out.close();
+	}
+	
+	@RequestMapping(value = "/resetStatus/{id}", method = RequestMethod.GET)
+	public void resetStatus(@PathVariable("id") Long ol_id,HttpServletRequest request,HttpServletResponse response) throws IOException 
+	{
+		OLReport olReport = olReportService.getByPK(ol_id);
+		olReport.setRead_status(1);
+		olReportService.save(olReport);
+		
+	}
+	
+	
+	@RequestMapping(value = "/remove/{id}", method = RequestMethod.GET)
+	public void remove(@PathVariable("id") Long ol_id,HttpServletRequest request,HttpServletResponse response) throws IOException 
+	{
+		OLReport olReport = olReportService.getByPK(ol_id);
+		olReport.setRead_status(0);
+		olReportService.save(olReport);
+		
 	}
 }

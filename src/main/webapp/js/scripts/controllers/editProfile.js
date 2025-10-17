@@ -7,9 +7,45 @@ EDMSApp.controller("editProfileCtrl", function($scope, $http) {
 	$scope.errors = [];
 	$scope.date={};
 	$scope.validitydate={};
+	$scope.old_password;
+	$scope.matchflag =false;
 	var baseUrl = "/adminpanel/";
 
+	$scope.matchOldPassword = function(){
+		console.log("Passworddddddd"+$scope.old_password);
+		
+		if($scope.old_password){
+		
+		$scope.entity = {
+				'old_password' : $scope.old_password
+			}
+		var response = $http.post(baseUrl + 'user/matchOldPassword',
+				$scope.entity);
+		response.success(function(data, status, headers, config) {
+			if (data.response == "TRUE") {
+				$scope.matchflag =true;
+				
+				
+				$scope.errorlist = [];
 
+			} else {
+				
+				bootbox.alert({
+		    	    message: "Your old Password did not match",
+		    	    className: 'rubberBand animated'
+		    	});
+				$scope.errorlist = data.dataMapList;
+
+			}
+
+		});
+		response.error(function(data, status, headers, config) {
+			console.log("Error in getting Master");
+		});
+		}
+		
+	}
+	
 
 
 	function convertDate(inputFormat) 
@@ -81,24 +117,76 @@ EDMSApp.controller("editProfileCtrl", function($scope, $http) {
 	
 	
 	$scope.changePassword = function(data) {
-		alert(1);
+		$scope.passwordn;
+		$scope.passwordcn;
+	
 		console.log(data);
 		console.log("********");
 
+		if(!$scope.matchflag){
+			
+			bootbox.alert({
+	    	    message: "Old Password did not match",
+	    	    className: 'rubberBand animated'
+	    	});
+			return false;
+		}
+		
+		if(!$scope.passwordn && !$scope.passwordcn && !$scope.old_password ){
+			
+			bootbox.alert({
+		    	    message: "Plese Fill all the fields",
+		    	    className: 'rubberBand animated'
+		    	});
+			return false;
+		}
+		if($scope.passwordn == $scope.passwordcn){
+			
+		}
+		else{
+			
+			bootbox.alert({
+	    	    message: "New Password and Confirmed Password are not Matched",
+	    	    className: 'rubberBand animated'
+	    	});
+			return false;
+		}
+		
+		
 				
-			$scope.passwordn;
-			$scope.passwordcn;
+			
 			$scope.entity={'password':$scope.passwordn,'passwordc':$scope.passwordcn}
 		
-			alert("Password:"+$scope.passwordn+"confirm password:"+$scope.passwordcn);
+			/*alert("Password:"+$scope.passwordn+"confirm password:"+$scope.passwordcn);*/
         
-		    var response = $http.post('/dms/user/changePassword',$scope.entity);
+		    var response = $http.post('/adminpanel/user/changepassword',$scope.entity);
 		    response.success(function(data, status, headers, config) {
 			if (data.response == "TRUE") {
-				bootbox.alert("Password changed Successfully!");
+				
+				
+				/*bootbox.alert({
+		    	    message: "Password changed Successfully Press Ok to login",
+		    	    className: 'rubberBand animated'
+		    	    	
+		    	});*/
+				bootbox.confirm({ 
+				    size: "small",
+				    message: "Password changed Successfully Press Ok to login?", 
+				    className: 'rubberBand animated',
+				    callback: function(result){ 
+				    	if(result){
+				    		window.location.href=baseUrl;
+				    	}
+				    }
+				})
+				
+				
+				
+				
 				//window.location.href = "/pdms/pdms/logout";
-				window.location.href=baseUrl+"views/landingPage";
+				
 				$scope.errorlist = [];
+				
 			} else 
 			{ 
 				$scope.errorlist = data.dataMapList;

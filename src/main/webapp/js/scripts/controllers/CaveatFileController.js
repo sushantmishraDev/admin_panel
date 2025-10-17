@@ -142,4 +142,53 @@ EDMSApp.controller('CaveatController',['$scope','$http','Upload',function ($scop
 				bootbox.alert("Error");
 			});
 		};
+		
+		
+		 $scope.printCaveatFile=function(selectedfile){
+				var response = $http.get(urlBase+'caveat/printCaveatFile',{params: {'cav_id': selectedfile.cav_id}});
+				response.success(function(data, status, headers, config) {		
+					console.log(data);
+					if(data.response == "TRUE")
+					{
+						window.open(urlBase+"/uploads/"+data.data,'_blank');
+					}
+					else if(data.response == "FALSE")
+					{
+						alert(data.data);
+					}
+				});
+				response.error(function(data, status, headers, config) {
+					bootbox.alert("Error");
+				});
+			};
+		
+		$scope.caseHide=true;
+		$scope.caseshow=false;
+		$scope.searchbyCC=true;
+				$scope.hideOther=function(){
+					
+						$scope.caseHide=false;
+						$scope.caseshow=true;
+						$scope.searchbyCC=false;
+					
+				}
+				getCaseTypes();
+				
+				 function getCaseTypes()
+				 {
+						$http.get(urlBase+'casefile/getCaseTypes').
+				        success(function (data) {
+				        	$scope.caseTypeList=data.modelList;
+				        	
+				        }).
+				        error(function(data, status, headers, config) {
+				        	console.log("Error in getting tree data");
+				        });
+					};
+					
+					$scope.registerCaveat ={}
+					$scope.caveatDataView=function(caveat){
+						$scope.registerCaveat=angular.copy(caveat);
+						window.open(urlBase+"caveatDataView/previewList/"+$scope.registerCaveat.cav_id,'_blank');
+						}
 }]);

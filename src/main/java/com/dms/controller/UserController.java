@@ -89,8 +89,8 @@ public class UserController {
 		return "/views/editProfile";
 	}
 	
-	@RequestMapping(value = "/user/getallusers")
-	public @ResponseBody String getUserData(HttpSession session) {
+	@RequestMapping(value = "/user/getsupervisors")
+	public @ResponseBody String getSuperVisors(HttpSession session) {
 		String jsonData = null;
 		User user=new User();
     	user=(User) session.getAttribute("USER");
@@ -98,13 +98,15 @@ public class UserController {
     	
     	List<User> users=new ArrayList<User>();
     	
-    	if(userids.contains(user.getUm_id())){
+    	/*if(userids.contains(user.getUm_id())){*/
     		// if logged in user is system admin then get all users
-    		users=userservice.getAllByRole();
-    	}else{
+    		users=userservice.getAllBySupervisorRole();
+    		
+    		
+    	/*}else{
     		// else get users by benchcode
     		users=userservice.getUsersByBechcode(user.getUm_bench_code(),user.getUm_id());
-    	}
+    	}*/
 		
     	if(users != null){
 		jsonData = globalfunction.convert_to_json(users);
@@ -112,6 +114,165 @@ public class UserController {
 		
 		System.out.println(jsonData);
 		return jsonData;
+	}
+	
+	
+	
+	
+	@RequestMapping(value = "/user/getallusers")
+	public @ResponseBody String getUserData(HttpSession session) {
+		String jsonData = null;
+		User user=new User();
+    	user=(User) session.getAttribute("USER");
+    	List<Long> userids= urService.getSytemAdminUsers();
+    	
+    	UserRole ur=urService.getByUserId(user.getUm_id());
+    	
+    	List<User> users=new ArrayList<User>();
+    	
+    	if(userids.contains(user.getUm_id())){
+    		// if logged in user is system admin then get all users
+    		users=userservice.getAllByRole();   		
+    		
+    	}
+    	else if(ur.getUr_role_id()==1000074L ) {
+    		users=userservice.getUsersBySectionAdmin(1000064L);
+    	}
+    	else if(ur.getUr_role_id()==1000075L) {
+    		users=userservice.getUsersBySectionAdmin(1000063L);
+    	}
+    	else{
+    		// else get users by benchcode
+    		users=userservice.getUsersByBechcode(user.getUm_bench_code(),user.getUm_id());
+    	}
+		
+    	if(users != null){
+    		for(User u:users) {
+    			if(u.getUm_supervisor_id() != null) {
+    				User supervisor =null;
+    				supervisor =userservice.getUser(u.getUm_supervisor_id());
+    				if(supervisor != null) {
+    					u.setSupervisor(supervisor);
+    				}
+    			}
+    			
+    		}
+		jsonData = globalfunction.convert_to_json(users);
+		}
+		
+		System.out.println(jsonData);
+		return jsonData;
+	}
+	
+	@RequestMapping(value = "/user/getReporterBySectionAdmin")
+	public @ResponseBody String getUserBySectionAdmin(HttpSession session) {
+		String jsonData = null;
+		User user=new User();
+    	user=(User) session.getAttribute("USER");
+    	Long userids= user.getUserroles().get(0).getLk().getLk_id();
+    	
+    	Long roleId=0L;
+    	
+    	if(userids==1000074L) {
+    		roleId=1000064L;
+    	}
+    	
+    	if(userids==1000075L) {
+    		roleId=1000063L;
+    	}
+    	
+    	List<User> users=new ArrayList<User>();
+    	
+    		// if logged in user is system admin then get all users
+    		users=userservice.getByRole(roleId);
+    	
+		
+    	if(users != null){
+		jsonData = globalfunction.convert_to_json(users);
+		}
+		
+		System.out.println(jsonData);
+		return jsonData;
+	}
+	
+	@RequestMapping(value = "/user/getSupervisorBySectionAdmin")
+	public @ResponseBody String getSupervisorBySectionAdmin(HttpSession session) {
+		String jsonData = null;
+		User user=new User();
+    	user=(User) session.getAttribute("USER");
+    	Long userids= user.getUserroles().get(0).getLk().getLk_id();
+    	
+    	Long roleId=0L;
+    	
+    	if(userids==1000074L) {
+    		roleId=1000064L;
+    	}
+    	
+    	if(userids==1000075L) {
+    		roleId=1000063L;
+    	}
+    	
+    	List<User> users=new ArrayList<User>();
+    	
+    		// if logged in user is system admin then get all users
+    		users=userservice.getUserByRole(roleId);
+    	
+		
+    	if(users != null){
+		jsonData = globalfunction.convert_to_json(users);
+		}
+		
+		System.out.println(jsonData);
+		return jsonData;
+	}
+	
+	@RequestMapping(value = "/user/getUserBySupervisor")
+	public @ResponseBody String getUserBySupervisor(HttpSession session) {
+		String jsonData = null;
+		User user=new User();
+    	user=(User) session.getAttribute("USER");
+    	Long userids= user.getUserroles().get(0).getLk().getLk_id();
+    	
+    	List<User> users=new ArrayList<User>();
+    	
+    		// if logged in user is system admin then get all users
+    		users=userservice.getByRole(userids);
+    	
+		
+    	if(users != null){
+		jsonData = globalfunction.convert_to_json(users);
+		}
+		
+		System.out.println(jsonData);
+		return jsonData;
+	}
+	
+	@RequestMapping(value = "/user/matchUserName", method = RequestMethod.POST)
+	public @ResponseBody String matchUserName(@RequestBody User u,HttpSession session) 
+	{ 
+		
+		String jsonData = null;
+		User user=(User) session.getAttribute("USER");
+		ActionResponse<User> response =new ActionResponse<User>() ;
+		User um =userservice.validateUser(u.getUsername());
+		
+		if(um !=  null) {
+		
+		response.setResponse("TRUE");
+		}
+		else {
+			response.setResponse("False");
+		}
+		
+		String pass=u.getPassword();
+		//System.out.println(u.getPassword()+"pass");
+		if (response.getResponse() == "TRUE") {
+			
+		}
+		
+		jsonData = globalfunction.convert_to_json(response);
+		System.out.println("last "+response.getResponse());
+	    return jsonData;
 	}
 	
 	
@@ -139,7 +300,7 @@ public class UserController {
 		String designationData="";
 		String departmentData="";
 		
-		List<Lookup> getrole=lookUpService.getAll("DMS_ROLE");
+		List<Lookup> getrole=lookUpService.getAll("ECOURT_ROLE");
 		
 		if(getrole!=null)
 		{
@@ -364,6 +525,48 @@ public class UserController {
 		User temp_um = um;
 		User user = (User) session.getAttribute("USER");
 		
+		if(true){					
+			um.setCr_date(new Date());
+			
+			um.setPassword(globalfunction.md5encryption(um.getPassword()));
+			
+			um.setCr_by(user.getUm_id());
+			 um.setCr_date(new Date());
+			 
+			 Calendar cal = Calendar.getInstance();
+			 cal.setTime(new Date());
+			 cal.add(Calendar.DATE, -1);
+			 
+			um = userservice.save(um);	
+			if(um.getUm_id()!=null){
+				UserRole ur = urService.getByUserId(um.getUm_id());			
+				if(ur.getUr_id()==null){
+					ur.setUr_um_mid(um.getUm_id());
+					ur.setUr_role_id(temp_um.getUm_role_id());
+					ur.setUr_cr_date(new Date());
+					ur.setUr_rec_status(1);
+				}else{
+					ur.setUr_role_id(temp_um.getUm_role_id());
+					ur.setUr_mod_date(new Date());
+				}
+				urService.save(ur);
+			}
+			um=userservice.getUser(um.getUm_id());
+			response.setModelData(um);
+			response.setResponse("TRUE");	
+		}	
+		jsonData = globalfunction.convert_to_json(response);
+	//	jsonData="{\"response\":"+ globalfunction.convert_to_json(response)+",\"response1\":"+ globalfunction.convert_to_json(response1)+"}";
+		return jsonData;
+	}
+	
+/*	@RequestMapping(value = "/user/create", method = RequestMethod.POST)	
+	public @ResponseBody String create(@RequestBody User um,HttpSession session) {	
+		String jsonData="";
+		ActionResponse<User> response = umvalidation.doValidation(um);		
+		User temp_um = um;
+		User user = (User) session.getAttribute("USER");
+		
 		if(response.getResponse() == "TRUE"){					
 			//um.setCr_date(new Date());
 			
@@ -396,15 +599,45 @@ public class UserController {
 		jsonData = globalfunction.convert_to_json(response);
 	//	jsonData="{\"response\":"+ globalfunction.convert_to_json(response)+",\"response1\":"+ globalfunction.convert_to_json(response1)+"}";
 		return jsonData;
-	}
+	}*/
 	
-	@RequestMapping(value = "/user/update", method=RequestMethod.POST)
+/*	@RequestMapping(value = "/user/update", method=RequestMethod.POST)
 	public @ResponseBody String update(@RequestBody User um,HttpSession session)
 	{
 		String jsonData="";
 		ActionResponse<User> response = umvalidation.doValidation(um);
 		User user = (User) session.getAttribute("USER");
 		if(response.getResponse()=="TRUE")
+		{
+			 
+			if(um.getPassword().equals(user1.getPassword()))
+			{
+				um.setUm_department_id(um.getUm_department_id());
+				um.setUm_fullname(um.getUm_fullname());
+				um.setRec_status(um.getRec_status());
+				//um.setUm_pass_validity_date();
+			}
+			else
+			{
+			//	um.setPassword(globalfunction.md5encryption(um.getPassword()));
+			
+
+			 um=userservice.save(um);
+			response.setModelData(um);
+			//um.setPassword(globalfunction.md5encryption(um.getPassword()));
+		}
+		jsonData = globalfunction.convert_to_json(response);
+		return jsonData;
+		
+		}*/
+	
+	@RequestMapping(value = "/user/update", method=RequestMethod.POST)
+	public @ResponseBody String update(@RequestBody User um,HttpSession session)
+	{
+		String jsonData="";
+		ActionResponse<User> response = new ActionResponse();
+		User user = (User) session.getAttribute("USER");
+		if(true)
 		{
 			 
 			/*if(um.getPassword().equals(user1.getPassword()))
@@ -420,13 +653,57 @@ public class UserController {
 			
 
 			 um=userservice.save(um);
+			 if(um != null) {
 			response.setModelData(um);
+			response.setResponse("TRUE");
+			 }
+			 else {
+				 response.setResponse("FALSE");
+			 }
 			//um.setPassword(globalfunction.md5encryption(um.getPassword()));
 		}
 		jsonData = globalfunction.convert_to_json(response);
 		return jsonData;
 		
 		}
+	
+	
+	@RequestMapping(value = "/user/changepasswordfromadmin", method = RequestMethod.POST)
+	public @ResponseBody String changepasswordfromadmin(@RequestBody User u,HttpSession session) 
+	{ 
+		String jsonData = null;
+		User user1 =null;
+		User user=(User) session.getAttribute("USER");
+		System.out.println(user.getUm_fullname());
+		ActionResponse<User> response =new ActionResponse<User>() ;
+		//response = umvalidation.doValidationForPassword(u);
+		
+		response.setResponse("TRUE");
+		
+		if(u != null) {
+			if(u.getUm_id() != null) {
+				user1 =userservice.getByuserid(u.getUm_id());
+				if(user1 != null) {
+					user1.setPassword(globalfunction.md5encryption(u.getPassword()));
+					userservice.update(user1);
+					response.setResponse("TRUE");
+					response.setModelData(user1);
+				}
+			}
+		}
+		String pass=u.getPassword();
+		//System.out.println(u.getPassword()+"pass");
+		/*if (response.getResponse() == "TRUE") {
+			user.setPassword(globalfunction.md5encryption(pass));
+			System.out.println(pass);
+			userservice.update(user);
+		}*/
+		
+		jsonData = globalfunction.convert_to_json(response);
+		System.out.println("last "+response.getResponse());
+	    return jsonData;
+	}
+	
 	private String getUserPermissions(Long userId) {
 		// TODO Auto-generated method stub
 		List<RepositoryPermission> repperms=new ArrayList<RepositoryPermission>();
@@ -647,6 +924,60 @@ public class UserController {
 	}
 	
 	@RequestMapping(value = "/user/changepassword", method = RequestMethod.POST)
+	public @ResponseBody String changepassword(@RequestBody SecurityQuestion u,HttpSession session) 
+	{ 
+		String jsonData = null;
+		User user=(User) session.getAttribute("USER");
+		System.out.println(user.getUm_fullname());
+		ActionResponse<User> response =new ActionResponse<User>() ;
+		//response = umvalidation.doValidationForPassword(u);
+		
+		response.setResponse("TRUE");
+		
+		String pass=u.getPassword();
+		//System.out.println(u.getPassword()+"pass");
+		if (response.getResponse() == "TRUE") {
+			user.setPassword(globalfunction.md5encryption(pass));
+			System.out.println(pass);
+			userservice.update(user);
+		}
+		
+		jsonData = globalfunction.convert_to_json(response);
+		System.out.println("last "+response.getResponse());
+	    return jsonData;
+	}
+	
+	
+	@RequestMapping(value = "/user/matchOldPassword", method = RequestMethod.POST)
+	public @ResponseBody String matchOldPassword(@RequestBody User u,HttpSession session) 
+	{ 
+		System.out.println("oldpassword"+u);
+		System.out.println("oldpassword"+u.getOld_password());
+		String jsonData = null;
+		User user=(User) session.getAttribute("USER");
+		ActionResponse<User> response =new ActionResponse<User>() ;
+		String old_pass =globalfunction.md5encryption(u.getOld_password());
+		if(user.getPassword().equals(old_pass)) {
+		
+		response.setResponse("TRUE");
+		}
+		else {
+			response.setResponse("False");
+		}
+		
+		String pass=u.getPassword();
+		//System.out.println(u.getPassword()+"pass");
+		if (response.getResponse() == "TRUE") {
+			
+		}
+		
+		jsonData = globalfunction.convert_to_json(response);
+		System.out.println("last "+response.getResponse());
+	    return jsonData;
+	}
+
+	
+	/*@RequestMapping(value = "/user/changepassword", method = RequestMethod.POST)
 	public @ResponseBody String changePassword(@RequestBody User u,HttpSession session) 
 	{ 
 		String jsonData = null;
@@ -666,7 +997,7 @@ public class UserController {
 		jsonData = globalfunction.convert_to_json(response);
 		System.out.println("last "+response.getResponse());
 	    return jsonData;
-	}
+	}*/
 
 	@RequestMapping(value = "/ecourt/createaccount", method = RequestMethod.POST)
 	public String usercreation(@RequestBody UserDetails ud){

@@ -44,9 +44,26 @@ public class CaseCheckListMapping
 	@Column(name="cm_remark")
 	private String cm_remark;
 	
+	@Column(name="cm_fd_mid")
+	private Long cm_fd_mid;
+	
+	@Column(name="cm_ap_mid")
+	private Long cm_ap_mid;
+	
+	
+	
 	@OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "cm_checklist_id",insertable = false, updatable = false)
 	private CheckList checklist;
+
+	
+	public Long getCm_ap_mid() {
+		return cm_ap_mid;
+	}
+
+	public void setCm_ap_mid(Long cm_ap_mid) {
+		this.cm_ap_mid = cm_ap_mid;
+	}
 
 	public Long getCm_id() {
 		return cm_id;
@@ -119,4 +136,14 @@ public class CaseCheckListMapping
 	public void setCm_remark(String cm_remark) {
 		this.cm_remark = cm_remark;
 	}
+
+	public Long getCm_fd_mid() {
+		return cm_fd_mid;
+	}
+
+	public void setCm_fd_mid(Long cm_fd_mid) {
+		this.cm_fd_mid = cm_fd_mid;
+	}
+	
+	
 }

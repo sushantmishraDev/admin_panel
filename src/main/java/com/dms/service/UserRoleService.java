@@ -96,7 +96,7 @@ public class UserRoleService {
 	
 	@Transactional
 	public List<Long> getSytemAdminUsers() {
-		List<Long> usersids = em.createQuery("select ur.ur_um_mid from UserRole ur where ur.ur_role_id In(Select lk.lk_id from Lookup lk where lk.lk_longname='DMSAdmin')").getResultList();
+		List<Long> usersids = em.createQuery("select ur.ur_um_mid from UserRole ur where ur.ur_role_id In(Select lk.lk_id from Lookup lk where lk.lk_longname in('Admin','ComputerTeam'))").getResultList();
 		return usersids;
 	}
 	

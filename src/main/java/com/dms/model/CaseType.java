@@ -29,6 +29,9 @@ public class CaseType {
 	
 	@Column(name="ct_status")
 	 private Integer ct_status;
+	
+	@Column(name="ct_type")
+	 private String ct_type;
 
     /* @OneToOne
 	@JoinColumn(name="ct_id")
@@ -81,6 +84,14 @@ public class CaseType {
 
 	public void setCt_status(Integer ct_status) {
 		this.ct_status = ct_status;
+	}
+
+	public String getCt_type() {
+		return ct_type;
+	}
+
+	public void setCt_type(String ct_type) {
+		this.ct_type = ct_type;
 	}
 
 /*	public RegisteredCaseDetails getRegisteredCaseDetails() {

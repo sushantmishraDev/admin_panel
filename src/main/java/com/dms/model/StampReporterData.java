@@ -10,10 +10,13 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+
+import org.hibernate.annotations.Where;
 
 @Entity
 @Table(name = "stamp_reporter_data")
@@ -28,23 +31,62 @@ public class StampReporterData {
 	@Column(name = "srd_application")
 	private String srd_application;
 	
+	@Column(name = "srd_sequence")
+	private Integer srd_sequence;
+	
+	@Transient
+	private String intimeDate;
+	
+	
+	
 	@Column(name = "srd_rcd_mid")
 	private Long srd_rcd_mid;
 	
 	@Column(name = "srd_app_type1")
 	private Long srd_app_type1;
 	
+	@Column(name = "srd_app_type1_no")
+	private Integer srd_app_type1_no;
+	
+	@Column(name = "srd_app_type1_year")
+	private Integer srd_app_type1_year;
+	
 	@Column(name = "srd_app_type2")
 	private Long srd_app_type2;
+	
+	@Column(name = "srd_app_type2_no")
+	private Integer srd_app_type2_no;
+	
+	@Column(name = "srd_app_type2_year")
+	private Integer srd_app_type2_year;
 	
 	@Column(name = "srd_app_type3")
 	private Long srd_app_type3;
 	
+	
+	@Column(name = "srd_app_type3_no")
+	private Integer srd_app_type3_no;
+	
+	@Column(name = "srd_app_type3_year")
+	private Integer srd_app_type3_year;
+	
 	@Column(name = "srd_app_type4")
 	private Long srd_app_type4;
 	
+	@Column(name = "srd_app_type4_no")
+	private Integer srd_app_type4_no;
+	
+	@Column(name = "srd_app_type4_year")
+	private Integer srd_app_type4_year;
+	
 	@Column(name = "srd_app_type5")
 	private Long srd_app_type5;
+	
+	@Column(name = "srd_app_type5_no")
+	private Integer srd_app_type5_no;
+	
+	@Column(name = "srd_app_type5_year")
+	private Integer srd_app_type5_year;
 	
 	@Column(name = "srd_category")
 	private String srd_category;
@@ -86,16 +128,228 @@ public class StampReporterData {
 	@Column(name="srd_paper_filed")
 	private String srd_paper_filed;
 	
+	@Column(name="srd_nonmaintainable")
+	private boolean srd_nonmaintainable;
+	
+	@Column(name ="srd_fd_mid")
+	private Long srd_fd_mid;
+	
+	@Column(name ="srd_ap_mid")
+	private Long srd_ap_mid;
+	
+	@Column(name ="srd_rec_status")
+	private Integer srd_rec_status;
+	
+	@Transient
+	private Long defective_case_type;
+
+	private transient List<CaseCheckListMapping> CasecheckList;
+	
+	private transient List<SubmitBsCheckListMapping> submiteBSmapping;
+
+	private transient Application application;
+	
+	@Transient
+	private List<ApplicationCourtFee> applicationCourtFee;
+
+	@Transient
+	private RegistarVerify registarVerify;
+
+	
 	@OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "srd_cr_by",insertable = false, updatable = false)
 	private User userMaster;
 	
 	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "srd_app_type1",insertable = false, updatable = false)
+	private ApplicationTypes applicationType1;
+	
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "srd_app_type2",insertable = false, updatable = false)
+	private ApplicationTypes applicationType2;
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "srd_app_type3",insertable = false, updatable = false)
+	private ApplicationTypes applicationType3;
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "srd_app_type4",insertable = false, updatable = false)
+	private ApplicationTypes applicationType4;
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "srd_app_type5",insertable = false, updatable = false)
+	private ApplicationTypes applicationType5;
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "srd_rcd_mid",insertable = false, updatable = false)
 	private RegisteredCaseDetails registerCase;
 	
-	@Transient
-	private Long defective_case_type;
+	
+	
+	
+		
+	public ApplicationTypes getApplicationType1() {
+		return applicationType1;
+	}
+
+	public void setApplicationType1(ApplicationTypes applicationType1) {
+		this.applicationType1 = applicationType1;
+	}
+
+	public ApplicationTypes getApplicationType2() {
+		return applicationType2;
+	}
+
+	public void setApplicationType2(ApplicationTypes applicationType2) {
+		this.applicationType2 = applicationType2;
+	}
+
+	public ApplicationTypes getApplicationType3() {
+		return applicationType3;
+	}
+
+	public void setApplicationType3(ApplicationTypes applicationType3) {
+		this.applicationType3 = applicationType3;
+	}
+
+	public ApplicationTypes getApplicationType4() {
+		return applicationType4;
+	}
+
+	public void setApplicationType4(ApplicationTypes applicationType4) {
+		this.applicationType4 = applicationType4;
+	}
+
+	public ApplicationTypes getApplicationType5() {
+		return applicationType5;
+	}
+
+	public void setApplicationType5(ApplicationTypes applicationType5) {
+		this.applicationType5 = applicationType5;
+	}
+
+	public Integer getSrd_app_type1_no() {
+		return srd_app_type1_no;
+	}
+
+	public void setSrd_app_type1_no(Integer srd_app_type1_no) {
+		this.srd_app_type1_no = srd_app_type1_no;
+	}
+
+	public Integer getSrd_app_type1_year() {
+		return srd_app_type1_year;
+	}
+
+	public void setSrd_app_type1_year(Integer srd_app_type1_year) {
+		this.srd_app_type1_year = srd_app_type1_year;
+	}
+
+	public Integer getSrd_app_type2_no() {
+		return srd_app_type2_no;
+	}
+
+	public void setSrd_app_type2_no(Integer srd_app_type2_no) {
+		this.srd_app_type2_no = srd_app_type2_no;
+	}
+
+	public Integer getSrd_app_type2_year() {
+		return srd_app_type2_year;
+	}
+
+	public void setSrd_app_type2_year(Integer srd_app_type2_year) {
+		this.srd_app_type2_year = srd_app_type2_year;
+	}
+
+	public Integer getSrd_app_type3_no() {
+		return srd_app_type3_no;
+	}
+
+	public void setSrd_app_type3_no(Integer srd_app_type3_no) {
+		this.srd_app_type3_no = srd_app_type3_no;
+	}
+
+	public Integer getSrd_app_type3_year() {
+		return srd_app_type3_year;
+	}
+
+	public void setSrd_app_type3_year(Integer srd_app_type3_year) {
+		this.srd_app_type3_year = srd_app_type3_year;
+	}
+
+	public Integer getSrd_app_type4_no() {
+		return srd_app_type4_no;
+	}
+
+	public void setSrd_app_type4_no(Integer srd_app_type4_no) {
+		this.srd_app_type4_no = srd_app_type4_no;
+	}
+
+	public Integer getSrd_app_type4_year() {
+		return srd_app_type4_year;
+	}
+
+	public void setSrd_app_type4_year(Integer srd_app_type4_year) {
+		this.srd_app_type4_year = srd_app_type4_year;
+	}
+
+	public Integer getSrd_app_type5_no() {
+		return srd_app_type5_no;
+	}
+
+	public void setSrd_app_type5_no(Integer srd_app_type5_no) {
+		this.srd_app_type5_no = srd_app_type5_no;
+	}
+
+	public Integer getSrd_app_type5_year() {
+		return srd_app_type5_year;
+	}
+
+	public void setSrd_app_type5_year(Integer srd_app_type5_year) {
+		this.srd_app_type5_year = srd_app_type5_year;
+	}
+
+	public Integer getSrd_sequence() {
+		return srd_sequence;
+	}
+
+	public void setSrd_sequence(Integer srd_sequence) {
+		this.srd_sequence = srd_sequence;
+	}
+
+	public List<ApplicationCourtFee> getApplicationCourtFee() {
+		return applicationCourtFee;
+	}
+
+	public void setApplicationCourtFee(List<ApplicationCourtFee> applicationCourtFee) {
+		this.applicationCourtFee = applicationCourtFee;
+	}
+
+	public RegistarVerify getRegistarVerify() {
+		return registarVerify;
+	}
+
+	public void setRegistarVerify(RegistarVerify registarVerify) {
+		this.registarVerify = registarVerify;
+	}
+
+	public Application getApplication() {
+		return application;
+	}
+
+	public void setApplication(Application application) {
+		this.application = application;
+	}
+	
+	
+
+	public String getIntimeDate() {
+		return intimeDate;
+	}
+
+	public void setIntimeDate(String intimeDate) {
+		this.intimeDate = intimeDate;
+	}
 
 	public Long getSrd_id() {
 		return srd_id;
@@ -288,6 +542,55 @@ public class StampReporterData {
 	public void setDefective_case_type(Long defective_case_type) {
 		this.defective_case_type = defective_case_type;
 	}
+
+	public boolean isSrd_nonmaintainable() {
+		return srd_nonmaintainable;
+	}
+
+	public void setSrd_nonmaintainable(boolean srd_nonmaintainable) {
+		this.srd_nonmaintainable = srd_nonmaintainable;
+	}
+
+	public Long getSrd_fd_mid() {
+		return srd_fd_mid;
+	}
+
+	public void setSrd_fd_mid(Long srd_fd_mid) {
+		this.srd_fd_mid = srd_fd_mid;
+	}
+
+	public Long getSrd_ap_mid() {
+		return srd_ap_mid;
+	}
+
+	public void setSrd_ap_mid(Long srd_ap_mid) {
+		this.srd_ap_mid = srd_ap_mid;
+	}
+
+	public Integer getSrd_rec_status() {
+		return srd_rec_status;
+	}
+
+	public void setSrd_rec_status(Integer srd_rec_status) {
+		this.srd_rec_status = srd_rec_status;
+	}
+
+	public List<CaseCheckListMapping> getCasecheckList() {
+		return CasecheckList;
+	}
+
+	public void setCasecheckList(List<CaseCheckListMapping> casecheckList) {
+		CasecheckList = casecheckList;
+	}
+
+	public List<SubmitBsCheckListMapping> getSubmiteBSmapping() {
+		return submiteBSmapping;
+	}
+
+	public void setSubmiteBSmapping(List<SubmitBsCheckListMapping> submiteBSmapping) {
+		this.submiteBSmapping = submiteBSmapping;
+	}
+
 	
 	
 

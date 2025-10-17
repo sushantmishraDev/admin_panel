@@ -6,14 +6,19 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import org.hibernate.annotations.Where;
 
 @Entity
 @Table(name = "registered_case_details")
@@ -24,15 +29,12 @@ public class RegisteredCaseDetails {
 	@SequenceGenerator(name = "registeredcase_seq", sequenceName = "registeredcase_seq", allocationSize = 1)
 	@Column(name = "rcd_id")
 	private Long rcd_id;
-
-
+	
 	@Column(name = "rcd_specail_category")
 	private Long rcd_specail_category;
 
-	
 	@Column(name="rcd_dt_id")
 	private Long rcd_dt_id;
-
 	
 	@Column(name = "rcd_cr_by")
 	private Long rcd_cr_by;
@@ -54,9 +56,16 @@ public class RegisteredCaseDetails {
 	
 	@Column(name = "rcd_assign_to")
 	private Long rcd_assign_to;
+	
+	@Column(name = "rcd_cis_ct_id")
+	private Long rcd_cis_ct_id;
 
 	@Column(name = "rcd_sequence")
 	private Integer rcd_sequence;
+	
+	
+	@Column(name = "rcd_notice_no")
+	private String rcd_notice_no;
 
 
 	/*@Column(name = "rcd_accused_status")
@@ -96,6 +105,44 @@ public class RegisteredCaseDetails {
 	@Column(name="rcd_wm_ch")
     private boolean  rcd_wm_ch;
 	
+	@Column(name="rcd_efile_jurisdiction")
+	private String rcd_efile_jurisdiction;
+	
+	@Column(name="rcd_send_to_cis")
+	private Boolean rcd_send_to_cis;
+	
+	
+	@Transient
+	private String submittedDate;
+	
+	
+	
+	
+	
+	public String getSubmittedDate() {
+		return submittedDate;
+	}
+
+	public void setSubmittedDate(String submittedDate) {
+		this.submittedDate = submittedDate;
+	}
+
+	public Boolean getRcd_send_to_cis() {
+		return rcd_send_to_cis;
+	}
+
+	public void setRcd_send_to_cis(Boolean rcd_send_to_cis) {
+		this.rcd_send_to_cis = rcd_send_to_cis;
+	}
+
+	public String getRcd_fee() {
+		return rcd_fee;
+	}
+
+	public void setRcd_fee(String rcd_fee) {
+		this.rcd_fee = rcd_fee;
+	}
+
 	@Column(name="rcd_dvg")
 	private boolean  rcd_dvg;
 	
@@ -111,6 +158,93 @@ public class RegisteredCaseDetails {
 	@Column(name="rcd_case_no")
 	private Integer rcd_case_no;
 	
+	@Column(name = "rcd_remark")
+	private String rcd_remark;
+	
+	@Column(name = "rcd_fee")
+	private String rcd_fee;
+	
+	@Column(name = "rcd_supervisor_stamp")
+	private Long rcd_supervisor_stamp;
+	
+	
+	@Column(name="rcd_notice_verify")
+	private boolean  rcd_notice_verify; 
+	
+	
+
+	public boolean isRcd_notice_verify() {
+		return rcd_notice_verify;
+	}
+
+	public void setRcd_notice_verify(boolean rcd_notice_verify) {
+		this.rcd_notice_verify = rcd_notice_verify;
+	}
+
+	public String getRcd_notice_no() {
+		return rcd_notice_no;
+	}
+
+	public void setRcd_notice_no(String rcd_notice_no) {
+		this.rcd_notice_no = rcd_notice_no;
+	}
+
+	public Long getRcd_cis_ct_id() {
+		return rcd_cis_ct_id;
+	}
+
+	public void setRcd_cis_ct_id(Long rcd_cis_ct_id) {
+		this.rcd_cis_ct_id = rcd_cis_ct_id;
+	}
+
+	public String getRcd_efile_jurisdiction() {
+		return rcd_efile_jurisdiction;
+	}
+
+	public void setRcd_efile_jurisdiction(String rcd_efile_jurisdiction) {
+		this.rcd_efile_jurisdiction = rcd_efile_jurisdiction;
+	}
+
+	public Long getRcd_supervisor_stamp() {
+		return rcd_supervisor_stamp;
+	}
+
+	public void setRcd_supervisor_stamp(Long rcd_supervisor_stamp) {
+		this.rcd_supervisor_stamp = rcd_supervisor_stamp;
+	}
+
+	public String getRcd_remark() {
+		return rcd_remark;
+	}
+
+	public void setRcd_remark(String rcd_remark) {
+		this.rcd_remark = rcd_remark;
+	}
+
+	private transient Long rcd_fd_mid;
+	
+	private transient CaseFileStage caseFileStage;
+	
+	private transient Long rcd_ap_mid;
+	
+	public CaseFileStage getCaseFileStage() {
+		return caseFileStage;
+	}
+
+	public void setCaseFileStage(CaseFileStage caseFileStage) {
+		this.caseFileStage = caseFileStage;
+	}
+
+	private transient StampReporterData stampReporterData;
+	
+	private transient CourtFee courtFee;
+	
+	private transient List<ImpugnedOrder> ioList;
+	
+	private transient CrimeDetails cd;
+	
+	
+	
 	/*@OneToOne
 	@JoinColumn(name="rcd_ct_id",referencedColumnName="_id",insertable=false,updatable=false)
 	private CaseType caseType;
@@ -122,6 +256,12 @@ public class RegisteredCaseDetails {
 	    @JoinColumn(name="rcd_id")*/
 	
 	private transient PetitionerDetails petitionerDetails; 
+	
+	private transient List<PetitionerDetails> ptList; 
+	
+	private transient List<RespondentDetails> rtList;
+	
+	private transient List<ActDetails> adList;
 
 	/*
 	 @OneToMany(cascade=CascadeType.ALL)
@@ -131,6 +271,56 @@ public class RegisteredCaseDetails {
 	
 	private transient List<CheckList> checkList;
 	
+	
+	
+	public CourtFee getCourtFee() {
+		return courtFee;
+	}
+
+	public void setCourtFee(CourtFee courtFee) {
+		this.courtFee = courtFee;
+	}
+
+	public List<ImpugnedOrder> getIoList() {
+		return ioList;
+	}
+
+	public void setIoList(List<ImpugnedOrder> ioList) {
+		this.ioList = ioList;
+	}
+
+	public CrimeDetails getCd() {
+		return cd;
+	}
+
+	public void setCd(CrimeDetails cd) {
+		this.cd = cd;
+	}
+
+	public List<PetitionerDetails> getPtList() {
+		return ptList;
+	}
+
+	public void setPtList(List<PetitionerDetails> ptList) {
+		this.ptList = ptList;
+	}
+
+	public List<RespondentDetails> getRtList() {
+		return rtList;
+	}
+
+	public void setRtList(List<RespondentDetails> rtList) {
+		this.rtList = rtList;
+	}
+
+	public List<ActDetails> getAdList() {
+		return adList;
+	}
+
+	public void setAdList(List<ActDetails> adList) {
+		this.adList = adList;
+	}
+
 	@OneToOne(cascade = CascadeType.PERSIST)
     @JoinColumn(name = "rcd_stage_lid",insertable = false, updatable = false)
 	private Lookup caseStage;
@@ -143,10 +333,36 @@ public class RegisteredCaseDetails {
     @JoinColumn(name = "rcd_cr_by",insertable = false, updatable = false)
 	private User userMaster;
 	
-	private transient StampReporterData stampReporterData;
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "rcd_assign_to",insertable = false, updatable = false)
+	private User currentUser;
 	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "rcd_dt_id",insertable = false, updatable = false)
+	private District district;
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "rcd_supervisor_stamp",insertable = false, updatable = false)
+	private User stampSupervisor;
+	
+	public User getStampSupervisor() {
+		return stampSupervisor;
+	}
+
+	public void setStampSupervisor(User stampSupervisor) {
+		this.stampSupervisor = stampSupervisor;
+	}
+
 	public PetitionerDetails getPetitionerDetails() {
 		return petitionerDetails;
+	}
+
+	public District getDistrict() {
+		return district;
+	}
+
+	public void setDistrict(District district) {
+		this.district = district;
 	}
 
 	public void setPetitionerDetails(PetitionerDetails petitionerDetails) {
@@ -184,6 +400,16 @@ public class RegisteredCaseDetails {
 
 	public void setRcd_cr_by(Long rcd_cr_by) {
 		this.rcd_cr_by = rcd_cr_by;
+	}
+	
+	
+
+	public User getCurrentUser() {
+		return currentUser;
+	}
+
+	public void setCurrentUser(User currentUser) {
+		this.currentUser = currentUser;
 	}
 
 	public Date getRcd_cr_date() {
@@ -418,6 +644,22 @@ public class RegisteredCaseDetails {
 
 	public void setUserMaster(User userMaster) {
 		this.userMaster = userMaster;
+	}
+
+	public Long getRcd_fd_mid() {
+		return rcd_fd_mid;
+	}
+
+	public void setRcd_fd_mid(Long rcd_fd_mid) {
+		this.rcd_fd_mid = rcd_fd_mid;
+	}
+
+	public Long getRcd_ap_mid() {
+		return rcd_ap_mid;
+	}
+
+	public void setRcd_ap_mid(Long rcd_ap_mid) {
+		this.rcd_ap_mid = rcd_ap_mid;
 	}
 	
 	

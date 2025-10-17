@@ -22,10 +22,15 @@ import com.dms.model.ApplicationTypes;
 import com.dms.model.ApplicationUploaded;
 import com.dms.model.BSApplicationCheckListMapping;
 import com.dms.model.CaseCheckListMapping;
+import com.dms.model.CaseFileDetail;
 import com.dms.model.CaseFileStage;
 import com.dms.model.CaveatStage;
+import com.dms.model.OtherAppNo;
 import com.dms.model.RegistarVerify;
 import com.dms.model.RegisteredCaseDetails;
+import com.dms.model.SubApplication;
+import com.dms.model.SubmitBsCheckListMapping;
+import com.dms.model.User;
 
 
 
@@ -37,12 +42,44 @@ public class ApplicationService
 	@PersistenceContext
 	private EntityManager em;
 	
+	
 	@Transactional
 	public List<Application> getApplicationDetails(Long um_id) {
 	List<Application> rcdDetails=null;
 		rcdDetails= em.createQuery("SELECT ap FROM Application ap where ap.ap_cr_by ="+um_id+" order by ap.ap_id ").getResultList();
 		return rcdDetails;
 	}
+	
+	// chnage by afnan start
+	/*@Transactional
+	public List getApplicationList(Application causeList) {
+		// TODO Auto-generated method stub
+		List<Object> list = new  ArrayList<Object>()  ;
+		String querystr="";
+		SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String cl_dol = formatter.format(new Date());
+		Integer ap_courtNo =0;
+		Long ap_assignTo =0l;
+		if(causeList.getAp_court_no()!=null && causeList.getAp_assign_to()!=null)
+		{
+			ap_courtNo = causeList.getAp_court_no();
+			ap_assignTo = causeList.getAp_assign_to();
+			//querystr+="c.cl_court_no="+causeList.getAp_court_no();
+		}
+		try {
+			//Query query  =  em.createQuery("SELECT count(ap_fd_mid)as count from Application c "+querystr +" ");
+			Query query  =  em.createQuery(" SELECT ap from Application ap where ap.ap_court_no=:ap_courtNo and ap.ap_assign_to=:ap_assignTo").setParameter("ap_courtNo", ap_courtNo).setParameter("ap_assignTo", ap_assignTo);
+			list= query.getResultList();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+		return list;	
+	}
+	*/
+	// chnage by afnan end
+	
 	
 	@Transactional
 	public Application getRegisterApplication(Long id) {
@@ -55,7 +92,18 @@ public class ApplicationService
 	}
 	
 
+
+/*	@Transactional
+	public Application updateAppl(Application app) {
 	
+		Application appl = null;
+    	try {	
+    		appl= em.merge(app);	    	
+	    }catch (Exception e) {		
+	    	e.printStackTrace();
+		}
+    	return appl;
+	}*/
 	
 	@Transactional
     public Application save(Application c) {
@@ -186,6 +234,16 @@ public class ApplicationService
 		}
 	    
 	    @Transactional
+		public RegistarVerify getRegistarVerfify(Long ap_id) {
+			
+			RegistarVerify result=null;
+			Query query=null;
+			query = em.createQuery(" SELECT rv from RegistarVerify rv where rv.rv_rec_status=1 and rv.rv_ap_mid=:id").setParameter("id", ap_id);
+			result=(RegistarVerify) query.getSingleResult();
+			return result;
+		}
+	    
+	    @Transactional
 		public Long  getDiarySequence() {
 			
 			Long  sequence = 0L;
@@ -265,31 +323,48 @@ public class ApplicationService
 		
 		
 		
-		
-		
 		@Transactional
-		public List<Application> searchApplicationFiles(Long stageId, String stageDate) {
+		public List<Application> printAppFiles() {
 			// TODO Auto-generated method stub
-			List<Application> applications=new ArrayList<Application>();
-			if(stageDate!=null)
-			{
+			List<Application> rcdDetails=new ArrayList<Application>();
+			
 				try {
-					applications=em.createQuery("SELECT a FROM Application a, ApplicationStage aps where a.ap_id=aps.as_ap_mid and a.ap_stage_lid="+stageId+" and to_date(to_char(aps.as_cr_date,'yyyy-mm-dd'),'yyyy-mm-dd') = to_date('"+stageDate+"','yyyy-mm-dd') and aps.as_stage_lid="+stageId+" order by aps.as_id").getResultList();
+					rcdDetails=em.createQuery("SELECT aps FROM Application aps where  aps.ap_stage_lid IN(1000042,1000043) order by aps.ap_id").getResultList();
 				} catch (Exception e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
-			}else
+			
+			return rcdDetails;
+		}
+		
+		@Transactional
+		public List<Application> searchApplicationFiles(Long stageId, String stageDate,String stageDate1,User u) {
+			// TODO Auto-generated method stub
+			List<Application> applications=new ArrayList<Application>();
+			if(stageDate!=null && stageDate1!=null)
 			{
 				try {
-					applications= em.createQuery("SELECT a FROM Application a where a.ap_stage_lid=:stageId order by a.ap_id ").setParameter("stageId",stageId).getResultList();
+					applications=em.createQuery("SELECT a FROM Application a, ApplicationStage aps where a.ap_id=aps.as_ap_mid and a.ap_stage_lid="+stageId+" and to_date(to_char(aps.as_cr_date,'yyyy-mm-dd'),'yyyy-mm-dd') between to_date('"+stageDate+"','yyyy-mm-dd')"
+			  				+ " and  to_date('"+stageDate1+"','yyyy-mm-dd') and aps.as_stage_lid="+stageId+" order by aps.as_id").getResultList();
 				} catch (Exception e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();
 				}
 			}
+			else
+			{
+					try {
+						applications= em.createQuery("SELECT a FROM Application a where a.ap_stage_lid=:stageId order by a.ap_id ").setParameter("stageId",stageId).getResultList();
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+			}
+			
 			return applications;
 		}
+			
 		
 		@Transactional
 		public List<Application> searchApplicationFilesForCSV(Long stageId) {
@@ -316,6 +391,17 @@ public class ApplicationService
 		}
 		
 		@Transactional
+		public List<Application> getByTypeNoYearNo(Long caseType, String caseNO, Integer caseyear) {
+
+			List<Application> result=null;
+		    Query query=null;
+		    String  queryapp= "select ap from Application ap where ap.ap_fd_mid in (select cfd.fd_id from CaseFileDetail cfd where  cfd.fd_case_year =:fd_case_year  and  cfd.fd_case_type = :fd_case_type and cfd.fd_case_no =:fd_case_no)";
+		    query = em.createQuery(queryapp).setParameter("fd_case_type", caseType).setParameter("fd_case_no", caseNO).setParameter("fd_case_year", caseyear);
+			result= query.getResultList();
+			
+			return result;
+		}
+		@Transactional
 		public ApplicationStage getApplicationStage(Long ap_id, Long lk_id) {
 			// TODO Auto-generated method stub
 			ApplicationStage result=new ApplicationStage();
@@ -334,7 +420,7 @@ public class ApplicationService
 			// TODO Auto-generated method stub
 			List<ApplicationCheckListMapping> result=null;
 			Query query=null;
-			query = em.createQuery("SELECT a from ApplicationCheckListMapping a where a.cm_ap_mid=:id").setParameter("id", ap_id);
+			query = em.createQuery("SELECT a from ApplicationCheckListMapping a where  a.cm_ap_mid=:id").setParameter("id", ap_id);
 			result=query.getResultList();
 			return result;
 		}
@@ -357,7 +443,7 @@ public class ApplicationService
 			// TODO Auto-generated method stub
 			List<ApplicationStage> result=null;
 			Query query=null;
-			query = em.createQuery("SELECT a from ApplicationStage a where a.as_ap_mid=:id").setParameter("id", docId);
+			query = em.createQuery("SELECT a from ApplicationStage a where a.as_ap_mid=:id order by a.as_cr_date").setParameter("id", docId);
 			result=query.getResultList();
 			return result;
 		}
@@ -376,6 +462,23 @@ public class ApplicationService
 			
 			return result;
 		}
+		
+		public ApplicationStage getApplicationByStageID(Long stageLid, Long ap_id) {
+			ApplicationStage result=null;
+		    Query query=null;
+			try {
+				query = em.createQuery("SELECT a from ApplicationStage a where a.as_stage_lid=:as_stage_lid and a.as_ap_mid=:as_ap_mid")
+						.setParameter("as_stage_lid", stageLid).setParameter("as_ap_mid", ap_id);
+				result=(ApplicationStage) query.setMaxResults(1).getSingleResult();
+				
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			
+			return result;
+		}
+		
 		@Transactional
 		public void saveRegistar(RegistarVerify rv) {
            try{
@@ -387,4 +490,63 @@ public class ApplicationService
            
 			
 		}
-}
+        @Transactional
+		public List<SubmitBsCheckListMapping> getSubmitHistory(Long ap_id) {
+			List<SubmitBsCheckListMapping> result=null;
+			Query query=null;
+			query = em.createQuery("SELECT a from SubmitBsCheckListMapping a where a.cm_rec_status=1 and a.cm_ap_mid=:id").setParameter("id", ap_id);
+			result=query.getResultList();
+			return result;
+		}
+        
+  /*      @Transactional
+    	public SubApplication saveSubApplication(SubApplication subApp) {
+    		SubApplication subApplication = null;
+
+    		try {
+
+    			SubApplication application2 = new SubApplication();
+    			application2.setSb_ap_mid(subApp.getSb_ap_mid());
+    			application2.setSb_ap_no(subApp.getSb_ap_no());
+    			application2.setSb_ap_year(subApp.getSb_ap_year());
+    			application2.setSb_ap_at_mid(subApp.getSb_ap_at_mid());
+    			application2.setSb_ap_rec_status(1);
+    			application2.setSb_ap_cr_date(new Date());
+    			application2.setSb_ap_from_page(subApp.getSb_ap_from_page());
+    			application2.setSb_ap_to_page(subApp.getSb_ap_to_page());
+
+    			subApplication = em.merge(application2);
+
+    		} catch (Exception e) {
+    			e.printStackTrace();
+    		}
+    		return subApplication;
+
+    	}*/
+        
+        @Transactional
+        public SubApplication saveSubApplication(SubApplication subApp) 
+        {
+        
+        	SubApplication subApplication = null;
+        	try 
+        	{
+        		subApplication= em.merge(subApp);	    	
+    	    }
+        	catch (Exception e) {		
+    	    	e.printStackTrace();
+    		}
+        	return subApplication;
+        }
+        
+        @Transactional
+     		public SubApplication getSubApplication(Long ap_id) {
+        		SubApplication result=null;
+     			Query query=null;
+     			query = em.createQuery("SELECT sb from SubApplication sb where sb.sb_ap_mid=:id and sb.sb_ap_rec_status=1 ").setParameter("id", ap_id);
+     			result=(SubApplication) query.getSingleResult();
+     			return result;
+     		}
+       
+		}
+

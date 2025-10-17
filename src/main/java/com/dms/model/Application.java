@@ -6,13 +6,21 @@ import java.util.List;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.OneToMany;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import org.apache.commons.io.filefilter.FalseFileFilter;
+import org.codehaus.jackson.annotate.JsonIgnore;
+import org.codehaus.jackson.annotate.JsonManagedReference;
+import org.hibernate.annotations.Where;
 
 @Entity
 @Table(name = "application")
@@ -70,7 +78,42 @@ public class Application {
 	@Column(name = "ap_source")
 	private String ap_source;
 	
+	@Column(name = "ap_remark")
+	private String ap_remark;
 	
+	@Column(name = "ap_send_to_cis")
+	private Boolean ap_send_to_cis;
+	
+	
+	
+	
+	public Boolean getAp_send_to_cis() {
+		return ap_send_to_cis;
+	}
+
+	public void setAp_send_to_cis(Boolean ap_send_to_cis) {
+		this.ap_send_to_cis = ap_send_to_cis;
+	}
+
+	public String getAp_remark() {
+		return ap_remark;
+	}
+
+	public void setAp_remark(String ap_remark) {
+		this.ap_remark = ap_remark;
+	}
+
+	@Transient
+	private String first_petitioner;
+	
+	@Transient
+	private String first_Respondent;
+	
+	@Transient
+	private Long  acf_amount;
+	
+	/*@Column(name = "ap_court_no")
+	private Integer ap_court_no;*/
 	
 	
 	@OneToOne
@@ -91,6 +134,32 @@ public class Application {
     @JoinColumn(name = "ap_cr_by",insertable = false, updatable = false)
 	private User userMaster;
 	
+	// change by afnan start
+	
+	/*@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "ap_court_no",insertable = false, updatable = false)
+	private CourtMaster courtMaster;
+	*/
+	// end
+	
+
+	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER)
+	@JoinColumn(name = "sb_ap_mid",referencedColumnName="ap_id",insertable = false, updatable = false)	
+	@Where(clause="sb_ap_rec_status=1")
+	private List<SubApplication> subApplication;
+	
+	
+	
+	
+	
+	public Long getAcf_amount() {
+		return acf_amount;
+	}
+
+	public void setAcf_amount(Long acf_amount) {
+		this.acf_amount = acf_amount;
+	}
+
 	public Long getAp_id() {
 		return ap_id;
 	}
@@ -258,8 +327,31 @@ public class Application {
 	public void setAp_source(String ap_source) {
 		this.ap_source = ap_source;
 	}
-	
-	
-	
+
+	public String getFirst_petitioner() {
+		return first_petitioner;
+	}
+
+	public void setFirst_petitioner(String first_petitioner) {
+		this.first_petitioner = first_petitioner;
+	}
+
+	public String getFirst_Respondent() {
+		return first_Respondent;
+	}
+
+	public void setFirst_Respondent(String first_Respondent) {
+		this.first_Respondent = first_Respondent;
+	}
+
+	public List<SubApplication> getSubApplication() {
+		return subApplication;
+	}
+
+	public void setSubApplication(List<SubApplication> subApplication) {
+		this.subApplication = subApplication;
+	}
+
+
 	
 }

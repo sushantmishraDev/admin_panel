@@ -408,4 +408,11 @@ public class EcourtHomeService {
 		rcdDetails= em.createQuery("SELECT rcd FROM RegisteredCaseDetails rcd where rcd.rcd_assign_to =:um_id and rcd.rcd_stage_lid=:stageId order by rcd.rcd_id ").setParameter("um_id", um_id).setParameter("stageId", "stageId").getResultList();
 		return rcdDetails;
 	}
+	
+	@Transactional
+	public District getDistrictById(Long id) {
+		District result=null;
+		result = (District) em.createQuery(" SELECT dt from District dt where dt.dt_id=:id").setParameter("id", id).getSingleResult();
+	   return result;
+	}
 }

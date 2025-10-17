@@ -41,8 +41,19 @@ public class CheckList
 
 	@Column(name="type")
 	private String type;
+	
+	@Column(name="case_type")
+	private String case_type;
 
 	
+	public String getCase_type() {
+		return case_type;
+	}
+
+	public void setCase_type(String case_type) {
+		this.case_type = case_type;
+	}
+
 	@Transient
 	private Boolean checkbox=false;
 

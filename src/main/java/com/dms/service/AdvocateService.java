@@ -35,4 +35,19 @@ public class AdvocateService {
 		}
 		return a;
 	}
+	
+	@Transactional
+	public Advocate getAdvocate(String roll) {
+		
+		Advocate a= new Advocate();
+		try {
+			Query query  =  em.createQuery("SELECT a from Advocate a WHERE a.rollNo =:rollNo");
+			query.setParameter("rollNo", roll);
+			a= (Advocate) query.getSingleResult();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return a;
+	}
 }

@@ -14,9 +14,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.dms.model.Folder;
 import com.dms.model.LoginLog;
+import com.dms.model.Lookup;
 import com.dms.model.ObjectMaster;
 import com.dms.model.Permission;
 import com.dms.model.Repository;
+import com.dms.model.SmsLog;
 import com.dms.model.User;
 import com.dms.utility.GlobalFunction;
 
@@ -32,6 +34,13 @@ public class UserService {
 	public List<User> getAll() {
 		List<User> result = em.createQuery("SELECT r FROM User r").getResultList();
 		return result;
+	}
+	
+	@Transactional
+	public List<User> getAllByRole() {
+	// TODO Auto-generated method stub
+	List<User> result = em.createQuery("SELECT u from User u where u.um_id In (select ur.ur_um_mid from UserRole ur where ur.ur_role_id IN (select lk.lk_id from Lookup lk where lk.lk_setname='ECOURT_ROLE' and lk.lk_longname not in ('Advocate','InPerson'))) order by um_username").getResultList();
+	return result;
 	}
 	
 	@Transactional
@@ -112,8 +121,21 @@ public class UserService {
 	
 	@Transactional
 	public User getUser(Long id) {
-		User r = em.find(User.class, id);
+		User r =null;
+		try {
+		 r = em.find(User.class, id);
+		}
+		catch(Exception e) {
+			
+		}
 		return r;
+	}
+	
+	@Transactional
+	public List<User> getAllBySupervisorRole() {
+		// TODO Auto-generated method stub
+		List<User> result = em.createQuery("SELECT u from User u where u.um_id In (select ur.ur_um_mid from UserRole ur where ur.ur_role_id IN (select lk.lk_id from Lookup lk where lk.lk_setname='ECOURT_ROLE' and lk.lk_longname  in ('CriminalCaseSupervisor','CivilCaseSupervisor'))) order by um_username").getResultList();
+		return result;
 	}
 
 	public List<User> getUsersByBechcode(Long um_bench_code,Long um_id) {
@@ -122,16 +144,39 @@ public class UserService {
 		users=em.createQuery("SELECT u FROM User u where u.um_bench_code=:um_bench_code AND u.um_id != :um_id").setParameter("um_bench_code", um_bench_code).setParameter("um_id",um_id).getResultList();
 		return users;
 	}
+	
+	public List<User> getUsersBySectionAdmin(Long roleId) {
+		// TODO Auto-generated method stub
+		List<User> users = new ArrayList<User>();
+		users=em.createQuery("select u from User u  where um_supervisor_id  in(select ur_um_mid from UserRole  where ur_role_id =:roleId)" + 
+				               "or um_id in(select ur_um_mid from UserRole  where ur_role_id =:roleId)")
+				.setParameter("roleId", roleId).getResultList();
+		return users;
+	}
 
-	@Transactional
+	/*@Transactional
 	public List<User> getAllByRole() {
 		// TODO Auto-generated method stub
 		List<User> result = em.createQuery("SELECT u from User u where u.um_id In (select ur.ur_um_mid from UserRole ur where ur.ur_role_id IN (select lk.lk_id from Lookup lk where lk.lk_setname='DMS_ROLE'))order by um_account_activation").getResultList();
 		return result;
+	}*/
+	
+	@Transactional
+	public List<User> getByRole(Long um_id) {
+		// TODO Auto-generated method stub
+		List<User> result = em.createQuery("SELECT u from User u where u.um_rec_status=1 and u.um_supervisor_id In (select ur.ur_um_mid from UserRole ur where ur.ur_role_id =:um_id)").setParameter("um_id", um_id).getResultList();
+		return result;
+	}
+	
+	@Transactional
+	public List<User> getUserByRole(Long um_id) {
+		// TODO Auto-generated method stub
+		List<User> result = em.createQuery("SELECT u from User u where u.um_id In (select ur.ur_um_mid from UserRole ur where ur.ur_role_id =:um_id)").setParameter("um_id", um_id).getResultList();
+		return result;
 	}
 	@Transactional
 	public User validateUser(String username) {
-		User user = new User();
+		User user = null;
 		try {
 			Query query = em
 					.createQuery("SELECT u FROM User u WHERE (username =:username)");
@@ -159,6 +204,16 @@ public class UserService {
 		return result;
 	}
 	
+	@Transactional
+	public SmsLog saveSMSlog(SmsLog smslog) {
+		SmsLog sms = null;
+    	try {	
+    		sms= em.merge(smslog);	    	
+	    }catch (Exception e) {		
+	    	e.printStackTrace();
+		}
+    	return sms;
+	}
 	@Transactional
 	public User getUserByUsername(String username) {
 		// TODO Auto-generated method stub

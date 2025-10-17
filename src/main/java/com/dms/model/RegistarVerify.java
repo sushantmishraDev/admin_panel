@@ -2,13 +2,20 @@ package com.dms.model;
 
 import java.util.Date;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+
+import org.codehaus.jackson.annotate.JsonIgnore;
+import org.hibernate.annotations.Where;
 
 @Entity
 @Table(name = "registar_verify")
@@ -31,6 +38,20 @@ public class RegistarVerify {
 
 	@Column(name = "rv_rec_status")
 	private Integer rv_rec_status;
+
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "rv_cr_by",insertable = false, updatable = false)
+	private User userMaster;
+	
+	
+	public User getUserMaster() {
+		return userMaster;
+	}
+
+	public void setUserMaster(User userMaster) {
+		this.userMaster = userMaster;
+	}
+
 
 	public Long getRv_id() {
 		return rv_id;

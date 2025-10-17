@@ -70,12 +70,92 @@ public class User {
 	@Column(name="um_otp")
 	private Integer  um_otp;
 	
+	@Column(name="um_rec_status")
+	private Integer  um_rec_status;
+	
+	public Integer getUm_rec_status() {
+		return um_rec_status;
+	}
+
+	public void setUm_rec_status(Integer um_rec_status) {
+		this.um_rec_status = um_rec_status;
+	}
+
 	@Transient 
 	private Long um_role_id;
 	
+	
+	@Transient 
+	private User supervisor;
+	
+	
+	public User getSupervisor() {
+		return supervisor;
+	}
+
+	public void setSupervisor(User supervisor) {
+		this.supervisor = supervisor;
+	}
+
+	@Transient 
+	private String old_password;
+	
+	public String getOld_password() {
+		return old_password;
+	}
+
+	public void setOld_password(String old_password) {
+		this.old_password = old_password;
+	}
+
+	@Transient 
+	private User supervisorDetails;
+	
+	public User getSupervisorDetails() {
+		return supervisorDetails;
+	}
+
+	public void setSupervisorDetails(User supervisorDetails) {
+		this.supervisorDetails = supervisorDetails;
+	}
+
 	@Transient
 	private String confirmpassword;
 	
+	@Transient
+	private Boolean drpStatus;
+	
+	public Boolean getDrpStatus() {
+		return drpStatus;
+	}
+
+	public void setDrpStatus(Boolean drpStatus) {
+		this.drpStatus = drpStatus;
+	}
+
+	@Column(name = "um_supervisor_name")
+	private String um_supervisor_name;
+	
+	@Column(name="um_supervisor_id")
+	private Long  um_supervisor_id ;
+	
+	
+	public Long getUm_supervisor_id() {
+		return um_supervisor_id;
+	}
+
+	public void setUm_supervisor_id(Long um_supervisor_id) {
+		this.um_supervisor_id = um_supervisor_id;
+	}
+
+	public String getUm_supervisor_name() {
+		return um_supervisor_name;
+	}
+
+	public void setUm_supervisor_name(String um_supervisor_name) {
+		this.um_supervisor_name = um_supervisor_name;
+	}
+
 	@OneToMany(cascade = CascadeType.ALL,fetch = FetchType.EAGER, orphanRemoval=true)
 	@JoinColumn(name = "ur_um_mid",referencedColumnName="um_id",insertable = false, updatable = false)	
 	private List<UserRole> userroles;

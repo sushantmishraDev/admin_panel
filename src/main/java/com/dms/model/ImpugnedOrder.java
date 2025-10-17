@@ -9,6 +9,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
+import javax.persistence.JoinColumns;
 import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
@@ -20,9 +21,6 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Table(name = "impugned_order")
 public class ImpugnedOrder {
-	
-	
-	
 	
 	@Id
 	@GeneratedValue (strategy = GenerationType.SEQUENCE,generator="impugnedorder_seq")
@@ -85,16 +83,41 @@ public class ImpugnedOrder {
 	private  Integer io_rec_status;
 	@Transient
 	private District district;
-	@Transient
+	
+	@OneToOne
+	@JoinColumn(name="io_hc_case_type",referencedColumnName="ct_id",insertable=false,updatable=false)
 	private CaseType  hcCaseType;
 	
 	@Transient
+	private String  diaryNo;
+	
+	@OneToOne
+	@JoinColumn(name="io_lc_case_type",referencedColumnName="ct_id",insertable=false,updatable=false)
 	private LowerCourtCaseType  lcCaseType;
 	  
+	/*@OneToOne(cascade = CascadeType.PERSIST)
+	@JoinColumn(name = "io_lct_mid",insertable = false, updatable = false)*/
 	@OneToOne(cascade = CascadeType.PERSIST)
-	@JoinColumn(name = "io_lct_mid",insertable = false, updatable = false)
+	@JoinColumns({
+	    @JoinColumn(name="io_lct_mid", referencedColumnName = "lct_id", insertable = false, updatable = false ),
+	    @JoinColumn(name="io_district", referencedColumnName = "lct_dt_mid", insertable = false, updatable = false)
+	})
 	private LowerCourtTypes courtType;
+	
+	@OneToOne(cascade = CascadeType.PERSIST)
+    @JoinColumn(name = "io_s_id",insertable = false, updatable = false)
+	private State state;
+	
+	
 	  
+	public String getDiaryNo() {
+		return diaryNo;
+	}
+
+	public void setDiaryNo(String diaryNo) {
+		this.diaryNo = diaryNo;
+	}
+
 	public Long getIo_id() {
 		return io_id;
 	}
@@ -277,6 +300,14 @@ public class ImpugnedOrder {
 
 	public void setDistrict(District district) {
 		this.district = district;
+	}
+
+	public State getState() {
+		return state;
+	}
+
+	public void setState(State state) {
+		this.state = state;
 	}
 	
 	

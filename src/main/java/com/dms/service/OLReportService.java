@@ -1,5 +1,6 @@
 package com.dms.service;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -33,7 +34,7 @@ public class OLReportService {
 	
 	public List<OLReport> getAll() {
 		List<OLReport> result =  new ArrayList<OLReport>();
-		Query query = em.createQuery("select ol from OLReport ol order by ol.ol_id");		
+		Query query = em.createQuery("select ol from OLReport ol where ol.read_status=1 order by ol.ol_id");		
 		try {
 			result = query.getResultList();
 		} catch (Exception e) {
@@ -55,5 +56,83 @@ public class OLReportService {
 		} 
 		
 			return olReport;
+	}
+	
+	
+	public List<OLReport> getByAppNoYearDate(OLReport olr) {
+		// TODO Auto-generated method stub
+		
+		olr.getOl_no();
+		olr.getOl_year();
+		olr.getOl_created();
+		System.out.println("olr.getOl_no()--"+olr.getOl_no()+ "---olr.getOl_year()"+olr.getOl_year()+"----olr.getOl_created() -"+olr.getOl_created() );
+		
+		SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+		String oldate=null;
+		if(olr.getOl_created()!=null)
+		{
+			oldate = formatter.format(olr.getOl_created());
+		}
+		
+		List<OLReport> result =  new ArrayList<OLReport>();
+		if(olr.getOl_no()!=null && olr.getOl_year()!=null && olr.getOl_created()!=null)
+		{
+			Query query = em.createQuery("select ol from OLReport ol where ol.ol_no="+olr.getOl_no()+" and  ol.ol_year="+olr.getOl_year()+" and ol.ol_created='"+oldate+"'");
+			try {
+				result = query.getResultList();
+			} catch (Exception e) {
+				throw new EntityNotFoundException("Entity does not exist.");
+			} 
+		}
+		
+		if(olr.getOl_no()==null && olr.getOl_year()!=null && olr.getOl_created()!=null)
+		{
+			Query query = em.createQuery("select ol from OLReport ol where ol.ol_year="+olr.getOl_year()+" and ol.ol_created='"+oldate+"'");
+			try {
+				result = query.getResultList();
+			} catch (Exception e) {
+				throw new EntityNotFoundException("Entity does not exist.");
+			} 
+		}
+		
+		if(olr.getOl_no()==null && olr.getOl_year()==null && olr.getOl_created()!=null)
+		{
+			Query query = em.createQuery("select ol from OLReport ol where ol.ol_created='"+oldate+"'");
+			try {
+				result = query.getResultList();
+			} catch (Exception e) {
+				throw new EntityNotFoundException("Entity does not exist.");
+			} 
+		}
+		
+		if(olr.getOl_no()==null && olr.getOl_year()!=null && olr.getOl_created()==null)
+		{
+			Query query = em.createQuery("select ol from OLReport ol where ol.ol_year="+olr.getOl_year()+"");
+			try {
+				result = query.getResultList();
+			} catch (Exception e) {
+				throw new EntityNotFoundException("Entity does not exist.");
+			} 
+		}
+		
+		if(olr.getOl_no()!=null && olr.getOl_year()!=null && olr.getOl_created()==null)
+		{
+			Query query = em.createQuery("select ol from OLReport ol where ol.ol_no ="+olr.getOl_no()+" and ol.ol_year="+olr.getOl_year()+"");
+			try {
+				result = query.getResultList();
+			} catch (Exception e) {
+				throw new EntityNotFoundException("Entity does not exist.");
+			} 
+		}
+		if(olr.getOl_no()!=null && olr.getOl_year()==null && olr.getOl_created()==null)
+		{
+			Query query = em.createQuery("select ol from OLReport ol where ol.ol_no ="+olr.getOl_no()+"");
+			try {
+				result = query.getResultList();
+			} catch (Exception e) {
+				throw new EntityNotFoundException("Entity does not exist.");
+			} 
+		}
+			return result;
 	}
 }

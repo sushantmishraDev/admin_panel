@@ -2,13 +2,22 @@ package com.dms.model;
 
 import java.util.Date;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.OneToOne;
 import javax.persistence.SequenceGenerator;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+
+import org.codehaus.jackson.annotate.JsonIgnore;
+import org.codehaus.jackson.annotate.JsonManagedReference;
+import org.hibernate.annotations.Where;
 
 @Entity
 @Table(name="application_court_fee")
@@ -22,6 +31,9 @@ public class ApplicationCourtFee {
 	
 	@Column(name="acf_receipt_no")
 	private String acf_receipt_no;
+	
+	@Column(name="acf_locked_by")
+	private String acf_locked_by;
    
    	@Column(name="acf_amount")
     private Long  acf_amount;
@@ -40,6 +52,49 @@ public class ApplicationCourtFee {
 	
 	@Column(name="acf_cr_date")
 	private Date  acf_cr_date;
+	
+	
+
+	@Column(name="acf_locking_date")
+	private Date  acf_locking_date;
+	
+	@Transient
+	private String status;
+	
+	
+	
+	
+	
+	
+	
+	public Date getAcf_locking_date() {
+		return acf_locking_date;
+	}
+
+
+	public void setAcf_locking_date(Date acf_locking_date) {
+		this.acf_locking_date = acf_locking_date;
+	}
+
+
+	public String getStatus() {
+		return status;
+	}
+
+
+	public void setStatus(String status) {
+		this.status = status;
+	}
+
+
+	public String getAcf_locked_by() {
+		return acf_locked_by;
+	}
+
+
+	public void setAcf_locked_by(String acf_locked_by) {
+		this.acf_locked_by = acf_locked_by;
+	}
 
 
 	public Long getAcf_id() {

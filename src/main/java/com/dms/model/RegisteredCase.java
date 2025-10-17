@@ -1,5 +1,6 @@
 package com.dms.model;
 
+import java.beans.Transient;
 import java.util.Date;
 
 import javax.persistence.Column;
@@ -55,6 +56,9 @@ public class RegisteredCase {
 	
 	@Column(name="rcd_stage_lid")
 	private Long rcd_stage_lid;
+	
+	
+	
 
 	public Long getRcd_id() {
 		return rcd_id;

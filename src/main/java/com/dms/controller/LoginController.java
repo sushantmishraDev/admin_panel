@@ -1,5 +1,6 @@
 package com.dms.controller;
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -23,6 +24,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.dms.model.ActionResponse;
 import com.dms.model.Advocate;
+import com.dms.model.DefectRemovalByOrder;
 import com.dms.model.LoginLog;
 import com.dms.model.Lookup;
 import com.dms.model.ObjectMaster;
@@ -31,6 +33,7 @@ import com.dms.model.User;
 import com.dms.model.UserRole;
 import com.dms.service.AdvocateService;
 import com.dms.service.LookupService;
+import com.dms.service.ScrutinyService;
 import com.dms.service.UserRoleService;
 import com.dms.service.UserService;
 import com.dms.utility.GlobalFunction;
@@ -43,6 +46,9 @@ public class LoginController extends HttpServlet {
 
 	@Autowired 
 	private UserService userService;
+	
+	@Autowired 
+	private ScrutinyService scrutinyService;
 	
 	@Autowired 
 	private AdvocateService advocateService;
@@ -192,11 +198,13 @@ public class LoginController extends HttpServlet {
 		user = userService.validateLogin(user.getUsername(), user.getPassword());
 		ActionResponse<User> response = new ActionResponse();
 		ActionResponse<ObjectMaster> response2 = new ActionResponse();
+		
 	
-		if (user.getUm_id() != null)
+		if (user.getUm_id() != null && user.getUm_rec_status()==1)
 		{
 			
-				Date date1=new Date();
+				Date date1=new Date();			
+				
 				
 				String ipaddress = request.getRemoteAddr();
 				
@@ -209,7 +217,18 @@ public class LoginController extends HttpServlet {
 				
 				userService.saveLog(loginLog);
 				
+				List<DefectRemovalByOrder> defectRemovalByOrder = scrutinyService.getDrp(user.getUm_id());
+				
+				
+				
 				user = userService.getByuserid(user.getUm_id());
+				
+				if(!defectRemovalByOrder.isEmpty()) {
+					user.setDrpStatus(true);
+				}
+				else {
+					user.setDrpStatus(false);
+				}
 
 				List<ObjectMaster> ob_list = userService.getUserObjects(user.getUm_id());
 
@@ -232,6 +251,7 @@ public class LoginController extends HttpServlet {
 			response.setResponse("FALSE");
 			response.setData("Username or Password is invalid");
 		}
+	        
 
 		result = cm.convert_to_json(response);
 		// System.out.println(result);
@@ -301,3 +321,5 @@ public class LoginController extends HttpServlet {
 		return "/ecourt/createaccountinperson";
 	}
 }
+
+ 
