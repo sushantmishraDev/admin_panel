@@ -160,6 +160,18 @@ public class User {
 	@JoinColumn(name = "ur_um_mid",referencedColumnName="um_id",insertable = false, updatable = false)	
 	private List<UserRole> userroles;
 	
+	@Column(name = "um_pass_validity")
+	private Date um_pass_update_date;
+	
+	
+	
+	public Date getUm_pass_update_date() {
+		return um_pass_update_date;
+	}
+
+	public void setUm_pass_update_date(Date um_pass_update_date) {
+		this.um_pass_update_date = um_pass_update_date;
+	}
 	
 	
 

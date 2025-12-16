@@ -27,6 +27,19 @@ public class ActionResponse<T> {
 	
 	private Map<Object, List<T>> modelLists;
 	
+    private Object msg;
+	
+	public Object getMsg() {
+		return msg;
+	}
+
+	public void setMsg(Object msg) {
+		this.msg = msg;
+	}
+
+	
+	
+	
 	public Map<Object, List<T>> getModelLists() {
 		return modelLists;
 	}

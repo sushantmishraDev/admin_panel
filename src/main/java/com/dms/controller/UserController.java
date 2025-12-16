@@ -651,7 +651,8 @@ public class UserController {
 			{*/
 			//	um.setPassword(globalfunction.md5encryption(um.getPassword()));
 			
-
+              um.setMod_by(user.getUm_id());
+              um.setMod_date(new Date());
 			 um=userservice.save(um);
 			 if(um != null) {
 			response.setModelData(um);
@@ -922,10 +923,11 @@ public class UserController {
 		//cal2.add(Calendar.DATE, Integer.parseInt(lk.getLk_longname()));
 	    return Expiry_days;	
 	}
-	
+	         /*              Vijay Chaurasiya                      */
 	@RequestMapping(value = "/user/changepassword", method = RequestMethod.POST)
 	public @ResponseBody String changepassword(@RequestBody SecurityQuestion u,HttpSession session) 
 	{ 
+		Date date = new Date();
 		String jsonData = null;
 		User user=(User) session.getAttribute("USER");
 		System.out.println(user.getUm_fullname());
@@ -938,6 +940,9 @@ public class UserController {
 		//System.out.println(u.getPassword()+"pass");
 		if (response.getResponse() == "TRUE") {
 			user.setPassword(globalfunction.md5encryption(pass));
+			user.setUm_pass_update_date(date);
+			user.setMod_by(user.getUm_id());
+		
 			System.out.println(pass);
 			userservice.update(user);
 		}
@@ -946,35 +951,7 @@ public class UserController {
 		System.out.println("last "+response.getResponse());
 	    return jsonData;
 	}
-	
-	
-	@RequestMapping(value = "/user/matchOldPassword", method = RequestMethod.POST)
-	public @ResponseBody String matchOldPassword(@RequestBody User u,HttpSession session) 
-	{ 
-		System.out.println("oldpassword"+u);
-		System.out.println("oldpassword"+u.getOld_password());
-		String jsonData = null;
-		User user=(User) session.getAttribute("USER");
-		ActionResponse<User> response =new ActionResponse<User>() ;
-		String old_pass =globalfunction.md5encryption(u.getOld_password());
-		if(user.getPassword().equals(old_pass)) {
-		
-		response.setResponse("TRUE");
-		}
-		else {
-			response.setResponse("False");
-		}
-		
-		String pass=u.getPassword();
-		//System.out.println(u.getPassword()+"pass");
-		if (response.getResponse() == "TRUE") {
-			
-		}
-		
-		jsonData = globalfunction.convert_to_json(response);
-		System.out.println("last "+response.getResponse());
-	    return jsonData;
-	}
+
 
 	
 	/*@RequestMapping(value = "/user/changepassword", method = RequestMethod.POST)

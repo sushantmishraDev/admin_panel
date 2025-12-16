@@ -75,6 +75,13 @@ public class ReportController {
 		return "/reports/userReport";
 	}
 	
+                      /*  Vijay */
+	@RequestMapping(value = "/caseFileReport", method = RequestMethod.GET)
+	public String caseFileReport(Model model) 
+	{
+		return "/reports/caseFileReports";
+	}
+	
 	@RequestMapping(value = "/sectionReport", method = RequestMethod.GET)
 	public String sectionReport(Model model) 
 	{

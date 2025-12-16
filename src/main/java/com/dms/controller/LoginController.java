@@ -187,77 +187,79 @@ public class LoginController extends HttpServlet {
 		return "redirect:/";
 	}
 	
-	@RequestMapping(value = "/dms/userlogin", method = RequestMethod.POST, consumes = { "application/json;charset=UTF-8" }, produces = { "application/json;charset=UTF-8" })
-	public @ResponseBody String userlogin(@RequestBody User user, HttpSession session,HttpServletRequest request) throws ParseException {
-		// System.out.println("call user login");
-		String result = " ";
-		
-		//UserRole ur=userRoleService.getByUserRole("Scrutiny");
-		//System.out.println("User Role"+ur.getUser().getUsername());
-		
-		user = userService.validateLogin(user.getUsername(), user.getPassword());
-		ActionResponse<User> response = new ActionResponse();
-		ActionResponse<ObjectMaster> response2 = new ActionResponse();
-		
 	
-		if (user.getUm_id() != null && user.getUm_rec_status()==1)
-		{
-			
-				Date date1=new Date();			
-				
-				
-				String ipaddress = request.getRemoteAddr();
-				
-				//String date = cm.dateToString(date1,"dd-MM-yyyy");
-				LoginLog loginLog=new LoginLog();
-				 
-				loginLog.setLl_login_time(date1);
-				loginLog.setLl_user_mid(user.getUm_id());
-				loginLog.setLl_ip_address(ipaddress);
-				
-				userService.saveLog(loginLog);
-				
-				List<DefectRemovalByOrder> defectRemovalByOrder = scrutinyService.getDrp(user.getUm_id());
-				
-				
-				
-				user = userService.getByuserid(user.getUm_id());
-				
-				if(!defectRemovalByOrder.isEmpty()) {
-					user.setDrpStatus(true);
-				}
-				else {
-					user.setDrpStatus(false);
-				}
+                  /*   Vijay Chaurasiya          */
+	@RequestMapping(value = "/dms/userlogin", method = RequestMethod.POST, 
+		    consumes = {"application/json;charset=UTF-8"}, 
+		    produces = {"application/json;charset=UTF-8"})
+		public @ResponseBody String userLogin(@RequestBody User user, HttpSession session, HttpServletRequest request) throws ParseException {
 
-				List<ObjectMaster> ob_list = userService.getUserObjects(user.getUm_id());
+		    ActionResponse<User> response = new ActionResponse<>();	    
+		    ActionResponse<ObjectMaster> response2 = new ActionResponse<>();
+		    String result = "";
+		    String otpTmpId ="";
+		    // Validate user credentials
+		    user = userService.validateLogin(user.getUsername(), user.getPassword());
+		    if (user == null || user.getUm_id() == null) {
+		        response.setResponse("FALSE");
+		        response.setData("Username or Password is invalid");
+		        return cm.convert_to_json(response);
+		    }
 
-				session.setAttribute("USER", user);
-				response.setResponse("TRUE");
-				response.setModelData(user);
-				response2.setModelList(ob_list);
-				session.setAttribute("ob_list", ob_list);
-			if(user.getUserroles().get(0).getLk().getLk_longname().equals("Admin"))
-				response.setData("admin/home");
-			else
-				response.setData("scrutiny/home");
-//				
-//				 logger.info("User logged in successfully"+user.getUm_fullname());
-//				 logger.error("This is an error log entry"+user.getUm_fullname());
+		    Date currentDate = new Date();
+		    Date lastPassUpdateDate = (user.getUm_pass_update_date() != null)
+		            ? user.getUm_pass_update_date()
+		            : user.getCr_date();
 
+		    long diffInMillis = currentDate.getTime() - lastPassUpdateDate.getTime();
+		    long diffInDays = diffInMillis / (1000 * 60 * 60 * 24);
+		    System.out.println("Password age (days): " + diffInDays);
+		   
+		    // ========================= Password Policy =========================
+		    if (diffInDays >= 80 && diffInDays < 90) {
+		        // Send reminder to update password
+		    	 long remainingDays = 90 - diffInDays;	     
+		        response.setResponse("TRUE");	
+		        response.setMsg(" Your password will expire in " + remainingDays + " days. Please update your password otherwise your account will be deactivated.");
+	 	             	       
+		    } 	  
+		     if (diffInDays > 90) {
+		        // Block user
+		        user.setUm_rec_status(2);
+		        userService.update(user);
+		        System.out.println("🚫 Account blocked. Password expired over 90 days ago.");
+		        response.setResponse("FALSE");
+		        response.setData("Your account is blocked due to inactivity. Please contact admin.");
+		        return cm.convert_to_json(response);
+		    }
+		 
+		    // Log login
+		    LoginLog loginLog = new LoginLog();
+		    loginLog.setLl_login_time(currentDate);
+		    loginLog.setLl_user_mid(user.getUm_id());
+		    loginLog.setLl_ip_address(request.getRemoteAddr());
+		    userService.saveLog(loginLog);
+
+		    // Fetch user objects and DRP status
+		    List<DefectRemovalByOrder> defectRemovalByOrder = scrutinyService.getDrp(user.getUm_id());
+		    user = userService.getByuserid(user.getUm_id());
+		    user.setDrpStatus(!defectRemovalByOrder.isEmpty());
+
+		    List<ObjectMaster> obList = userService.getUserObjects(user.getUm_id());
+		    session.setAttribute("USER", user);
+		    session.setAttribute("ob_list", obList);
+
+		    response.setResponse("TRUE");
+		    response.setModelData(user);
+		    response2.setModelList(obList);
+
+		    // Redirect based on role
+		    String role = user.getUserroles().get(0).getLk().getLk_longname();
+		    response.setData(role.equalsIgnoreCase("Admin") ? "admin/home" : "scrutiny/home");
+		  
+		    result = cm.convert_to_json(response);
+		    return result;
 		}
-		else
-		{
-			response.setResponse("FALSE");
-			response.setData("Username or Password is invalid");
-		}
-	        
-
-		result = cm.convert_to_json(response);
-		// System.out.println(result);
-		return result;
-	}
-	
 	
 	@RequestMapping(value = "/views/landingPage")
 	public String index(Model model, HttpSession session) {

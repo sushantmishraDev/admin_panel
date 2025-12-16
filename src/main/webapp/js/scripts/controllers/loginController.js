@@ -225,32 +225,37 @@ edmsApp.controller('loginController', ['$scope','$http','$controller', function 
 		
 		return $scope.validate;
 	}
+	         /*      Vijay Chaurasiya */
 	
 	$scope.login= function() {
-		 
-		if(loginFormValidate("login")=="TRUE"){	
-			console.log($scope.loginform); 
-	        $http.post(urlBase+'dms/userlogin',$scope.loginform).
-	            success(function (data) {
-	            	console.log("Success got Login details");
-	            	console.log(data);  	            	
-	            	if(data.response=="TRUE"){	
-            			window.location.href=urlBase+data.data;
-            			
-	            	}
-	            	else{
-	            		$(".msg_div").html("<div class='alert alert-danger alert-dismissible' role='alert'><button type='button' class='close' data-dismiss='alert' aria-label='Close'><span aria-hidden='true'>&times;</span></button>"+data.data+"</div>");
-	            		setTimeout(function() {
-	           			 $(".msg_div").html("");
-	           		    }, 5000);
-	            	}           	
-	            }).
-	            error(function(data, status, headers, config) {
-            		$(".msg_div").html("<div class='alert alert-danger alert-dismissible' role='alert'><button type='button' class='close' data-dismiss='alert' aria-label='Close'><span aria-hidden='true'>&times;</span></button> <strong>Oops!</strong> Something went wrong.</div>");
-	            	console.log("Error in getting Login details");
-	            });
-		}	     
-    };
+			 
+			if(loginFormValidate("login")=="TRUE"){	
+				console.log($scope.loginform); 
+		        $http.post(urlBase+'dms/userlogin',$scope.loginform).
+		            success(function (data) {
+		            	if(data.msg != null){
+		            	alert(data.msg);
+		            	}
+		            	console.log("Success got Login details");
+		            	console.log(data);  	            	
+		            	if(data.response=="TRUE"){		            		
+	            			window.location.href=urlBase+data.data;
+	            			
+		            	}
+		            	else{
+		            		$(".msg_div").html("<div class='alert alert-danger alert-dismissible' role='alert'><button type='button' class='close' data-dismiss='alert' aria-label='Close'><span aria-hidden='true'>&times;</span></button>"+data.data+"</div>");
+		            		setTimeout(function() {
+		           			 $(".msg_div").html("");
+		           		    }, 5000);
+		            	}           	
+		            }).
+		            error(function(data, status, headers, config) {
+	            		$(".msg_div").html("<div class='alert alert-danger alert-dismissible' role='alert'><button type='button' class='close' data-dismiss='alert' aria-label='Close'><span aria-hidden='true'>&times;</span></button> <strong>Oops!</strong> Something went wrong.</div>");
+		            	console.log("Error in getting Login details");
+		            });
+			}	     
+	    };
+
     
     $scope.fagpass= function() {
     	

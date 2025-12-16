@@ -41,6 +41,7 @@ String registar="";
 String manageApplication="";
 String report="";
 String userReport="";
+String caseFileReport=" ";
 String manageCaveat="";
 String reportedCase="";
 String datewiseReported="";
@@ -64,7 +65,8 @@ if(uri.equals("/adminpanel/user/manageUser"))
 manageUser="active";
 if(uri.equals("/adminpanel/admin/reports/userReport"))
 	userReport="active";
-
+if(uri.equals("/adminpanel/admin/reports/casereports/casefilereports")) // vijay 
+	caseFileReport="active";
 if(uri.equals("/adminpanel/admin/reports/sectionReport"))
 	sectionReport="active";
 if(uri.equals("/adminpanel/admin/reports/manage"))
@@ -281,6 +283,12 @@ if(uri.equals("/adminpanel/scrutiny/applicationPriority"))
 						<a href="${pageContext.request.contextPath}/reports/userReport">
 						<i class="fa fa-file-o"></i>
 							<span>User Report </span>
+					    </a>
+					</li>
+					<li class="has-sub <%=caseFileReport %>">           <!-- Vijay  -->
+						<a href="${pageContext.request.contextPath}/reports/caseFileReport">
+						<i class="fa fa-file-o"></i>
+							<span>Case File Report </span>
 					    </a>
 					</li>
 					<% } %>
